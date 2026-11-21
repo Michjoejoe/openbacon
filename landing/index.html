@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bacon – the self-driving AI office. Open source.</title>
+<meta name="description" content="Bacon interviews your people, finds the AI tools in use and turns it into use cases you can act on. For companies with 50–500 employees. You just approve.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bacon – the self-driving AI office">
+<meta property="og:description" content="Bacon interviews your people and finds the AI tools in use. You approve, edit or say no. For AI leads in companies with 50–500 people.">
+<meta property="og:url" content="https://bacon-landing.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://bacon-landing.vercel.app/">
+<link rel="alternate" hreflang="da" href="https://bacon-landing.vercel.app/da/">
+<link rel="alternate" hreflang="x-default" href="https://bacon-landing.vercel.app/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../design-system/v2/tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a href="#main" class="skip">Skip to content</a>
+
+<div class="banner theme-dark" role="note">
+  <div class="wrap banner-in">
+    <span class="banner-tag">Coming soon</span>
+    <span>Ask Bacon from Claude and ChatGPT. An MCP connector is on its way.</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="#top" class="wordmark" aria-label="Bacon home">Bac<svg class="snout" viewBox="0 0 30 24" aria-hidden="true"><ellipse cx="15" cy="12" rx="12.5" ry="9.5" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="11" cy="12" r="2.4" fill="currentColor"/><circle cx="19" cy="12" r="2.4" fill="currentColor"/></svg>n</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#scan">The scan</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <span class="nav-extra">
+        <a href="https://github.com/Michjoejoe/openbacon">GitHub</a>
+        <a class="lang" href="da/" hreflang="da" lang="da">Dansk</a>
+        <a href="https://bacon-app-one.vercel.app/login">Log in</a>
+      </span>
+    </nav>
+    <div class="top-actions">
+      <a class="gh hide-sm" href="https://github.com/Michjoejoe/openbacon" aria-label="Bacon on GitHub" title="Bacon on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="lang hide-sm" href="da/" hreflang="da" lang="da">Dansk</a>
+      <a class="btn btn-secondary hide-sm" href="https://bacon-app-one.vercel.app/login">Log in</a>
+      <a class="btn btn-primary" href="#pilot">Book a pilot</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas class="dots" id="dots" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="pill"><span class="dot dot-live" aria-hidden="true"></span>Open source · Hosted in the EU</span>
+      <h1 id="hero-title">The self-driving AI office. <span class="punch">Open source.</span></h1>
+      <p class="hero-lead">Bacon interviews your people, finds the AI tools already in use and turns it all into use cases you can act on. You approve, edit or say no.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href="#pilot">Book a pilot</a>
+        <a class="btn btn-secondary btn-lg" href="#how">See how it works</a>
+      </div>
+      <p class="fine">For companies with 50–500 people. Team level only.</p>
+    </div>
+    <div class="hero-pig">
+      <div class="pig-roll">
+        <img src="img/hero-pig.svg" width="480" height="760" alt="Bacon's mascot: an ink-drawn pig in amber sunglasses on a skateboard.">
+        <canvas class="pig-dust" id="pig-dust" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="sec sec-rule" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">How it works</span>
+      <h2 id="how-title">One loop. <span class="punch">You make the calls.</span></h2>
+      <p class="lead">Interviews and the scan feed the use cases. You pick what to try, and Bacon writes the brief. The rest is on its way, and marked as such.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="tile tile-mail" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>
+        <h3>Discover</h3>
+        <p>Find the AI tools people sign in to with their work account. Read-only, through Microsoft Entra.</p>
+      </article>
+      <article class="card">
+        <span class="tile tile-cat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v10M8 9v4a4 4 0 0 0 8 0V9M12 18v2"/></svg></span>
+        <h3>Listen</h3>
+        <p>A five-minute chat with each employee, typed or spoken. Answers become ranked use cases per team.</p>
+      </article>
+      <article class="card">
+        <span class="tile tile-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h3>Decide</h3>
+        <p>Three decisions a week, with the reasons and the sources. Approve, edit or say no.</p>
+      </article>
+      <article class="card">
+        <span class="tile tile-docs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M10 13h5M10 16h5"/></svg></span>
+        <h3>Build</h3>
+        <p>A build brief for every pilot: the problem, the fix and the human check. Nothing goes live without an owner.</p>
+      </article>
+      <article class="card card-soon">
+        <span class="tile tile-mail" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14v9H9l-4 4z"/></svg></span>
+        <h3>Ask <span class="soon">Coming soon</span></h3>
+        <p>Ask Bacon from Claude or ChatGPT about your tools, use cases and interviews. Every answer cites its source.</p>
+      </article>
+      <article class="card card-soon">
+        <span class="tile tile-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg></span>
+        <h3>Govern <span class="soon">Coming soon</span></h3>
+        <p>An AI register that fills itself in, with a suggested risk class and disclosure texts. You approve.</p>
+      </article>
+      <article class="card card-soon">
+        <span class="tile tile-docs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-6"/></svg></span>
+        <h3>Measure <span class="soon">Coming soon</span></h3>
+        <p>Adoption, time saved and spend in one monthly report.</p>
+      </article>
+      <article class="card card-soon">
+        <span class="tile tile-cat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></span>
+        <h3>Learn <span class="soon">Coming soon</span></h3>
+        <p>Short, role-based courses that cover AI literacy under AI Act article 4.</p>
+      </article>
+      <article class="card card-soon">
+        <span class="tile tile-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5M16 11h5M18.5 8.5v5"/></svg></span>
+        <h3>Agents as colleagues <span class="soon">Coming soon</span></h3>
+        <p>Every agent and tool gets an owner, access rights and a cost you can see.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- The free scan -->
+<section class="sec theme-dark" id="scan" aria-labelledby="scan-title">
+  <div class="wrap split">
+    <div class="split-copy">
+      <div class="head">
+        <span class="eyebrow">The free scan</span>
+        <h2 id="scan-title">What's really in use. <span class="punch">Not what people guess.</span></h2>
+        <p class="lead">Connect Microsoft Entra with read-only access. Bacon looks through the apps people sign in to with their work account and the permissions they've granted, and picks out the AI tools.</p>
+      </div>
+      <ul class="sources" aria-label="Sources">
+        <li><span class="dot dot-live" aria-hidden="true"></span>Microsoft Entra <span class="src-state">Live · read-only</span></li>
+        <li><span class="dot dot-off" aria-hidden="true"></span>e-conomic <span class="src-state">Coming soon</span></li>
+      </ul>
+      <p class="body">Accounting is next, so you will also see what you pay for. Bacon never writes to your systems.</p>
+      <div class="actions"><a class="btn btn-primary btn-lg" href="#pilot">Book a pilot</a></div>
+    </div>
+    <figure class="panel" aria-labelledby="scan-cap">
+      <div class="panel-top"><span class="dot dot-live" aria-hidden="true"></span>Scan finished · Microsoft Entra</div>
+      <div class="stats">
+        <div class="stat"><span class="stat-n">14</span><span class="stat-k">AI apps found</span></div>
+        <div class="stat"><span class="stat-n">6</span><span class="stat-k">can read mail or files</span></div>
+        <div class="stat"><span class="stat-n">4</span><span class="stat-k">consented by users, not IT</span></div>
+      </div>
+      <ul class="rows">
+        <li><span class="dot dot-cat" aria-hidden="true"></span><span class="row-name">Meeting notes app · Sales</span><span class="row-meta">Reads calendar and mail</span></li>
+        <li><span class="dot dot-cat" aria-hidden="true"></span><span class="row-name">ChatGPT</span><span class="row-meta">11 people · user consent</span></li>
+        <li><span class="dot dot-docs" aria-hidden="true"></span><span class="row-name">Microsoft 365 Copilot</span><span class="row-meta">Approved by IT</span></li>
+      </ul>
+      <figcaption class="fine" id="scan-cap">Example scan. Your numbers will differ.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Listen -->
+<section class="sec" id="listen" aria-labelledby="listen-title">
+  <div class="wrap split split-rev">
+    <div class="split-copy">
+      <div class="head">
+        <span class="eyebrow">Listen</span>
+        <h2 id="listen-title">A five-minute chat. <span class="punch">On their phone, typed or spoken.</span></h2>
+        <p class="lead">Everyone gets a link. No app, no login. Bacon says it's an AI before it starts, asks about the work, and listens to what is said, never how.</p>
+      </div>
+      <p class="body">Answers are pooled per team and stored without a person ID. In Danish and English today.</p>
+    </div>
+    <figure class="panel panel-light" aria-labelledby="chat-cap">
+      <div class="panel-top"><span class="dot dot-cat working" aria-hidden="true"></span>Interview · Sales · on a phone</div>
+      <p class="msg msg-bot"><span class="who">Bacon</span>Hi, I'm Bacon, an AI. Your answers are shared by team, never by name.</p>
+      <p class="msg msg-bot"><span class="who">Bacon</span>What takes up most of your week?</p>
+      <p class="msg msg-me"><span class="who">Employee</span>Writing up notes after every customer call.</p>
+      <p class="msg msg-bot"><span class="who">Bacon</span>About how many hours a week go to that?</p>
+      <div class="choices" aria-hidden="true"><span>1–2 h</span><span>3–5 h</span><span>More than 5 h</span></div>
+      <p class="msg msg-result"><span class="who">Use case added</span>Calls turn into notes · about 4 h a week in Sales</p>
+      <figcaption class="sr-only" id="chat-cap">An example interview: Bacon says it is an AI, asks what takes time and turns the answer into a use case.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- You decide -->
+<section class="sec sec-tight" id="decide" aria-labelledby="decide-title">
+  <div class="wrap">
+    <div class="decide-top">
+      <div class="head">
+        <span class="eyebrow">You decide</span>
+        <h2 id="decide-title">Bacon does the groundwork. <span class="punch">You make the calls.</span></h2>
+        <p class="lead">Bacon suggests and drafts. Nothing moves until a person says yes, and then only as a new suggestion or task, never a deletion.</p>
+      </div>
+      <figure class="scene">
+        <img src="img/scene-coffee.svg" width="600" height="800" loading="lazy" alt="The pig in sunglasses on a skateboard, holding a coffee.">
+        <figcaption>You approve. Bacon does the typing.</figcaption>
+      </figure>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="bar bar-mail" aria-hidden="true"></span><b>Suggest</b><span>Bacon flags a use case or a tool and ranks it, with sources.</span></li>
+      <li class="step"><span class="bar bar-chat" aria-hidden="true"></span><b>Draft</b><span>Bacon writes the build brief. It waits for you.</span></li>
+      <li class="step"><span class="bar bar-docs" aria-hidden="true"></span><b>You approve</b><span>Approve, edit or say no. Nothing goes live without an owner.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Ask + Trust -->
+<section class="sec theme-dark" id="trust" aria-label="Ask and trust">
+  <div class="wrap duo">
+    <article class="panel duo-card">
+      <span class="eyebrow">Ask</span>
+      <h3 class="h3-big">Ask Bacon. <span class="punch">Every answer cites its source.</span></h3>
+      <p class="body">Ask about your use cases, tools and interviews inside Bacon. Soon from Claude and ChatGPT too.</p>
+      <div class="qa">
+        <span class="q">Which team loses the most time to notes?</span>
+        <span class="a">Sales. 9 of 11 mentioned it in their interview. <span class="ref">Interviews · Sales</span> <span class="ref">Use case</span></span>
+      </div>
+      <span class="chip"><span class="dot dot-cat" aria-hidden="true"></span>MCP for Claude and ChatGPT · Coming soon</span>
+    </article>
+    <article class="panel duo-card">
+      <span class="eyebrow">Trust</span>
+      <h3 class="h3-big">Team level. <span class="punch">Never per person.</span></h3>
+      <p class="body">Bacon never ranks who adopts and who resists. That keeps works councils and union reps on side.</p>
+      <ul class="checks">
+        <li><span class="dot dot-live" aria-hidden="true"></span>Hosted in the EU</li>
+        <li><span class="dot dot-live" aria-hidden="true"></span>Read-only access to your systems</li>
+        <li><span class="dot dot-live" aria-hidden="true"></span>No emotion recognition: what is said, never how</li>
+        <li><span class="dot dot-live" aria-hidden="true"></span>Says it's an AI before every interview</li>
+        <li><span class="dot dot-live" aria-hidden="true"></span>Raw audio deleted after transcription</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- Where we fit -->
+<section class="sec" id="fit" aria-labelledby="fit-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Where we fit</span>
+      <h2 id="fit-title">Software, not a consultancy. <span class="punch">And not a blank board.</span></h2>
+    </div>
+    <div class="cards cards-3">
+      <article class="card"><h3>Versus spreadsheets and Notion</h3><p>The structure is built in and the data collects itself. You stop typing and start deciding.</p></article>
+      <article class="card"><h3>Versus a consulting programme</h3><p>The same loop, running every month, at a software price.</p></article>
+      <article class="card"><h3>Where we lose</h3><p>Companies with a full AI team and a legal department. They need a GRC suite. Not our game.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Measure -->
+<section class="sec sec-rule" id="measure" aria-labelledby="measure-title">
+  <div class="wrap">
+    <div class="split split-rev measure-top">
+      <div class="split-copy">
+        <div class="head">
+          <span class="eyebrow">Measure <span class="soon">Coming soon</span></span>
+          <h2 id="measure-title">One report a month. <span class="punch">Readable in one sitting.</span></h2>
+          <p class="lead">On the first of the month, Bacon will write three numbers and three recommendations, each linked to its source.</p>
+        </div>
+        <ul class="checks checks-light">
+          <li><span class="dot dot-docs" aria-hidden="true"></span>Adoption per team, never per person</li>
+          <li><span class="dot dot-docs" aria-hidden="true"></span>Time saved, confirmed by the people who saved it</li>
+          <li><span class="dot dot-docs" aria-hidden="true"></span>Spend from your books, not from guesses</li>
+        </ul>
+      </div>
+      <figure class="scene scene-lg">
+        <img src="img/scene-newspaper.svg" width="600" height="800" loading="lazy" alt="The pig in sunglasses on a stool, reading The Daily Bacon.">
+      </figure>
+    </div>
+
+    <div class="calc-card" id="value">
+      <form class="calc" aria-label="Value calculator" onsubmit="return false">
+        <h3>Until then, an estimate</h3>
+        <div class="slider">
+          <div class="slider-top"><label for="v-emp">Employees</label><output id="o-emp" for="v-emp">200</output></div>
+          <input id="v-emp" type="range" min="50" max="500" step="10" value="200">
+        </div>
+        <div class="slider">
+          <div class="slider-top"><label for="v-hrs">Hours saved per person a week</label><output id="o-hrs" for="v-hrs">2 h</output></div>
+          <input id="v-hrs" type="range" min="0.5" max="5" step="0.5" value="2">
+        </div>
+        <div class="slider">
+          <div class="slider-top"><label for="v-cost">Cost of an hour</label><output id="o-cost" for="v-cost">€50</output></div>
+          <input id="v-cost" type="range" min="25" max="100" step="5" value="50">
+        </div>
+        <p class="fine">We assume <b>3 in 10 employees</b> get a use case that works, and <b>46 working weeks</b> a year.</p>
+      </form>
+      <div class="results" aria-live="polite">
+        <div class="result"><span class="stat-k">Worth</span><span class="stat-n" id="r-money">€276,000</span><span class="result-sub">a year, from <span id="r-hours">5,520 h</span> back.</span></div>
+        <div class="result"><span class="stat-k">Pays back</span><span class="stat-n" id="r-roi">32×</span><span class="result-sub">what <span id="r-plan">Bacon Growth</span> costs you in a year.</span></div>
+        <p class="fine">An estimate, not a promise.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="sec theme-dark" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <div class="pricing-head">
+      <div class="head">
+        <span class="eyebrow">Pricing</span>
+        <h2 id="pricing-title">Priced by company size. <span class="punch">Unlimited users.</span></h2>
+        <p class="lead">Pay for the size of your company, not for every seat that looks at a report.</p>
+      </div>
+      <div class="billing-wrap">
+        <div class="billing" role="group" aria-label="Billing period">
+          <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" data-billing="yearly" aria-pressed="false">Yearly <span class="save">−20%</span></button>
+        </div>
+        <p class="fine" aria-live="polite"><span id="billing-note">Billed monthly. Switch to yearly and save 20%.</span></p>
+      </div>
+    </div>
+
+    <article class="panel free" id="open-source" aria-labelledby="free-title">
+      <div class="free-copy">
+        <span class="plan-name" id="free-title">Community</span>
+        <span class="free-price">Free <span class="plan-for">Self-hosted, open source</span></span>
+        <p class="body">Run Bacon's core on your own servers with your own AI keys. No licence fee, no seat count.</p>
+      </div>
+      <ul class="feat free-feat"><li>AI scan</li><li>AI register</li><li>Idea pipeline</li><li>Unlimited users</li><li>Bring your own API keys</li></ul>
+      <a class="btn btn-secondary btn-lg" href="#faq-self-host">Self-host for free</a>
+    </article>
+
+    <div class="plans">
+      <article class="panel plan">
+        <span class="plan-name">Start</span>
+        <span class="plan-price"><span class="was" data-was="390"></span><span data-price="390">€390</span><small>/ month</small></span>
+        <span class="plan-for">50–150 employees</span>
+        <ul class="feat"><li>Hosted in the EU</li><li>AI Act documentation</li><li>100 interviews a year</li></ul>
+        <a class="btn btn-secondary btn-lg" href="#pilot">Book a pilot</a>
+      </article>
+      <article class="panel plan plan-rec">
+        <span class="plan-name">Growth <span class="rec">Recommended</span></span>
+        <span class="plan-price"><span class="was" data-was="890"></span><span data-price="890">€890</span><small>/ month</small></span>
+        <span class="plan-for">150–500 employees</span>
+        <ul class="feat"><li><b>Everything in Start</b></li><li>Adoption, spend and monthly report</li><li>SSO and DPO overview</li><li>300 interviews a year</li></ul>
+        <a class="btn btn-primary btn-lg" href="#pilot">Book a pilot</a>
+      </article>
+      <article class="panel plan">
+        <span class="plan-name">Enterprise</span>
+        <span class="plan-price plan-price-text">Contact for price</span>
+        <span class="plan-for">500+ employees</span>
+        <ul class="feat"><li>Multiple companies</li><li>SLA and API</li><li>Dedicated EU hosting</li></ul>
+        <a class="btn btn-secondary btn-lg" href="#pilot">Talk to us</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div class="head">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title">Good questions. <span class="punch">Straight answers.</span></h2>
+    </div>
+    <div class="faq-list">
+      <details name="faq" open><summary>What does Bacon actually do?</summary><p>It interviews your people, finds the AI tools already in use and turns it into use cases you can act on. You approve, edit or say no.</p></details>
+      <details name="faq"><summary>Is it open source?</summary><p>Yes. Bacon's core is open source. Self-host the Community edition for free, or let us host it in the EU.</p></details>
+      <details name="faq" id="faq-self-host"><summary>What do I need to self-host?</summary><p>Your own API keys for the AI model and voice agent. You pay those providers directly.</p></details>
+      <details name="faq"><summary>Can you see what each employee says?</summary><p>No. Everything is shown per team, and findings are stored without a person ID. Bacon never scores people.</p></details>
+      <details name="faq"><summary>Where does our data live?</summary><p>In the EU. Access to your systems is read-only, and raw audio is deleted after transcription unless you choose otherwise.</p></details>
+      <details name="faq"><summary>How long does it take to get started?</summary><p>About an hour of your time. Your people just open a link on their phone, with no app and no login.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="sec final sec-rule" id="pilot" aria-labelledby="pilot-title">
+  <div class="wrap final-in">
+    <div class="final-copy">
+      <span class="pill"><span class="dot dot-cat" aria-hidden="true"></span>Pilot · three Nordic companies this quarter</span>
+      <h2 id="pilot-title">See what AI is worth to you. <span class="punch">In 90 days.</span></h2>
+      <ul class="final-points">
+        <li>About an hour of your time to get started</li>
+        <li>Your people open a link on their phone. No app, no login</li>
+        <li>Hosted in the EU, shown per team only</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href="mailto:hello@heybacon.ai?subject=Bacon%20pilot">Book a pilot</a>
+        <a class="btn btn-secondary btn-lg" href="mailto:hello@heybacon.ai">hello@heybacon.ai</a>
+      </div>
+    </div>
+    <img class="final-pig" src="img/pig-cool.svg" width="600" height="800" loading="lazy" alt="">
+  </div>
+</section>
+
+</main>
+
+<footer class="foot theme-dark">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="wordmark" role="img" aria-label="Bacon">Bac<svg class="snout" viewBox="0 0 30 24" aria-hidden="true"><ellipse cx="15" cy="12" rx="12.5" ry="9.5" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="11" cy="12" r="2.4" fill="currentColor"/><circle cx="19" cy="12" r="2.4" fill="currentColor"/></svg>n</span>
+      <p><strong>The self-driving AI office. Open source.</strong><br>Made in the Nordics. Hosted in the EU.</p>
+      <div class="social" role="group" aria-label="Bacon on social media">
+        <span role="img" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
+        <span role="img" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+      </div>
+    </div>
+    <div class="foot-links">
+      <div><b>Product</b><a href="#how">How it works</a><a href="#scan">The scan</a><a href="#pricing">Pricing</a><a href="#open-source">Open source</a><a href="#faq">FAQ</a><span class="foot-soon">MCP for Claude and ChatGPT – coming soon</span></div>
+      <div><b>Company</b><a href="#pilot">Book a pilot</a><a href="https://bacon-app-one.vercel.app/login">Log in</a><a href="mailto:hello@heybacon.ai">hello@heybacon.ai</a><a class="lang" href="da/" hreflang="da" lang="da">Dansk</a></div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>A product from <a href="https://joejoe.agency" rel="noopener">joejoe.agency</a></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>

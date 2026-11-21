@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+supabase/.temp/
+landing/dist/
+.vercel
+bun.lock
+
+# Agent worktrees
+.claude/worktrees/

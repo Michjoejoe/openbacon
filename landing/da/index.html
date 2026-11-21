@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bacon – det selvkørende AI-kontor. Open source.</title>
+<meta name="description" content="Bacon interviewer jeres medarbejdere, finder de AI-værktøjer, der bliver brugt, og gør det til use cases, I kan handle på. Til virksomheder med 50–500 ansatte. Du godkender bare.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bacon – det selvkørende AI-kontor">
+<meta property="og:description" content="Bacon interviewer jeres medarbejdere og finder de AI-værktøjer, der bliver brugt. Du godkender, retter eller siger nej. Til AI-ansvarlige i virksomheder med 50–500 ansatte.">
+<meta property="og:url" content="https://bacon-landing.vercel.app/da/">
+<link rel="alternate" hreflang="en" href="https://bacon-landing.vercel.app/">
+<link rel="alternate" hreflang="da" href="https://bacon-landing.vercel.app/da/">
+<link rel="alternate" hreflang="x-default" href="https://bacon-landing.vercel.app/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../design-system/v2/tokens.css">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a href="#main" class="skip">Spring til indhold</a>
+
+<div class="banner theme-dark" role="note">
+  <div class="wrap banner-in">
+    <span class="banner-tag">Kommer snart</span>
+    <span>Spørg Bacon direkte fra Claude og ChatGPT. En MCP-connector er på vej.</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="#top" class="wordmark" aria-label="Bacon forside">Bac<svg class="snout" viewBox="0 0 30 24" aria-hidden="true"><ellipse cx="15" cy="12" rx="12.5" ry="9.5" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="11" cy="12" r="2.4" fill="currentColor"/><circle cx="19" cy="12" r="2.4" fill="currentColor"/></svg>n</a>
+    <nav class="nav" id="nav" aria-label="Hovedmenu">
+      <a href="#how">Sådan virker det</a>
+      <a href="#scan">Scanningen</a>
+      <a href="#pricing">Priser</a>
+      <a href="#faq">FAQ</a>
+      <span class="nav-extra">
+        <a href="https://github.com/Michjoejoe/openbacon">GitHub</a>
+        <a class="lang" href="../" hreflang="en" lang="en">English</a>
+        <a href="https://bacon-app-one.vercel.app/login">Log ind</a>
+      </span>
+    </nav>
+    <div class="top-actions">
+      <a class="gh hide-sm" href="https://github.com/Michjoejoe/openbacon" aria-label="Bacon på GitHub" title="Bacon på GitHub"><svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="lang hide-sm" href="../" hreflang="en" lang="en">English</a>
+      <a class="btn btn-secondary hide-sm" href="https://bacon-app-one.vercel.app/login">Log ind</a>
+      <a class="btn btn-primary" href="#pilot">Book en pilot</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="m1" d="M4 8h16"/><path class="m2" d="M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <canvas class="dots" id="dots" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="pill"><span class="dot dot-live" aria-hidden="true"></span>Open source · Hostet i EU</span>
+      <h1 id="hero-title">Det selvkørende AI-kontor. <span class="punch">Open source.</span></h1>
+      <p class="hero-lead">Bacon interviewer jeres medarbejdere, finder de AI-værktøjer, der allerede bliver brugt, og gør det hele til use cases, I kan handle på. Du godkender, retter eller siger nej.</p>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href="#pilot">Book en pilot</a>
+        <a class="btn btn-secondary btn-lg" href="#how">Se, hvordan det virker</a>
+      </div>
+      <p class="fine">Til virksomheder med 50–500 ansatte. Kun på teamniveau.</p>
+    </div>
+    <div class="hero-pig">
+      <div class="pig-roll">
+        <img src="../img/hero-pig.svg" width="480" height="760" alt="Bacons maskot: en tuschtegnet gris med ravgule solbriller på et skateboard.">
+        <canvas class="pig-dust" id="pig-dust" aria-hidden="true"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="sec sec-rule" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Sådan virker det</span>
+      <h2 id="how-title">Ét kredsløb. <span class="punch">Du træffer beslutningerne.</span></h2>
+      <p class="lead">Interviews og scanningen giver use cases. Du vælger, hvad I prøver, og Bacon skriver briefen. Resten er på vej, og det står der.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="tile tile-mail" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>
+        <h3>Opdag</h3>
+        <p>Find de AI-værktøjer, folk logger ind i med deres arbejdskonto. Kun læseadgang, via Microsoft Entra.</p>
+      </article>
+      <article class="card">
+        <span class="tile tile-cat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v10M8 9v4a4 4 0 0 0 8 0V9M12 18v2"/></svg></span>
+        <h3>Lyt</h3>
+        <p>En chat på fem minutter med hver medarbejder, skrevet eller talt. Svarene bliver til prioriterede use cases pr. team.</p>
+      </article>
+      <article class="card">
+        <span class="tile tile-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h3>Beslut</h3>
+        <p>Tre beslutninger om ugen, med begrundelser og kilder. Godkend, ret eller sig nej.</p>
+      </article>
+      <article class="card">
+        <span class="tile tile-docs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4h7l4 4v12H7z"/><path d="M14 4v4h4M10 13h5M10 16h5"/></svg></span>
+        <h3>Byg</h3>
+        <p>En byggebrief til hver pilot: problemet, løsningen og det menneskelige tjek. Intet går i drift uden en ejer.</p>
+      </article>
+      <article class="card card-soon">
+        <span class="tile tile-mail" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6h14v9H9l-4 4z"/></svg></span>
+        <h3>Spørg <span class="soon">Kommer snart</span></h3>
+        <p>Spørg Bacon fra Claude eller ChatGPT om jeres værktøjer, use cases og interviews. Hvert svar angiver sin kilde.</p>
+      </article>
+      <article class="card card-soon">
+        <span class="tile tile-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg></span>
+        <h3>Styr <span class="soon">Kommer snart</span></h3>
+        <p>Et AI-register, der udfylder sig selv, med forslag til risikoklasse og oplysningstekster. Du godkender.</p>
+      </article>
+      <article class="card card-soon">
+        <span class="tile tile-docs" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-6"/></svg></span>
+        <h3>Mål <span class="soon">Kommer snart</span></h3>
+        <p>Udbredelse, sparet tid og forbrug i én månedsrapport.</p>
+      </article>
+      <article class="card card-soon">
+        <span class="tile tile-cat" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg></span>
+        <h3>Lær <span class="soon">Kommer snart</span></h3>
+        <p>Korte, rollebaserede kurser, der dækker AI-kompetencer efter AI Act artikel 4.</p>
+      </article>
+      <article class="card card-soon">
+        <span class="tile tile-chat" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5M16 11h5M18.5 8.5v5"/></svg></span>
+        <h3>Agenter som kolleger <span class="soon">Kommer snart</span></h3>
+        <p>Hver agent og hvert værktøj får en ejer, adgangsrettigheder og en pris, du kan se.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- The free scan -->
+<section class="sec theme-dark" id="scan" aria-labelledby="scan-title">
+  <div class="wrap split">
+    <div class="split-copy">
+      <div class="head">
+        <span class="eyebrow">Den gratis scanning</span>
+        <h2 id="scan-title">Det, der faktisk bliver brugt. <span class="punch">Ikke det, folk gætter på.</span></h2>
+        <p class="lead">Forbind Microsoft Entra med kun læseadgang. Bacon kigger på de apps, folk logger ind i med deres arbejdskonto, og de rettigheder, de har givet, og finder AI-værktøjerne.</p>
+      </div>
+      <ul class="sources" aria-label="Kilder">
+        <li><span class="dot dot-live" aria-hidden="true"></span>Microsoft Entra <span class="src-state">Kører · kun læseadgang</span></li>
+        <li><span class="dot dot-off" aria-hidden="true"></span>e-conomic <span class="src-state">Kommer snart</span></li>
+      </ul>
+      <p class="body">Regnskab kommer som det næste, så I også kan se, hvad I betaler for. Bacon skriver aldrig i jeres systemer.</p>
+      <div class="actions"><a class="btn btn-primary btn-lg" href="#pilot">Book en pilot</a></div>
+    </div>
+    <figure class="panel" aria-labelledby="scan-cap">
+      <div class="panel-top"><span class="dot dot-live" aria-hidden="true"></span>Scanning færdig · Microsoft Entra</div>
+      <div class="stats">
+        <div class="stat"><span class="stat-n">14</span><span class="stat-k">AI-apps fundet</span></div>
+        <div class="stat"><span class="stat-n">6</span><span class="stat-k">kan læse mail eller filer</span></div>
+        <div class="stat"><span class="stat-n">4</span><span class="stat-k">godkendt af brugere, ikke IT</span></div>
+      </div>
+      <ul class="rows">
+        <li><span class="dot dot-cat" aria-hidden="true"></span><span class="row-name">Mødenote-app · Salg</span><span class="row-meta">Læser kalender og mail</span></li>
+        <li><span class="dot dot-cat" aria-hidden="true"></span><span class="row-name">ChatGPT</span><span class="row-meta">11 personer · brugergodkendt</span></li>
+        <li><span class="dot dot-docs" aria-hidden="true"></span><span class="row-name">Microsoft 365 Copilot</span><span class="row-meta">Godkendt af IT</span></li>
+      </ul>
+      <figcaption class="fine" id="scan-cap">Eksempel på en scanning. Jeres tal vil være anderledes.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Listen -->
+<section class="sec" id="listen" aria-labelledby="listen-title">
+  <div class="wrap split split-rev">
+    <div class="split-copy">
+      <div class="head">
+        <span class="eyebrow">Lyt</span>
+        <h2 id="listen-title">En chat på fem minutter. <span class="punch">På telefonen, skrevet eller talt.</span></h2>
+        <p class="lead">Alle får et link. Ingen app, intet login. Bacon siger, at den er en AI, før den starter, spørger ind til arbejdet og lytter til, hvad der bliver sagt, aldrig hvordan.</p>
+      </div>
+      <p class="body">Svarene samles pr. team og gemmes uden person-id. På dansk og engelsk i dag.</p>
+    </div>
+    <figure class="panel panel-light" aria-labelledby="chat-cap">
+      <div class="panel-top"><span class="dot dot-cat working" aria-hidden="true"></span>Interview · Salg · på telefonen</div>
+      <p class="msg msg-bot"><span class="who">Bacon</span>Hej, jeg er Bacon, en AI. Dine svar deles pr. team, aldrig med navn.</p>
+      <p class="msg msg-bot"><span class="who">Bacon</span>Hvad bruger du mest tid på i din uge?</p>
+      <p class="msg msg-me"><span class="who">Medarbejder</span>At skrive noter efter hvert kundeopkald.</p>
+      <p class="msg msg-bot"><span class="who">Bacon</span>Cirka hvor mange timer om ugen går der til det?</p>
+      <div class="choices" aria-hidden="true"><span>1–2 t</span><span>3–5 t</span><span>Mere end 5 t</span></div>
+      <p class="msg msg-result"><span class="who">Use case tilføjet</span>Opkald bliver til noter · ca. 4 t om ugen i Salg</p>
+      <figcaption class="sr-only" id="chat-cap">Et eksempel på et interview: Bacon siger, at den er en AI, spørger, hvad der tager tid, og gør svaret til en use case.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- You decide -->
+<section class="sec sec-tight" id="decide" aria-labelledby="decide-title">
+  <div class="wrap">
+    <div class="decide-top">
+      <div class="head">
+        <span class="eyebrow">Du bestemmer</span>
+        <h2 id="decide-title">Bacon laver forarbejdet. <span class="punch">Du træffer beslutningerne.</span></h2>
+        <p class="lead">Bacon foreslår og skriver udkast. Intet sker, før et menneske siger ja, og så kun som et nyt forslag eller en ny opgave, aldrig en sletning.</p>
+      </div>
+      <figure class="scene">
+        <img src="../img/scene-coffee.svg" width="600" height="800" loading="lazy" alt="Grisen med solbriller på et skateboard med en kop kaffe.">
+        <figcaption>Du godkender. Bacon skriver.</figcaption>
+      </figure>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="bar bar-mail" aria-hidden="true"></span><b>Forslag</b><span>Bacon peger på en use case eller et værktøj og prioriterer det, med kilder.</span></li>
+      <li class="step"><span class="bar bar-chat" aria-hidden="true"></span><b>Udkast</b><span>Bacon skriver byggebriefen. Den venter på dig.</span></li>
+      <li class="step"><span class="bar bar-docs" aria-hidden="true"></span><b>Du godkender</b><span>Godkend, ret eller sig nej. Intet går i drift uden en ejer.</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Ask + Trust -->
+<section class="sec theme-dark" id="trust" aria-label="Spørg og tillid">
+  <div class="wrap duo">
+    <article class="panel duo-card">
+      <span class="eyebrow">Spørg</span>
+      <h3 class="h3-big">Spørg Bacon. <span class="punch">Hvert svar har en kilde.</span></h3>
+      <p class="body">Spørg om jeres use cases, værktøjer og interviews inde i Bacon. Snart også fra Claude og ChatGPT.</p>
+      <div class="qa">
+        <span class="q">Hvilket team bruger mest tid på noter?</span>
+        <span class="a">Salg. 9 ud af 11 nævnte det i deres interview. <span class="ref">Interviews · Salg</span> <span class="ref">Use case</span></span>
+      </div>
+      <span class="chip"><span class="dot dot-cat" aria-hidden="true"></span>MCP til Claude og ChatGPT · Kommer snart</span>
+    </article>
+    <article class="panel duo-card">
+      <span class="eyebrow">Tillid</span>
+      <h3 class="h3-big">Teamniveau. <span class="punch">Aldrig pr. person.</span></h3>
+      <p class="body">Bacon rangerer aldrig, hvem der tager AI til sig, og hvem der ikke gør. Det holder samarbejdsudvalg og tillidsfolk med om bordet.</p>
+      <ul class="checks">
+        <li><span class="dot dot-live" aria-hidden="true"></span>Hostet i EU</li>
+        <li><span class="dot dot-live" aria-hidden="true"></span>Kun læseadgang til jeres systemer</li>
+        <li><span class="dot dot-live" aria-hidden="true"></span>Ingen følelsesgenkendelse: hvad der bliver sagt, aldrig hvordan</li>
+        <li><span class="dot dot-live" aria-hidden="true"></span>Siger, at den er en AI, før hvert interview</li>
+        <li><span class="dot dot-live" aria-hidden="true"></span>Rå lyd slettes efter transskription</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- Where we fit -->
+<section class="sec" id="fit" aria-labelledby="fit-title">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Hvor vi passer ind</span>
+      <h2 id="fit-title">Software, ikke rådgivning. <span class="punch">Og ikke en tom tavle.</span></h2>
+    </div>
+    <div class="cards cards-3">
+      <article class="card"><h3>I stedet for regneark og Notion</h3><p>Strukturen er bygget ind, og data samler sig selv. Du holder op med at taste og begynder at beslutte.</p></article>
+      <article class="card"><h3>I stedet for et rådgivningsforløb</h3><p>Det samme kredsløb, hver måned, til en softwarepris.</p></article>
+      <article class="card"><h3>Hvor vi taber</h3><p>Virksomheder med et helt AI-team og en juridisk afdeling. De har brug for en GRC-løsning. Det er ikke os.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- Measure -->
+<section class="sec sec-rule" id="measure" aria-labelledby="measure-title">
+  <div class="wrap">
+    <div class="split split-rev measure-top">
+      <div class="split-copy">
+        <div class="head">
+          <span class="eyebrow">Mål <span class="soon">Kommer snart</span></span>
+          <h2 id="measure-title">Én rapport om måneden. <span class="punch">Læst i ét stræk.</span></h2>
+          <p class="lead">Den første i hver måned skriver Bacon tre tal og tre anbefalinger, hver med link til sin kilde.</p>
+        </div>
+        <ul class="checks checks-light">
+          <li><span class="dot dot-docs" aria-hidden="true"></span>Udbredelse pr. team, aldrig pr. person</li>
+          <li><span class="dot dot-docs" aria-hidden="true"></span>Sparet tid, bekræftet af dem, der sparede den</li>
+          <li><span class="dot dot-docs" aria-hidden="true"></span>Forbrug fra jeres regnskab, ikke fra gæt</li>
+        </ul>
+      </div>
+      <figure class="scene scene-lg">
+        <img src="../img/scene-newspaper.svg" width="600" height="800" loading="lazy" alt="Grisen med solbriller på en skammel, mens den læser The Daily Bacon.">
+      </figure>
+    </div>
+
+    <div class="calc-card" id="value">
+      <form class="calc" aria-label="Værdiberegner" onsubmit="return false">
+        <h3>Indtil da: et skøn</h3>
+        <div class="slider">
+          <div class="slider-top"><label for="v-emp">Ansatte</label><output id="o-emp" for="v-emp">200</output></div>
+          <input id="v-emp" type="range" min="50" max="500" step="10" value="200">
+        </div>
+        <div class="slider">
+          <div class="slider-top"><label for="v-hrs">Sparede timer pr. person om ugen</label><output id="o-hrs" for="v-hrs">2 t</output></div>
+          <input id="v-hrs" type="range" min="0.5" max="5" step="0.5" value="2">
+        </div>
+        <div class="slider">
+          <div class="slider-top"><label for="v-cost">Pris for en time</label><output id="o-cost" for="v-cost">375 kr.</output></div>
+          <input id="v-cost" type="range" min="200" max="750" step="25" value="375">
+        </div>
+        <p class="fine">Vi regner med, at <b>3 ud af 10 ansatte</b> får en use case, der virker, og <b>46 arbejdsuger</b> om året.</p>
+      </form>
+      <div class="results" aria-live="polite">
+        <div class="result"><span class="stat-k">Værdi</span><span class="stat-n" id="r-money">2.070.000 kr.</span><span class="result-sub">om året, fra <span id="r-hours">5.520 t</span> sparet.</span></div>
+        <div class="result"><span class="stat-k">Tjener sig ind</span><span class="stat-n" id="r-roi">32×</span><span class="result-sub">gange det, <span id="r-plan">Bacon Growth</span> koster jer om året.</span></div>
+        <p class="fine">Et skøn, ikke et løfte.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="sec theme-dark" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <div class="pricing-head">
+      <div class="head">
+        <span class="eyebrow">Priser</span>
+        <h2 id="pricing-title">Pris efter virksomhedens størrelse. <span class="punch">Ubegrænsede brugere.</span></h2>
+        <p class="lead">Betal for virksomhedens størrelse, ikke for hver plads, der kigger på en rapport. Alle priser er ex. moms.</p>
+      </div>
+      <div class="billing-wrap">
+        <div class="billing" role="group" aria-label="Betalingsperiode">
+          <button type="button" data-billing="monthly" aria-pressed="true">Månedligt</button>
+          <button type="button" data-billing="yearly" aria-pressed="false">Årligt <span class="save">−20 %</span></button>
+        </div>
+        <p class="fine" aria-live="polite"><span id="billing-note">Betales månedligt, ex. moms. Skift til årligt, og spar 20 %.</span></p>
+      </div>
+    </div>
+
+    <article class="panel free" id="open-source" aria-labelledby="free-title">
+      <div class="free-copy">
+        <span class="plan-name" id="free-title">Community</span>
+        <span class="free-price">Gratis <span class="plan-for">Hostet af jer selv, open source</span></span>
+        <p class="body">Kør Bacons kerne på jeres egne servere med jeres egne AI-nøgler. Ingen licens, ingen optælling af pladser.</p>
+      </div>
+      <ul class="feat free-feat"><li>AI-scanning</li><li>AI-register</li><li>Idé-pipeline</li><li>Ubegrænsede brugere</li><li>Brug jeres egne API-nøgler</li></ul>
+      <a class="btn btn-secondary btn-lg" href="#faq-self-host">Host det selv gratis</a>
+    </article>
+
+    <div class="plans">
+      <article class="panel plan">
+        <span class="plan-name">Start</span>
+        <span class="plan-price"><span class="was" data-was="2900"></span><span data-price="2900">2.900 kr.</span><small>/ md. ex. moms</small></span>
+        <span class="plan-for">50–150 ansatte</span>
+        <ul class="feat"><li>Hostet i EU</li><li>AI Act-dokumentation</li><li>100 interviews om året</li></ul>
+        <a class="btn btn-secondary btn-lg" href="#pilot">Book en pilot</a>
+      </article>
+      <article class="panel plan plan-rec">
+        <span class="plan-name">Growth <span class="rec">Anbefalet</span></span>
+        <span class="plan-price"><span class="was" data-was="6600"></span><span data-price="6600">6.600 kr.</span><small>/ md. ex. moms</small></span>
+        <span class="plan-for">150–500 ansatte</span>
+        <ul class="feat"><li><b>Alt i Start</b></li><li>Udbredelse, forbrug og månedsrapport</li><li>SSO og DPO-overblik</li><li>300 interviews om året</li></ul>
+        <a class="btn btn-primary btn-lg" href="#pilot">Book en pilot</a>
+      </article>
+      <article class="panel plan">
+        <span class="plan-name">Enterprise</span>
+        <span class="plan-price plan-price-text">Kontakt os for pris</span>
+        <span class="plan-for">500+ ansatte</span>
+        <ul class="feat"><li>Flere selskaber</li><li>SLA og API</li><li>Dedikeret hosting i EU</li></ul>
+        <a class="btn btn-secondary btn-lg" href="#pilot">Tal med os</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div class="head">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title">Gode spørgsmål. <span class="punch">Ærlige svar.</span></h2>
+    </div>
+    <div class="faq-list">
+      <details name="faq" open><summary>Hvad gør Bacon egentlig?</summary><p>Den interviewer jeres medarbejdere, finder de AI-værktøjer, der allerede bliver brugt, og gør det til use cases, I kan handle på. Du godkender, retter eller siger nej.</p></details>
+      <details name="faq"><summary>Er det open source?</summary><p>Ja. Bacons kerne er open source. Host Community-udgaven selv gratis, eller lad os hoste den i EU.</p></details>
+      <details name="faq" id="faq-self-host"><summary>Hvad skal jeg bruge for at hoste det selv?</summary><p>Jeres egne API-nøgler til AI-modellen og stemmeagenten. I betaler de udbydere direkte.</p></details>
+      <details name="faq"><summary>Kan I se, hvad hver medarbejder siger?</summary><p>Nej. Alt vises pr. team, og fund gemmes uden person-id. Bacon giver aldrig folk en score.</p></details>
+      <details name="faq"><summary>Hvor ligger vores data?</summary><p>I EU. Adgangen til jeres systemer er kun læseadgang, og rå lyd slettes efter transskription, medmindre I vælger andet.</p></details>
+      <details name="faq"><summary>Hvor lang tid tager det at komme i gang?</summary><p>Omkring en time af din tid. Jeres medarbejdere åbner bare et link på telefonen, uden app og uden login.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="sec final sec-rule" id="pilot" aria-labelledby="pilot-title">
+  <div class="wrap final-in">
+    <div class="final-copy">
+      <span class="pill"><span class="dot dot-cat" aria-hidden="true"></span>Pilot · tre nordiske virksomheder i dette kvartal</span>
+      <h2 id="pilot-title">Se, hvad AI er værd for jer. <span class="punch">På 90 dage.</span></h2>
+      <ul class="final-points">
+        <li>Omkring en time af din tid for at komme i gang</li>
+        <li>Medarbejderne åbner et link på telefonen. Ingen app, intet login</li>
+        <li>Hostet i EU, kun vist pr. team</li>
+      </ul>
+      <div class="actions">
+        <a class="btn btn-primary btn-lg" href="mailto:hello@heybacon.ai?subject=Bacon-pilot">Book en pilot</a>
+        <a class="btn btn-secondary btn-lg" href="mailto:hello@heybacon.ai">hello@heybacon.ai</a>
+      </div>
+    </div>
+    <img class="final-pig" src="../img/pig-cool.svg" width="600" height="800" loading="lazy" alt="">
+  </div>
+</section>
+
+</main>
+
+<footer class="foot theme-dark">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="wordmark" role="img" aria-label="Bacon">Bac<svg class="snout" viewBox="0 0 30 24" aria-hidden="true"><ellipse cx="15" cy="12" rx="12.5" ry="9.5" fill="none" stroke="currentColor" stroke-width="3.6"/><circle cx="11" cy="12" r="2.4" fill="currentColor"/><circle cx="19" cy="12" r="2.4" fill="currentColor"/></svg>n</span>
+      <p><strong>Det selvkørende AI-kontor. Open source.</strong><br>Lavet i Norden. Hostet i EU.</p>
+      <div class="social" role="group" aria-label="Bacon på sociale medier">
+        <span role="img" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
+        <span role="img" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></span>
+      </div>
+    </div>
+    <div class="foot-links">
+      <div><b>Produkt</b><a href="#how">Sådan virker det</a><a href="#scan">Scanningen</a><a href="#pricing">Priser</a><a href="#open-source">Open source</a><a href="#faq">FAQ</a><span class="foot-soon">MCP til Claude og ChatGPT – kommer snart</span></div>
+      <div><b>Virksomhed</b><a href="#pilot">Book en pilot</a><a href="https://bacon-app-one.vercel.app/login">Log ind</a><a href="mailto:hello@heybacon.ai">hello@heybacon.ai</a><a class="lang" href="../" hreflang="en" lang="en">English</a></div>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>Et produkt fra <a href="https://joejoe.agency" rel="noopener">joejoe.agency</a></p>
+  </div>
+</footer>
+
+<script src="../app.js"></script>
+
+</body>
+</html>

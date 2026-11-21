@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Bacon">
+  <rect width="128" height="128" rx="32" fill="#0a0a0a"/>
+  <g transform="translate(19 28) scale(3)" fill="none">
+    <ellipse cx="15" cy="12" rx="12.5" ry="9.5" stroke="#ffffff" stroke-width="3.6"/>
+    <circle cx="11" cy="12" r="2.4" fill="#ffffff"/>
+    <circle cx="19" cy="12" r="2.4" fill="#ffffff"/>
+  </g>
+</svg>

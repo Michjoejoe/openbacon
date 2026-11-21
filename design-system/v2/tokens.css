@@ -1,0 +1,117 @@
+/* Bacon design system v2. Generated from tokens.json, plus a few tokens Bacon needs that the
+   v2 export lacks (danger/warn signals, an AA-safe ink-faint, control outlines, chart and
+   overlay colours). Light is the default; wrap the admin app in .theme-dark. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+:root,
+.theme-light {
+  --surface-000: #ffffff;
+  --surface-050: #fafafa;
+  --surface-100: #f5f5f4;
+  --surface-200: #ffffff;
+  --surface-300: #ececea;
+  --ink-strong: #000000;
+  --ink: #0a0a0a;
+  --ink-soft: #333333;
+  --ink-muted: #555555;
+  --ink-subtle: #6e6e6e;
+  --ink-faint: #6e6e6e;
+  --line: rgba(0,0,0,0.08);
+  --line-strong: rgba(0,0,0,0.14);
+  --fill-hover: rgba(0,0,0,0.04);
+  --fill-active: rgba(0,0,0,0.06);
+  --primary: #0a0a0a;
+  --primary-ink: #ffffff;
+  --accent-mail: #2f5fcf;
+  --accent-chat: #8f4fb0;
+  --accent-docs: #2f9e5f;
+  --accent-cat: #b5651d;
+  --signal-live: #2f9e5f;
+  --tint-mail: #e5ecfb;
+  --tint-mail-ink: #2f5fcf;
+  --tint-chat: #f3e8f8;
+  --tint-docs: #e6f4ec;
+  --tint-cat: #f8ecdf;
+  --ref: rgba(47,95,207,0.10);
+  --ref-ink: #2f5fcf;
+  --ring-1: inset 0 0 0 1px rgba(0,0,0,0.08);
+  --ring-2: inset 0 0 0 1px rgba(0,0,0,0.14);
+  --ring-3: inset 0 0 0 1px rgba(0,0,0,0.32);
+  --line-control: rgba(0,0,0,0.48);
+  --primary-hover: #2a2a2a;
+  --signal-danger: #c0362c;
+  --signal-danger-bg: #fdecec;
+  --signal-warn: #8a5a00;
+  --signal-warn-bg: #fef3d6;
+  --viz-accent: #0a0a0a;
+  /* Chart colours by meaning (same as the accents): value, spend, information, needs a person. */
+  --viz-value: var(--accent-docs);
+  --viz-spend: var(--accent-cat);
+  --viz-info: var(--accent-mail);
+  --viz-decide: var(--accent-chat);
+  --viz-context: #c9c9c4;
+  --viz-grid: rgba(0,0,0,0.08);
+  --overlay: rgba(0,0,0,0.32);
+  --shadow-overlay: 0 12px 32px rgba(0,0,0,0.12);
+  --focus: #0a0a0a;
+}
+
+.theme-dark {
+  --surface-000: #111113; /* off-black: numbers read more easily than on pure black */
+  --surface-050: #09090b;
+  --surface-100: #1e1e22;
+  --surface-200: #26262b;
+  --surface-300: #303036;
+  --ink-strong: #ffffff;
+  --ink: #ededed;
+  --ink-soft: #d4d4d4;
+  --ink-muted: #a1a1a1;
+  --ink-subtle: #9a9a9f; /* AA (4.5:1) on every dark surface up to surface-300 */
+  --ink-faint: #9a9a9f;
+  --line: rgba(255,255,255,0.08);
+  --line-strong: rgba(255,255,255,0.14);
+  --fill-hover: rgba(255,255,255,0.05);
+  --fill-active: rgba(255,255,255,0.08);
+  --primary: #f2f2f2;
+  --primary-ink: #000000;
+  --accent-mail: #6ea8ff;
+  --accent-chat: #c58be0;
+  --accent-docs: #7fcf9f;
+  --accent-cat: #e8a76a;
+  --signal-live: #5fd38d;
+  --tint-mail: #1a2a6b;
+  --tint-mail-ink: #9fb8ff;
+  --tint-chat: #2e1a3a;
+  --tint-docs: #14302a;
+  --tint-cat: #3a2614;
+  --ref: rgba(110,168,255,0.13);
+  --ref-ink: #a9c8ff;
+  --ring-1: inset 0 0 0 1px rgba(255,255,255,0.08);
+  --ring-2: inset 0 0 0 1px rgba(255,255,255,0.14);
+  --ring-3: inset 0 0 0 1px rgba(255,255,255,0.32);
+  --line-control: rgba(255,255,255,0.40);
+  --primary-hover: #ffffff;
+  --signal-danger: #ff7b72;
+  --signal-danger-bg: #3a1514;
+  --signal-warn: #e8a76a;
+  --signal-warn-bg: #3a2614;
+  --viz-accent: #f2f2f2;
+  /* Chart colours by meaning (same as the accents): value, spend, information, needs a person. */
+  --viz-value: var(--accent-docs);
+  --viz-spend: var(--accent-cat);
+  --viz-info: var(--accent-mail);
+  --viz-decide: var(--accent-chat);
+  --viz-context: #3d3d3d;
+  --viz-grid: rgba(255,255,255,0.08);
+  --overlay: rgba(0,0,0,0.6);
+  --shadow-overlay: 0 16px 40px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.10);
+  --focus: #ffffff;
+}
+
+:root {
+  --font-sans: "Inter", -apple-system, system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+.theme-dark { color-scheme: dark; }
+.theme-light { color-scheme: light; }

@@ -1,0 +1,72 @@
+/* Bacon components — read tokens only (define the tokens as CSS variables from tokens.json) */
+body{margin:0;background:var(--surface-000);color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+
+/* Button */
+.bn-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:var(--radius-pill);border:0;font:500 15px var(--font-sans);cursor:pointer;text-decoration:none;white-space:nowrap}
+.bn-btn--primary{background:var(--primary);color:var(--primary-ink)}
+.bn-btn--secondary{background:var(--surface-200);color:var(--ink);box-shadow:var(--ring-2)}
+.bn-btn--secondary:hover{background:var(--surface-300)}
+.bn-btn--md{min-height:38px;padding:0 16px;font-size:14px}
+.bn-btn--sm{min-height:34px;padding:0 14px;font-size:13px}
+.bn-btn:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}
+
+/* Card */
+.bn-card{padding:26px;border-radius:var(--radius-2xl);background:var(--surface-100);box-shadow:var(--ring-1);display:flex;flex-direction:column;gap:10px;color:var(--ink)}
+.bn-card--hi{background:var(--surface-200);box-shadow:var(--ring-3)}
+.bn-tile{padding:14px 16px;border-radius:var(--radius-xl);background:var(--surface-100);box-shadow:var(--ring-1);display:flex;flex-direction:column;gap:6px}
+.bn-card__title{font-size:18px;font-weight:500;color:var(--ink-strong)}
+.bn-card__body{font-size:14px;line-height:1.6;color:var(--ink-muted)}
+.bn-icotile{width:40px;height:40px;border-radius:var(--radius-lg);display:inline-flex;align-items:center;justify-content:center}
+.bn-note{padding:16px;border-radius:var(--radius-xl);background:var(--surface-200);font-size:14px;line-height:1.65;color:var(--ink-soft)}
+
+/* Input */
+.bn-field{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink-muted)}
+.bn-input{min-height:46px;padding:0 16px;border-radius:var(--radius-lg);border:0;background:var(--surface-200);box-shadow:var(--ring-2);color:var(--ink-strong);font:400 15px var(--font-sans);box-sizing:border-box;width:100%}
+.bn-input::placeholder{color:var(--ink-subtle)}
+.bn-input:focus{outline:2px solid var(--ink-strong);outline-offset:1px}
+
+/* Chip, badge, dot */
+.bn-chip{display:inline-flex;align-items:center;font:13px var(--font-mono);padding:4px 9px;border-radius:var(--radius-xs);background:var(--surface-200);color:var(--ink-soft)}
+.bn-ref{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:var(--radius-xs);background:var(--ref);color:var(--ref-ink);font-size:14px}
+.bn-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:var(--radius-pill);background:var(--fill-hover);font-size:13px;color:var(--ink-soft)}
+.bn-dot{display:inline-block;flex:none;width:7px;height:7px;border-radius:var(--radius-pill)}
+
+/* Nav rail */
+.bn-rail{width:68px;box-sizing:border-box;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;border-right:1px solid var(--line);background:var(--surface-000)}
+.bn-rail__item{width:56px;padding:6px 0 5px;border-radius:var(--radius-md);display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink-subtle);text-decoration:none;font:500 10px var(--font-sans);letter-spacing:.01em}
+.bn-rail__item:hover{background:var(--fill-hover);color:var(--ink)}
+.bn-rail__item--on{color:var(--ink-strong);background:var(--fill-active)}
+
+/* List row */
+.bn-pane{background:var(--surface-050);padding:14px 10px;display:flex;flex-direction:column}
+.bn-sec{font-size:12px;color:var(--ink-faint);padding:14px 10px 6px}
+.bn-row{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:0 10px;border-radius:var(--radius-sm);border:0;background:transparent;color:var(--ink-soft);font:400 14px var(--font-sans);text-align:left;cursor:pointer;box-sizing:border-box}
+.bn-row:hover{background:var(--fill-hover)}
+.bn-row--on{background:var(--fill-active);color:var(--ink-strong)}
+.bn-row__meta{font-size:12px;color:var(--ink-faint)}
+@keyframes bn-pulse{50%{opacity:.4}}
+.bn-working{animation:bn-pulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bn-working{animation:none}}
+
+/* Switch */
+.bn-switch{position:relative;flex:none;width:36px;height:22px;border-radius:var(--radius-pill);border:0;cursor:pointer;background:var(--line-strong);padding:0}
+.bn-switch[aria-checked="true"]{background:var(--signal-live)}
+.bn-switch__knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:var(--radius-pill);background:#ffffff;transition:left .15s}
+.bn-switch[aria-checked="true"] .bn-switch__knob{left:17px}
+.bn-switch:focus-visible{outline:2px solid var(--ink-strong);outline-offset:2px}
+
+/* Autonomy ladder */
+.bn-ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bn-step{padding:16px;border-radius:var(--radius-xl);background:var(--surface-200);display:flex;flex-direction:column;gap:6px}
+.bn-step__bar{height:3px;border-radius:var(--radius-pill)}
+.bn-step__name{font-size:15px;font-weight:500;color:var(--ink-strong)}
+.bn-step__body{font-size:13px;line-height:1.5;color:var(--ink-muted)}
+.bn-step--on{background:var(--tint-docs)}
+
+/* v2: Bacon note (agent message with snout avatar) */
+.bn-avatar{width:28px;height:28px;border-radius:var(--radius-pill);background:var(--ink-strong);color:var(--primary-ink);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.bn-agent-note{padding:16px;border-radius:var(--radius-xl);background:var(--surface-200);display:flex;gap:12px;align-items:flex-start}
+
+/* v2: wordmark with the snout as the "o" */
+.bn-wordmark{display:inline-flex;align-items:baseline;font-weight:600;letter-spacing:-0.02em;color:var(--ink-strong);white-space:nowrap}
+.bn-wordmark svg{width:.86em;height:.68em;margin:0 .03em;vertical-align:-.02em}
