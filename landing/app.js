@@ -4,7 +4,7 @@ const DA = document.documentElement.lang === 'da';
 const NUM = DA ? 'da-DK' : 'en-GB';
 // The Danish page shows kroner, always without VAT; the English page shows euro.
 const TEXT = DA
-  ? { hours: ' t', yearly: 'Årlig betaling, ex. moms: du sparer 20 % i forhold til månedlig.', monthly: 'Betales månedligt, ex. moms. Skift til årligt, og spar 20 %.', start: 2900, growth: 6600, menu: 'Menu', close: 'Luk menu' }
+  ? { hours: ' t', yearly: 'Årlig betaling, ex. moms: du sparer 20\u00a0% i forhold til månedlig.', monthly: 'Betales månedligt, ex. moms. Skift til årligt, og spar 20\u00a0%.', start: 2900, growth: 6600, menu: 'Menu', close: 'Luk menu' }
   : { hours: ' h', yearly: 'Billed yearly: you save 20% compared to paying monthly.', monthly: 'Billed monthly. Switch to yearly and save 20%.', start: 390, growth: 890, menu: 'Menu', close: 'Close menu' };
 const money = n => (DA ? Math.round(n).toLocaleString(NUM) + ' kr.' : '€' + Math.round(n).toLocaleString(NUM));
 const YEARLY_DISCOUNT = 0.2;

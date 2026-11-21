@@ -373,7 +373,6 @@ input[type="range"]::-moz-range-thumb {
 .foot-brand { display: flex; flex-direction: column; gap: 14px; max-width: 360px; }
 .foot-brand .wordmark { font-size: 20px; }
 .foot-brand strong { color: var(--ink-strong); font-weight: 500; }
-.social { display: flex; gap: 12px; color: var(--ink-muted); }
 .foot-links { display: flex; flex-wrap: wrap; gap: 24px 64px; }
 .foot-links > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .foot-links b { font-size: 13px; font-weight: 500; color: var(--ink-strong); margin-bottom: 6px; }
@@ -381,7 +380,7 @@ input[type="range"]::-moz-range-thumb {
 .foot-links a:hover { color: var(--ink-strong); }
 /* The maker, under everything else. */
 .foot-base { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; }
-.foot-base a { color: var(--ink-strong); text-decoration: underline; text-underline-offset: 3px; }
+.foot-base a { color: var(--ink-strong); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
 .foot-base a:hover { color: var(--ink); }
 .foot-soon { font-size: 13px; color: var(--ink-subtle); padding-top: 6px; }
 
@@ -435,6 +434,38 @@ input[type="range"]::-moz-range-thumb {
   .msg-me { margin-left: 16px; }
   .final-pig { width: 200px; }
   .banner { font-size: 12px; }
+  .banner-in { flex-wrap: nowrap; padding-top: 8px; padding-bottom: 8px; }
+  .hide-xs { display: none; }
+
+  /* Shorter page on a phone: less air between sections, a smaller hero pig. */
+  .sec { padding: 48px 0; }
+  .sec .head + * { margin-top: 28px; }
+  .hero-in { padding-top: 32px; padding-bottom: 40px; }
+  .hero-pig { max-width: 190px; }
+
+  /* How it works: icon beside the text. Coming-soon cards shrink to one line. */
+  #how .card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; align-items: start; padding: 18px; }
+  #how .card .tile { grid-row: span 2; margin: 0; }
+  #how .card h3, #how .card p { grid-column: 2; }
+  #how .card h3 { font-size: 17px; }
+  #how .card p { font-size: 14px; }
+  #how .card-soon { align-items: center; padding: 12px 16px; }
+  #how .card-soon .tile { grid-row: auto; width: 36px; height: 36px; border-radius: 10px; }
+  #how .card-soon .tile svg { width: 18px; height: 18px; }
+  #how .card-soon p { display: none; }
+  #how .card-soon h3 { font-size: 16px; }
+
+  /* Pricing: the free plan's features in two columns, tighter feature lines. */
+  .pricing-head { margin-bottom: 24px; gap: 16px; }
+  .free-feat { grid-template-columns: 1fr 1fr; }
+  .feat li { padding: 7px 0; font-size: 13.5px; }
+  .plans { gap: 10px; }
+
+  /* Footer: the two link columns side by side. */
+  .foot { padding: 40px 0 24px; }
+  .foot-in { gap: 28px; }
+  .foot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; width: 100%; }
+  .foot-base { margin-top: 24px; padding-top: 8px; }
 }
 
 /* GitHub link in the header: Bacon is open source. */

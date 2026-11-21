@@ -1,7 +1,7 @@
 /* Bacon design system v2. Generated from tokens.json, plus a few tokens Bacon needs that the
    v2 export lacks (danger/warn signals, an AA-safe ink-faint, control outlines, chart and
    overlay colours). Light is the default; wrap the admin app in .theme-dark. */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap");
 
 :root,
 .theme-light {

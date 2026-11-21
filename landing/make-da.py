@@ -9,6 +9,10 @@ s = (here / 'index.html').read_text()
 T = [
 # Head
 ('<html lang="en">', '<html lang="da">'),
+('<meta property="og:image" content="https://bacon-landing.vercel.app/img/og-en.png">', '<meta property="og:image" content="https://bacon-landing.vercel.app/img/og-da.png">'),
+('<meta name="twitter:image" content="https://bacon-landing.vercel.app/img/og-en.png">', '<meta name="twitter:image" content="https://bacon-landing.vercel.app/img/og-da.png">'),
+('content="Bacon: the self-driving AI office. Open source."', 'content="Bacon: det selvkørende AI-kontor. Open source."'),
+('<link rel="apple-touch-icon" href="apple-touch-icon.png">', '<link rel="apple-touch-icon" href="../apple-touch-icon.png">'),
 ('<p>A product from <a href="https://joejoe.agency"', '<p>Et produkt fra <a href="https://joejoe.agency"'),
 ('aria-label="Bacon on GitHub" title="Bacon on GitHub"', 'aria-label="Bacon på GitHub" title="Bacon på GitHub"'),
 ('<title>Bacon – the self-driving AI office. Open source.</title>', '<title>Bacon – det selvkørende AI-kontor. Open source.</title>'),
@@ -22,7 +26,7 @@ T = [
 
 # Banner + header
 ('<span class="banner-tag">Coming soon</span>', '<span class="banner-tag">Kommer snart</span>'),
-('<span>Ask Bacon from Claude and ChatGPT. An MCP connector is on its way.</span>', '<span>Spørg Bacon direkte fra Claude og ChatGPT. En MCP-connector er på vej.</span>'),
+('<span>Ask Bacon from Claude and ChatGPT.<span class="hide-xs"> An MCP connector is on its way.</span></span>', '<span>Spørg Bacon direkte fra Claude og ChatGPT.<span class="hide-xs"> En MCP-connector er på vej.</span></span>'),
 ('aria-label="Bacon home"', 'aria-label="Bacon forside"'),
 ('<nav class="nav" id="nav" aria-label="Main">', '<nav class="nav" id="nav" aria-label="Hovedmenu">'),
 ('<a href="#how">How it works</a>', '<a href="#how">Sådan virker det</a>'),
@@ -179,8 +183,8 @@ T = [
 ('Pay for the size of your company, not for every seat that looks at a report.', 'Betal for virksomhedens størrelse, ikke for hver plads, der kigger på en rapport. Alle priser er ex. moms.'),
 ('aria-label="Billing period"', 'aria-label="Betalingsperiode"'),
 ('aria-pressed="true">Monthly</button>', 'aria-pressed="true">Månedligt</button>'),
-('aria-pressed="false">Yearly <span class="save">−20%</span>', 'aria-pressed="false">Årligt <span class="save">−20 %</span>'),
-('<span id="billing-note">Billed monthly. Switch to yearly and save 20%.</span>', '<span id="billing-note">Betales månedligt, ex. moms. Skift til årligt, og spar 20 %.</span>'),
+('aria-pressed="false">Yearly <span class="save">−20%</span>', 'aria-pressed="false">Årligt <span class="save">−20&nbsp;%</span>'),
+('<span id="billing-note">Billed monthly. Switch to yearly and save 20%.</span>', '<span id="billing-note">Betales månedligt, ex. moms. Skift til årligt, og spar 20&nbsp;%.</span>'),
 ('Free <span class="plan-for">Self-hosted, open source</span>', 'Gratis <span class="plan-for">Hostet af jer selv, open source</span>'),
 ("Run Bacon's core on your own servers with your own AI keys. No licence fee, no seat count.",
  'Kør Bacons kerne på jeres egne servere med jeres egne AI-nøgler. Ingen licens, ingen optælling af pladser.'),
@@ -229,7 +233,6 @@ T = [
 # Footer
 ('<strong>The self-driving AI office. Open source.</strong><br>Made in the Nordics. Hosted in the EU.',
  '<strong>Det selvkørende AI-kontor. Open source.</strong><br>Lavet i Norden. Hostet i EU.'),
-('aria-label="Bacon on social media"', 'aria-label="Bacon på sociale medier"'),
 ('<b>Product</b>', '<b>Produkt</b>'),
 ('MCP for Claude and ChatGPT – coming soon', 'MCP til Claude og ChatGPT – kommer snart'),
 ('<b>Company</b>', '<b>Virksomhed</b>'),
