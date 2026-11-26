@@ -21,8 +21,8 @@ async function copyText(text: string) {
   }
 }
 
-/** A clear copy action that turns into a check mark once it has worked. */
-export function CopyButton({ text, label, copiedLabel, failedLabel, className = "" }: { text: string; label: string; copiedLabel: string; failedLabel: string; className?: string }) {
+/** A clear copy action that turns into a check mark once it has worked. Quiet when it repeats on every row. */
+export function CopyButton({ text, label, copiedLabel, failedLabel, className = "", quiet = false }: { text: string; label: string; copiedLabel: string; failedLabel: string; className?: string; quiet?: boolean }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export function CopyButton({ text, label, copiedLabel, failedLabel, className = 
       type="button"
       onClick={async () => setState((await copyText(text)) ? "copied" : "failed")}
       className={`inline-flex min-h-control flex-none cursor-pointer items-center justify-center gap-2 rounded-md px-3.5 text-small font-medium transition-colors lg:min-h-9 ${
-        state === "copied" ? "bg-primary text-primary-ink" : "bg-primary text-primary-ink hover:bg-primary-hover"
+        quiet ? "border border-line-control bg-transparent text-ink hover:bg-fill-hover" : state === "copied" ? "bg-primary text-primary-ink" : "bg-primary text-primary-ink hover:bg-primary-hover"
       } ${className}`}
     >
       {state === "copied" ? (

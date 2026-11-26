@@ -56,7 +56,7 @@ export function exampleTurn(req: TurnRequest): TurnResponse {
   }
   const reply = step[lang];
   const messages = [...req.messages, { role: "user", content: req.userText }, { role: "assistant", content: reply }];
-  return { reply, messages, tasks, finished, choices: [], usedExample: true };
+  return { reply, messages, tasks, tools: req.tools ?? [], insights: req.insights ?? [], coverage: req.coverage ?? {}, finished, choices: [], usedExample: true };
 }
 
 /** Cards from the employee's text when no API key is set: one per sentence, with a rough estimate. */

@@ -35,7 +35,7 @@ function MappingStatus({ progress, ideas }: { progress: MappingProgress; ideas: 
   const answered = progress.teams.filter((team) => team.responses > 0).length;
   const waiting = progress.minGroupSize - progress.responses;
   return (
-    <p className="text-meta text-muted">
+    <p className="text-meta text-ink-muted">
       {t.ideas.mapping.status(progress.responses, progress.people || null, answered, ideas)}
       {waiting > 0 ? t.ideas.mapping.waiting(waiting) : ""}
     </p>
@@ -104,7 +104,7 @@ export function IdeasViewPage({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-1">
           <h1 className="text-page-title font-semibold leading-tight">{t.nav.ideas}</h1>
-          <p className="text-body text-muted">{t.ideas.page.intro}</p>
+          <p className="text-body text-ink-muted">{t.ideas.page.intro}</p>
         </div>
         <ShareMenu
           content={{
@@ -212,22 +212,22 @@ function IdeaDetail({ useCase: u }: { useCase: UseCase }) {
           <Badge>{u.team}</Badge>
         </div>
         <h2 className="text-card-title">{u.title}</h2>
-        <p className="text-body leading-normal text-muted">{merged?.brief.fix.summary ?? u.description}</p>
+        <p className="text-body leading-normal text-ink-muted">{merged?.brief.fix.summary ?? u.description}</p>
       </div>
       <dl className="grid grid-cols-2 gap-4 border-t border-line-strong pt-5">
         <div>
-          <dt className="text-meta text-muted">{t.ideas.detail.timeItCouldSave}</dt>
+          <dt className="text-meta text-ink-muted">{t.ideas.detail.timeItCouldSave}</dt>
           <dd className="m-0 text-kpi">{t.ideas.table.hours(fmt.number(u.estHoursPerYear))}</dd>
-          <dd className="m-0 text-meta text-muted">{t.ideas.detail.aYearEstimated}</dd>
+          <dd className="m-0 text-meta text-ink-muted">{t.ideas.detail.aYearEstimated}</dd>
         </div>
         <div>
-          <dt className="text-meta text-muted">{t.ideas.detail.evidence}</dt>
+          <dt className="text-meta text-ink-muted">{t.ideas.detail.evidence}</dt>
           <dd className="m-0 text-kpi">{t.ideas.table.ofTotal(u.mentions, u.interviewsInTeam)}</dd>
-          <dd className="m-0 text-meta text-muted">{t.ideas.detail.inTeamMentioned(u.team)}</dd>
+          <dd className="m-0 text-meta text-ink-muted">{t.ideas.detail.inTeamMentioned(u.team)}</dd>
         </div>
       </dl>
       {isAdmin && u.volunteers && u.volunteers.length > 0 && (
-        <section aria-labelledby={`volunteers-${u.id}`} className="flex flex-col gap-2 rounded-lg border border-line bg-sidebar p-4">
+        <section aria-labelledby={`volunteers-${u.id}`} className="flex flex-col gap-2 rounded-lg border border-line bg-surface-050 p-4">
           <h3 id={`volunteers-${u.id}`} className="text-body font-semibold">
             {t.ideas.detail.volunteers}
           </h3>
@@ -235,7 +235,7 @@ function IdeaDetail({ useCase: u }: { useCase: UseCase }) {
             {u.volunteers.map((v) => (
               <li key={`${v.name}-${v.team}`} className="rounded-md bg-surface-100 px-2.5 py-1 text-small font-medium">
                 {v.name}
-                {v.team && <span className="text-muted"> · {v.team}</span>}
+                {v.team && <span className="text-ink-muted"> · {v.team}</span>}
               </li>
             ))}
           </ul>
@@ -245,28 +245,28 @@ function IdeaDetail({ useCase: u }: { useCase: UseCase }) {
       {merged && e && (
         <dl className="grid gap-3 rounded-lg border border-line bg-surface-100 p-4 text-body">
           <div>
-            <dt className="text-caption text-muted">{t.ideas.brief.sections.pain}</dt>
+            <dt className="text-caption text-ink-muted">{t.ideas.brief.sections.pain}</dt>
             <dd className="m-0 leading-snug">{merged.brief.pain.task}</dd>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <dt className="text-caption text-muted">{t.ideas.brief.sections.build}</dt>
+              <dt className="text-caption text-ink-muted">{t.ideas.brief.sections.build}</dt>
               <dd className="m-0 leading-snug">
                 {builderLabel(merged.brief.build.builder, locale)} · {modelById(merged.brief.build.model).name}
               </dd>
             </div>
             <div>
-              <dt className="text-caption text-muted">{t.ideas.detail.runningCost}</dt>
+              <dt className="text-caption text-ink-muted">{t.ideas.detail.runningCost}</dt>
               <dd className="m-0 leading-snug">{t.ideas.detail.aMonth(fmt.dkk(roundEstimate(e.totalDkkPerMonth)))}</dd>
             </div>
           </div>
           <div>
-            <dt className="text-caption text-muted">{t.ideas.table.owner}</dt>
+            <dt className="text-caption text-ink-muted">{t.ideas.table.owner}</dt>
             <dd className="m-0">{u.ownerName ?? t.ideas.table.noOwnerYet}</dd>
           </div>
         </dl>
       )}
-      <div className="flex flex-col gap-1 rounded-lg border border-line bg-sidebar p-4">
+      <div className="flex flex-col gap-1 rounded-lg border border-line bg-surface-050 p-4">
         <span className="text-meta font-medium">{t.ideas.table.nextStep}</span>
         <span className="text-body">{u.origin === "library" ? t.ideas.nextStep.library : t.ideas.nextStep[u.status]}</span>
       </div>
@@ -286,7 +286,7 @@ function IdeaDetail({ useCase: u }: { useCase: UseCase }) {
           </ButtonLink>
         )}
         {merged && (
-          <span className="text-center text-meta text-muted">
+          <span className="text-center text-meta text-ink-muted">
             {t.ideas.detail.sectionsConfirmed(merged.confirmed.length, SECTION_IDS.length)}
           </span>
         )}

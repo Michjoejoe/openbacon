@@ -16,6 +16,7 @@ const ASSISTANTS: { id: "claude" | "chatgpt"; name: string; tint: Tint }[] = [
 // Every source Bacon can read from, and where each one stands.
 export function ConnectionsOverview() {
   const t = useT().connections.overview;
+  const nav = useT().nav;
   const format = useFormat();
   const plan = useStartPlan();
   const chosen = new Set(plan.sources ?? []);
@@ -24,7 +25,10 @@ export function ConnectionsOverview() {
 
   return (
     <main className="flex flex-col gap-8">
-      <PageIntro title={connected ? t.connected(connected, SOURCES.length) : t.whereBaconLooks}>{t.readOnly}</PageIntro>
+      <PageIntro title={nav.connections}>
+        {connected ? `${t.connected(connected, SOURCES.length)}. ` : `${t.whereBaconLooks}. `}
+        {t.readOnly}
+      </PageIntro>
 
       <section aria-labelledby="sources-title" className="flex flex-col gap-3">
         <h2 id="sources-title" className="text-card-title text-ink-strong">

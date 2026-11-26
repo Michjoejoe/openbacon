@@ -8,6 +8,7 @@ import * as onboarding from "./messages/onboarding";
 import * as connections from "./messages/connections";
 import * as auth from "./messages/auth";
 import * as share from "./messages/share";
+import * as programmes from "./messages/programmes";
 import type { Messages } from "./en";
 
 // Admin-appens tekster på dansk, samlet fra messages/<område>.ts.
@@ -23,4 +24,5 @@ export const da: Messages = {
   connections: connections.da,
   auth: auth.da,
   share: share.da,
+  programmes: programmes.da,
 };

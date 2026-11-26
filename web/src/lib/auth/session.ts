@@ -21,10 +21,12 @@ async function loadSession(): Promise<Session> {
   const supabase = await createClient();
   if (!supabase) return { mode: "demo" };
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { mode: "signed-out" };
+  // Verified claims from the session token: no extra call to the Auth server when the
+  // project signs with asymmetric keys (the middleware has already refreshed the token).
+  const { data: auth } = await supabase.auth.getClaims();
+  const claims = auth?.claims;
+  if (!claims?.sub) return { mode: "signed-out" };
+  const user = { id: claims.sub, email: typeof claims.email === "string" ? claims.email : "", user_metadata: (claims.user_metadata ?? {}) as Record<string, string | undefined> };
 
   // RLS only returns rows from organisations the person is a member of.
   const { data } = await supabase.from("members").select("org_id, role, display_name, organizations(name)").eq("user_id", user.id).order("created_at");

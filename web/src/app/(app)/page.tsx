@@ -11,6 +11,8 @@ import { getT } from "@/lib/i18n/server";
 import { getPilots } from "@/lib/mapping/pilots";
 import { getRound } from "@/lib/mapping/round";
 import { getCatalogue } from "@/lib/mapping/use-cases";
+import { getCollected } from "@/lib/mapping/collected";
+import { getComparison } from "@/lib/mapping/compare";
 import { redirect } from "next/navigation";
 
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -27,7 +29,7 @@ export default async function Overview({ searchParams }: Props) {
   if (account && !account.demo) {
     const current = await getRound();
     if (!current && account.role === "admin") redirect("/mapping");
-    const [{ useCases }, pilots] = await Promise.all([getCatalogue(), getPilots()]);
+    const [{ useCases }, pilots, collected, progress] = await Promise.all([getCatalogue(), getPilots(), getCollected(), getComparison()]);
     return (
       <OwnOverview
         orgName={account.org.name}
@@ -36,6 +38,8 @@ export default async function Overview({ searchParams }: Props) {
         useCases={useCases}
         pilots={pilots}
         today={new Date().toISOString().slice(0, 10)}
+        collected={collected}
+        progress={progress}
       />
     );
   }

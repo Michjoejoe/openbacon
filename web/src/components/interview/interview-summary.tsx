@@ -1,11 +1,12 @@
 import { useState } from "react";
 import type { InterviewCopy } from "@/lib/interview/copy";
-import type { WeekTask } from "@/lib/interview/types";
+import type { ToolUse, WeekTask } from "@/lib/interview/types";
 import { formatHours, savedHours, totalHours } from "@/lib/interview/week-map";
 import { Button, EditIcon } from "../ui";
 import { HoursStepper } from "./hours-stepper";
 import { Bubble } from "./interview-chat";
 import { removeTask, replaceTask, withHours } from "./task-edits";
+import { ToolList } from "./week-panel";
 import type { Line, Volunteer } from "./use-interview-session";
 
 /** Review before send: fix titles and hours, pick a team, optionally volunteer, then submit or delete. */
@@ -24,6 +25,8 @@ export function InterviewSummary({
   onTeam,
   saving,
   saveFailed,
+  tools = [],
+  onToolsChange,
 }: {
   c: InterviewCopy;
   tasks: WeekTask[];
@@ -39,6 +42,8 @@ export function InterviewSummary({
   onTeam: (team: string) => void;
   saving: boolean;
   saveFailed: boolean;
+  tools?: ToolUse[];
+  onToolsChange?: (tools: ToolUse[]) => void;
 }) {
   const [showTranscript, setShowTranscript] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -63,7 +68,9 @@ export function InterviewSummary({
         </section>
       )}
 
-      <div className="rounded-lg border border-line bg-sidebar px-4 py-3 text-body font-semibold">
+      <ToolList c={c} tools={tools} onChange={onToolsChange} />
+
+      <div className="rounded-lg border border-line bg-surface-050 px-4 py-3 text-body font-semibold">
         {c.totals(formatHours(totalHours(tasks)), formatHours(savedHours(tasks)))}
       </div>
 
@@ -91,7 +98,7 @@ export function InterviewSummary({
                 type="button"
                 aria-label={`${c.remove}: ${t.title}`}
                 onClick={() => onChange(removeTask(tasks, t.id))}
-                className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface hover:text-ink"
+                className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface-200 hover:text-ink"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" />
@@ -153,7 +160,7 @@ export function InterviewSummary({
           type="button"
           aria-expanded={showTranscript}
           onClick={() => setShowTranscript((s) => !s)}
-          className="min-h-control cursor-pointer self-start rounded-pill px-4 text-small font-semibold hover:bg-surface"
+          className="min-h-control cursor-pointer self-start rounded-pill px-4 text-small font-semibold hover:bg-surface-200"
         >
           {showTranscript ? c.hideTranscript : c.showTranscript}
         </button>
@@ -169,14 +176,14 @@ export function InterviewSummary({
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
         <div className="flex flex-wrap gap-1">
           {onBack && (
-            <button type="button" onClick={onBack} className="min-h-control cursor-pointer rounded-pill px-4 text-small font-medium hover:bg-surface">
+            <button type="button" onClick={onBack} className="min-h-control cursor-pointer rounded-pill px-4 text-small font-medium hover:bg-surface-200">
               {c.backToChat}
             </button>
           )}
           <button
             type="button"
             onClick={() => (confirmDelete ? onDelete() : setConfirmDelete(true))}
-            className="min-h-control cursor-pointer rounded-pill px-4 text-small font-medium text-ink-muted hover:bg-surface hover:text-ink"
+            className="min-h-control cursor-pointer rounded-pill px-4 text-small font-medium text-ink-muted hover:bg-surface-200 hover:text-ink"
           >
             {confirmDelete ? `${c.deleteAll}?` : c.deleteAll}
           </button>

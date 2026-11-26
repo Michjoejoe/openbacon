@@ -70,7 +70,7 @@ export function DepartmentsEditor({
     <div className="flex flex-col gap-4">
       {suggestions.length > 0 && (
         <div className="flex flex-col gap-2">
-          <span className="text-meta font-medium text-muted">{t.quickAdd}</span>
+          <span className="text-meta font-medium text-ink-muted">{t.quickAdd}</span>
           <div className="flex flex-wrap gap-1.5">
             {suggestions.map((s) => (
               <button
@@ -88,7 +88,7 @@ export function DepartmentsEditor({
       )}
 
       {value.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-line px-4 py-6 text-center text-small text-muted">
+        <p className="rounded-lg border border-dashed border-line px-4 py-6 text-center text-small text-ink-muted">
           {t.empty}
         </p>
       ) : (
@@ -129,13 +129,13 @@ export function DepartmentsEditor({
                       }}
                       className="h-full w-full min-w-0 bg-transparent pl-3.5 text-right text-body outline-none"
                     />
-                    <span className="pl-1.5 text-meta text-muted">{t.people}</span>
+                    <span className="pl-1.5 text-meta text-ink-muted">{t.people}</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => remove(i)}
                     aria-label={t.remove(d.name)}
-                    className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-pill text-muted hover:bg-surface hover:text-ink"
+                    className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-pill text-ink-muted hover:bg-surface-200 hover:text-ink"
                   >
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                       <path d="M6 6l12 12M18 6L6 18" />
@@ -143,7 +143,7 @@ export function DepartmentsEditor({
                   </button>
                 </div>
                 {tooSmall && (
-                  <span className="pl-1 text-caption text-muted">
+                  <span className="pl-1 text-caption text-ink-muted">
                     {t.tooSmall(MIN_GROUP_SIZE)}
                   </span>
                 )}
@@ -157,7 +157,7 @@ export function DepartmentsEditor({
         <button
           type="button"
           onClick={() => add("")}
-          className="flex min-h-control cursor-pointer items-center gap-1.5 rounded-pill px-4 text-small font-semibold hover:bg-surface"
+          className="flex min-h-control cursor-pointer items-center gap-1.5 rounded-pill px-4 text-small font-semibold hover:bg-surface-200"
         >
           <span aria-hidden="true" className="text-lg leading-none">+</span> {t.add}
         </button>
@@ -165,7 +165,7 @@ export function DepartmentsEditor({
           type="button"
           aria-expanded={pasteOpen}
           onClick={() => setPasteOpen((o) => !o)}
-          className="flex min-h-control cursor-pointer items-center rounded-pill px-4 text-small font-semibold hover:bg-surface"
+          className="flex min-h-control cursor-pointer items-center rounded-pill px-4 text-small font-semibold hover:bg-surface-200"
         >
           {t.paste}
         </button>
@@ -195,7 +195,7 @@ export function DepartmentsEditor({
         </div>
       )}
 
-      <div className="flex flex-col gap-1.5 border-t border-line pt-4 text-meta text-muted">
+      <div className="flex flex-col gap-1.5 border-t border-line pt-4 text-meta text-ink-muted">
         <span>
           <b className="text-ink">{value.length}</b> {t.count(value.length)} ·{" "}
           <b className="text-ink">{total}</b> {t.peopleCount(total)}

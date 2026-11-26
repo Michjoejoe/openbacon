@@ -63,7 +63,7 @@ export function ConnectionResults({ connector, error: initialError }: Props) {
       <main className="mx-auto flex max-w-[640px] flex-col items-start gap-5">
         <SnoutAvatar />
         <h1 className="text-page-title text-ink-strong">{t.notConnected(connector.name)}</h1>
-        <p className="text-body text-muted">{error}</p>
+        <p className="text-body text-ink-muted">{error}</p>
         <div className="flex flex-wrap gap-2">
           <a href={`/api/connect/${connector.id}/start`} className="inline-flex min-h-control items-center rounded-pill bg-primary px-4 text-small font-medium text-primary-ink no-underline hover:bg-primary-hover">
             {t.tryAgain}
@@ -81,7 +81,7 @@ export function ConnectionResults({ connector, error: initialError }: Props) {
       <main className="mx-auto flex max-w-[640px] flex-col items-center gap-4 py-16 text-center" aria-busy="true">
         <SnoutAvatar working />
         <h1 className="text-card-title">{t.sniffing(connector.name)}</h1>
-        <p className="text-small text-muted">{t.reading}</p>
+        <p className="text-small text-ink-muted">{t.reading}</p>
       </main>
     );
   }
@@ -97,13 +97,13 @@ export function ConnectionResults({ connector, error: initialError }: Props) {
           {result.usedTestData && <Badge>{t.exampleBadge}</Badge>}
         </div>
         <h1 className="text-page-title text-ink-strong">{t.found(result.aiApps.length, connector.name)}</h1>
-        <p className="text-body text-muted">{t.intro}</p>
+        <p className="text-body text-ink-muted">{t.intro}</p>
       </div>
 
-      <section aria-label={t.keyFigures} className="grid grid-cols-2 gap-6 border-t border-line-strong pt-6 md:grid-cols-4">
+      <section aria-label={t.keyFigures} className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Figure value={result.aiApps.length} label={t.aiApps} />
-        <Figure value={result.aiApps.filter((a) => a.hasDataAccess).length} label={t.readData} />
-        <Figure value={result.otherAppsWithDataAccess} label={t.otherApps} />
+        <Figure value={result.aiApps.filter((a) => a.hasDataAccess).length} label={t.readData} dot="var(--signal-danger)" />
+        <Figure value={result.otherAppsWithDataAccess} label={t.otherApps} dot="var(--signal-warn)" />
         <Figure value={result.departments.length} label={t.departmentsFound} />
       </section>
 
@@ -118,15 +118,20 @@ export function ConnectionResults({ connector, error: initialError }: Props) {
               <li key={app.externalId} className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-line bg-surface-100 px-5 py-4">
                 <div className="flex min-w-[180px] flex-1 flex-col">
                   <span className="text-card-title font-semibold">{app.name}</span>
-                  <span className="text-meta text-muted">{app.vendor}</span>
+                  <span className="text-meta text-ink-muted">{app.vendor}</span>
                 </div>
                 <span className="text-small">
                   <b>{app.userCount}</b> {t.people(app.userCount)}
                 </span>
-                <span className="min-w-[160px] flex-1 text-meta text-muted">
+                <span className="min-w-[160px] flex-1 text-meta text-ink-muted">
                   {deps.length ? deps.map(([d, n]) => `${d} ${n}`).join(" · ") : t.spread}
                 </span>
-                {app.hasDataAccess && <Badge tone="danger">{t.readsData}</Badge>}
+                {app.hasDataAccess && (
+                  <Badge size="sm" className="gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-pill bg-signal-danger" aria-hidden="true" />
+                    {t.readsData}
+                  </Badge>
+                )}
               </li>
             );
           })}
@@ -144,7 +149,7 @@ export function ConnectionResults({ connector, error: initialError }: Props) {
           <div className="flex flex-wrap gap-1.5">
             {result.departments.map((d) => (
               <span key={d.name} className="rounded-pill bg-surface-100 px-3 py-1.5 text-meta font-medium">
-                {d.name} <span className="text-muted">{d.people}</span>
+                {d.name} <span className="text-ink-muted">{d.people}</span>
               </span>
             ))}
           </div>
@@ -168,7 +173,7 @@ export function ConnectionResults({ connector, error: initialError }: Props) {
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6">
-        <details className="text-meta text-muted">
+        <details className="text-meta text-ink-muted">
           <summary className="cursor-pointer font-medium text-ink">{t.canRead}</summary>
           <ul className="mt-2 flex flex-col gap-1">
             {connector.permissions.map((p) => (
@@ -179,10 +184,10 @@ export function ConnectionResults({ connector, error: initialError }: Props) {
           </ul>
         </details>
         <div className="flex flex-wrap gap-1">
-          <Link href="/connections" className="inline-flex min-h-control items-center rounded-pill px-4 text-small font-semibold text-ink no-underline hover:bg-surface">
+          <Link href="/connections" className="inline-flex min-h-control items-center rounded-pill px-4 text-small font-semibold text-ink no-underline hover:bg-surface-200">
             {t.all}
           </Link>
-          <Link href="/start" className="inline-flex min-h-control items-center rounded-pill px-4 text-small font-semibold text-ink no-underline hover:bg-surface">
+          <Link href="/start" className="inline-flex min-h-control items-center rounded-pill px-4 text-small font-semibold text-ink no-underline hover:bg-surface-200">
             {t.startPlan}
           </Link>
         </div>
@@ -191,11 +196,15 @@ export function ConnectionResults({ connector, error: initialError }: Props) {
   );
 }
 
-function Figure({ value, label }: { value: number; label: string }) {
+// A key figure as a small card, like the dashboard. A dot marks the ones that need a look.
+function Figure({ value, label, dot }: { value: number; label: string; dot?: string }) {
   return (
-    <div className="flex flex-col gap-1.5">
-      <span className="text-kpi">{value}</span>
-      <span className="text-small text-muted">{label}</span>
+    <div className="glass flex flex-col gap-1.5 rounded-2xl bg-surface-100 p-5 shadow-ring-1">
+      <span className="flex items-center gap-2 text-small text-ink-muted">
+        {dot && value > 0 && <span className="h-2 w-2 flex-none rounded-pill" style={{ background: dot }} aria-hidden="true" />}
+        {label}
+      </span>
+      <span className="text-kpi text-ink-strong">{value}</span>
     </div>
   );
 }

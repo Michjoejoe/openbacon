@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { getFormat, getLocale, getT } from "@/lib/i18n/server";
 import type { MappingProgress, MappingRound } from "@/lib/mapping/types";
+import type { Collected } from "@/lib/mapping/collected-build";
+import type { Progress } from "@/lib/mapping/compare";
 import type { PilotSummary } from "@/lib/mapping/pilots";
 import { nextStep } from "@/lib/overview";
 import { rankUseCases, whyFirst } from "@/lib/priority";
@@ -20,6 +22,8 @@ export async function OwnOverview({
   useCases,
   pilots,
   today,
+  collected = null,
+  progress: change = null,
 }: {
   orgName: string;
   isAdmin: boolean;
@@ -27,10 +31,16 @@ export async function OwnOverview({
   useCases: UseCase[];
   pilots: PilotSummary[];
   today: string;
+  // What the latest round collected, and the change since the baseline when it is a follow-up.
+  collected?: Collected | null;
+  progress?: Progress | null;
 }) {
   const [locale, all, f] = await Promise.all([getLocale(), getT(), getFormat()]);
   const t = all.overview.own;
   const day = (iso: string) => f.longDate(iso);
+  const hours = (minutes: number) => t.hours(f.number(Math.round(minutes / 6) / 10));
+  const pct = (n: number) => `${Math.round(n * 100)} %`;
+  const c = collected?.enough ? collected : null;
   const ranked = rankUseCases(useCases, [], locale).slice(0, 3).map((r) => r.useCase);
   // Until people have answered, the catalogue holds Bacon's suggestions. Show those, and say so.
   const suggested = ranked.length === 0;
@@ -73,8 +83,18 @@ export async function OwnOverview({
               label: t.answered,
               note: current.round.open ? t.mappingCloses(day(current.round.deadline)) : t.mappingClosed,
             },
+            ...(c && c.minutesPerPerson !== null
+              ? [
+                  {
+                    value: hours(c.minutesPerPerson),
+                    label: t.timeKpi,
+                    note: change?.enough && change.savedPerWeek ? t.timeSince(f.number(Math.round(change.savedPerWeek / 6) / 10)) : t.timeNote,
+                  },
+                  { value: c.tools.length, label: t.toolsKpi, note: c.aiShare !== null ? t.toolsNote(pct(c.aiShare)) : t.toolsNoteNone },
+                ]
+              : []),
             { value: useCases.length, label: t.useCases, note: suggested ? t.suggestionsNote : t.namedNote },
-            { value: pilots.length, label: t.pilotsRunning, note: pilots.length ? t.pilotsNote : t.pilotsEmptyNote },
+            ...(c ? [] : [{ value: pilots.length, label: t.pilotsRunning, note: pilots.length ? t.pilotsNote : t.pilotsEmptyNote }]),
           ]}
           label={all.overview.dashboard.keyFigures}
         />
@@ -88,7 +108,7 @@ export async function OwnOverview({
               <h2 id="by-team" className="text-card-title">
                 {t.byTeam}
               </h2>
-              <span className="text-meta text-muted">
+              <span className="text-meta text-ink-muted">
                 {current.round.open ? t.closes(day(current.round.deadline)) : current.round.published ? t.shared : t.closed}
               </span>
             </div>
@@ -102,12 +122,12 @@ export async function OwnOverview({
                   <li key={team.name} className="flex flex-col gap-1.5">
                     <div className="flex items-baseline justify-between gap-3 text-small">
                       <span className="font-medium">{team.name}</span>
-                      <span className="tabular-nums text-muted">
+                      <span className="tabular-nums text-ink-muted">
                         {t.teamCount(team.responses, team.people)}
                         {!enough && ` · ${t.showsFrom(progress.minGroupSize)}`}
                       </span>
                     </div>
-                    <div className="relative h-2 rounded-pill bg-surface" aria-hidden="true">
+                    <div className="relative h-2 rounded-pill bg-surface-200" aria-hidden="true">
                       <div className={`h-full rounded-pill ${enough ? "bg-primary" : "bg-[var(--viz-context)]"}`} style={{ width: `${share * 100}%` }} />
                       {!enough && <span className="absolute -top-1 -bottom-1 w-px bg-primary" style={{ left: `${threshold * 100}%` }} />}
                     </div>
@@ -115,7 +135,7 @@ export async function OwnOverview({
                 );
               })}
             </ul>
-            <p className="text-caption text-muted">{t.groupNote(progress.minGroupSize)}</p>
+            <p className="text-caption text-ink-muted">{t.groupNote(progress.minGroupSize)}</p>
           </Card>
         )}
 
@@ -129,21 +149,21 @@ export async function OwnOverview({
               {t.allUseCases}
             </Link>
           </div>
-          {suggested && <p className="text-meta text-muted">{t.suggestedNote}</p>}
+          {suggested && <p className="text-meta text-ink-muted">{t.suggestedNote}</p>}
           {top.length === 0 ? (
-            <p className="py-3 text-small text-muted">{t.noUseCases}</p>
+            <p className="py-3 text-small text-ink-muted">{t.noUseCases}</p>
           ) : (
             <ol className="flex flex-col">
               {top.map((u, i) => (
-                <li key={u.id} className="flex items-center gap-3 border-b border-divider py-3.5 last:border-b-0">
-                  <span className="flex h-7 w-7 flex-none items-center justify-center rounded-sm bg-active text-meta font-semibold" aria-hidden="true">
+                <li key={u.id} className="flex items-center gap-3 border-b border-line py-3.5 last:border-b-0">
+                  <span className="flex h-7 w-7 flex-none items-center justify-center rounded-sm bg-fill-active text-meta font-semibold" aria-hidden="true">
                     {i + 1}
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col">
                     <Link href={`/ideas/${u.id}`} className="truncate text-body font-medium text-ink no-underline hover:underline">
                       {u.title}
                     </Link>
-                    <span className="truncate text-meta text-muted">
+                    <span className="truncate text-meta text-ink-muted">
                       {suggested ? t.typical(u.team, f.number(u.estHoursPerYear)) : whyFirst(u, locale)}
                     </span>
                   </span>
@@ -159,13 +179,117 @@ export async function OwnOverview({
         </Card>
       </div>
 
-      {/* 4. Pilots, with the date that matters. */}
+      {/* 4. What the round collected: time per department, AI tools, what holds back, their ideas. */}
+      {collected && (
+        <section aria-labelledby="collected" className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1">
+            <h2 id="collected" className="text-card-title">
+              {t.collectedTitle}
+            </h2>
+            <p className="text-meta text-ink-subtle">{c ? t.collectedMeta(c.answers) : t.collectedEmpty(collected.minGroupSize)}</p>
+          </div>
+          {c && (
+            <div className="grid gap-6 lg:grid-cols-2">
+              <Card aria-labelledby="time-by-team" className="flex flex-col gap-4 p-5">
+                <div className="flex flex-col gap-0.5">
+                  <h3 id="time-by-team" className="text-body font-medium text-ink-strong">
+                    {t.timeByTeam}
+                  </h3>
+                  <p className="text-meta text-ink-subtle">{t.timeByTeamNote}</p>
+                </div>
+                <ul className="flex flex-col gap-3.5">
+                  {c.teams.map((team) => {
+                    const max = Math.max(...c.teams.map((x) => x.minutesPerPerson), 1);
+                    return (
+                      <li key={team.name} className="flex flex-col gap-1.5">
+                        <div className="flex items-baseline justify-between gap-3 text-small">
+                          <span className="font-medium">{team.name}</span>
+                          <span className="tabular-nums text-ink-muted">{hours(team.minutesPerPerson)}</span>
+                        </div>
+                        <div className="h-2 rounded-pill bg-surface-200" aria-hidden="true">
+                          <div className="h-full rounded-pill" style={{ width: `${(team.minutesPerPerson / max) * 100}%`, background: "var(--viz-spend)" }} />
+                        </div>
+                        {team.topTask && <span className="truncate text-meta text-ink-subtle">{t.mostNamed(team.topTask)}</span>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Card>
+
+              <Card aria-labelledby="tools-in-use" className="flex flex-col gap-3 p-5">
+                <h3 id="tools-in-use" className="text-body font-medium text-ink-strong">
+                  {t.toolsTitle}
+                </h3>
+                {c.tools.length === 0 ? (
+                  <p className="text-small text-ink-muted">{t.noTools}</p>
+                ) : (
+                  <ul className="flex flex-col gap-3">
+                    {c.tools.map((tool) => (
+                      <li key={tool.name} className="flex flex-col gap-1.5">
+                        <div className="flex items-baseline justify-between gap-3 text-small">
+                          <span className="font-medium">{tool.name}</span>
+                          <span className="tabular-nums text-ink-muted">{t.namedBy(tool.answers, c.answers)}</span>
+                        </div>
+                        <div className="h-2 rounded-pill bg-surface-200" aria-hidden="true">
+                          <div className="h-full rounded-pill" style={{ width: `${(tool.answers / c.answers) * 100}%`, background: "var(--viz-info)" }} />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {change?.enough && change.aiShare && (
+                  <div className="mt-auto flex flex-col gap-1 border-t border-line pt-3">
+                    <span className="text-meta font-medium text-ink-muted">{t.sinceBaseline}</span>
+                    <span className="flex items-center gap-2 text-small text-ink">
+                      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-pill" style={{ background: change.aiShare.after >= change.aiShare.before ? "var(--viz-value)" : "var(--viz-spend)" }} />
+                      {t.aiUse}: {pct(change.aiShare.before)} → {pct(change.aiShare.after)}
+                    </span>
+                  </div>
+                )}
+              </Card>
+
+              <Card aria-labelledby="holds-back" className="flex flex-col gap-3 p-5 lg:col-span-2">
+                <div className="grid gap-6 md:grid-cols-2">
+                  {(
+                    [
+                      ["holds-back", t.holdsBack, c.blockers, "var(--viz-spend)"],
+                      ["their-ideas", t.theirIdeas, c.ideas, "var(--viz-decide)"],
+                    ] as const
+                  ).map(([id, title, items, dot]) => (
+                    <div key={id} className="flex flex-col gap-2">
+                      <h3 id={id} className="text-body font-medium text-ink-strong">
+                        {title}
+                      </h3>
+                      {items.length === 0 ? (
+                        <p className="text-small text-ink-muted">{t.nothingYet}</p>
+                      ) : (
+                        <ul className="flex flex-col gap-2">
+                          {items.map((item) => (
+                            <li key={item.text} className="flex items-start gap-2 text-small text-ink">
+                              <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 flex-none rounded-pill" style={{ background: dot }} />
+                              <span>
+                                {item.text} <span className="text-ink-subtle">· {t.namedBy(item.answers, c.answers)}</span>
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* 5. Pilots, with the date that matters. */}
       <section aria-labelledby="pilots" className="flex flex-col gap-2">
         <h2 id="pilots" className="text-card-title">
           {t.pilots}
         </h2>
         {pilots.length === 0 ? (
-          <p className="rounded-lg border border-dashed border-line-strong px-4 py-4 text-small text-muted">
+          <p className="rounded-lg border border-dashed border-line-strong px-4 py-4 text-small text-ink-muted">
             {t.noPilots}
           </p>
         ) : (

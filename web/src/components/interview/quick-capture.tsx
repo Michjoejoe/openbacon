@@ -35,7 +35,7 @@ export function QuickCapture({ token, round, preview }: { token: string; round: 
 
   // The answer is a conversation now: picking a team goes straight into the chat.
   const startChat = (name: string) =>
-    router.push(`/i/${encodeURIComponent(token)}/interview?team=${encodeURIComponent(name)}${preview ? `&purpose=${round.purpose}` : ""}`);
+    router.push(`/i/${encodeURIComponent(token)}/interview?team=${encodeURIComponent(name)}${preview ? `&purpose=${round.purpose}${round.minutes ? `&minutes=${round.minutes}` : ""}` : ""}`);
 
   // The organisation's language setting decides everything on this page.
   const voiceCopy = copyFor(round.language, round.purpose);

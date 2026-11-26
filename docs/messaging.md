@@ -26,11 +26,23 @@ The three verbs cover the loop: Listen and Discover *find*, Govern *governs*, Me
 
 ## Short description (about 50 words)
 
-Bacon is the self-driving, open source AI office for companies with 50–500 employees. A voice agent interviews your people to find the best AI use cases. Bacon discovers every AI tool in your accounting and logins, fills in your AI Act register and measures time and money saved. You just approve.
+Bacon is the self-driving, open source AI office for companies, whether they are 20 people or 500. A voice agent interviews your people to find the best AI use cases. Bacon discovers every AI tool in your accounting and logins, fills in your AI Act register and measures time and money saved. You just approve.
 
 ## Long description (about 100 words)
 
 Mid-sized companies are hiring AI leads who have to show results every month, often alone and in spreadsheets. Bacon does the work for them. It interviews employees with a voice agent to surface the use cases hidden in their day, finds every AI tool already in use through accounting and login data, and fills in the AI register and EU AI Act documentation. Then it measures adoption, hours saved and spend, and writes the monthly board report. Everything is open source at the core and hosted in the EU. Bacon finds, governs and proves the value of AI. You just approve.
+
+## Software and service
+
+**Line:** Do it yourself, or order the works. (Danish: Gør det selv, eller tag den med det hele.)
+
+Bacon is software first, and our team can run the whole AI mapping with it (plan, interviews, map, choices, first pilots, second measurement). The headline in pricing is **Hand us the keys and lean back** / **Giv os nøglerne, og læn jer tilbage**. The customer keeps the data and the last word, and the same privacy rules apply to us.
+
+## Tone
+
+- **The cheeky kid in class, in a cool way.** Short, dry, confident, a pig pun when it fits. We tease strategy theatre and 80-page reports, never the customer or their people.
+- **Never use "consultant", "consulting" or "konsulent"** about us. Say "we", "our team", "put us on the case".
+- **Privacy, AI Act and data stay straight-faced.** No jokes there.
 
 ## For agencies and consultancies
 

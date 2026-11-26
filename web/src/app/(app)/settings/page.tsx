@@ -5,6 +5,7 @@ import { DepartmentsSettings } from "@/components/departments-settings";
 import { getAccount } from "@/lib/account";
 import { getSession } from "@/lib/auth/session";
 import { SectionNav } from "@/components/section-nav";
+import { StartPlanSettings } from "@/components/start-plan-settings";
 import { Badge, PageIntro } from "@/components/ui";
 import { redirect } from "next/navigation";
 import { getBilling } from "@/lib/data";
@@ -18,15 +19,16 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getT()).settings.metaTitle };
 }
 
-const SECTION_IDS = ["profile", "organisation", "members", "billing", "privacy"] as const;
+const SECTION_IDS = ["startPlan", "profile", "organisation", "members", "billing", "privacy"] as const;
 
 export default async function SettingsPage() {
   const [session, account, billing, messages, format] = await Promise.all([getSession(), getAccount(), getBilling(), getT(), getFormat()]);
   const t = messages.settings;
-  const sections = SECTION_IDS.map((id) => ({ id, label: t.sections[id] }));
   if (!account) redirect("/login");
   const { org, members } = account;
   const isAdmin = account.role === "admin";
+  // Setting up is for admins.
+  const sections = SECTION_IDS.filter((id) => isAdmin || id !== "startPlan").map((id) => ({ id, label: t.sections[id] }));
 
   let joinRequests: JoinRequest[] = [];
   if (isAdmin && account.orgId) {
@@ -43,6 +45,12 @@ export default async function SettingsPage() {
       <SectionNav sections={sections} label={t.sectionsLabel} />
 
       <div className="flex flex-col gap-4">
+        {isAdmin && (
+          <Section id="startPlan" title={t.sections.startPlan}>
+            <StartPlanSettings />
+          </Section>
+        )}
+
         <Section id="profile" title={t.sections.profile}>
           <ProfileForm name={account.name} email={account.email} role={account.role} />
           {session.mode === "signed-in" && (
@@ -72,9 +80,9 @@ export default async function SettingsPage() {
             <>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="flex flex-col gap-1">
-              <span className="text-small text-muted">{t.billing.currentPlan}</span>
+              <span className="text-small text-ink-muted">{t.billing.currentPlan}</span>
               <span className="text-card-title">{billing.plan}</span>
-              <span className="text-small text-muted">
+              <span className="text-small text-ink-muted">
                 {t.billing.price(format.number(billing.pricePerMonthEur), billing.period === "yearly", billing.renewsOn)}
               </span>
             </div>
@@ -101,7 +109,7 @@ export default async function SettingsPage() {
           <Soon label={t.comingSoon}>{t.billing.invoices}</Soon>
             </>
           ) : (
-            <p className="text-small text-muted">{t.billing.noPlan}</p>
+            <p className="text-small text-ink-muted">{t.billing.noPlan}</p>
           )}
         </Section>
 
@@ -129,7 +137,7 @@ function Section({ id, title, note, children }: { id: string; title: string; not
         <h2 id={`${id}-title`} className="text-card-title">
           {title}
         </h2>
-        {note && <p className="text-small text-muted">{note}</p>}
+        {note && <p className="text-small text-ink-muted">{note}</p>}
       </div>
       {children}
     </section>
@@ -141,7 +149,7 @@ function Fields({ rows }: { rows: [string, string][] }) {
     <dl className="grid gap-x-6 sm:grid-cols-[200px_1fr]">
       {rows.map(([label, value]) => (
         <div key={label} className="contents">
-          <dt className="pt-3 text-meta text-muted sm:border-b sm:border-line sm:py-3">{label}</dt>
+          <dt className="pt-3 text-meta text-ink-muted sm:border-b sm:border-line sm:py-3">{label}</dt>
           <dd className="m-0 border-b border-line pb-3 text-small sm:py-3">{value}</dd>
         </div>
       ))}
@@ -152,9 +160,9 @@ function Fields({ rows }: { rows: [string, string][] }) {
 // Actions that need sign-in or integrations, shown honestly instead of as dead buttons.
 function Soon({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <p className="mt-4 flex flex-wrap items-center gap-2 text-small text-muted">
+    <p className="mt-4 flex flex-wrap items-center gap-2 text-small text-ink-muted">
       {children}
-      <span className="rounded-xs bg-surface px-2 py-0.5 text-caption font-medium text-ink-soft">{label}</span>
+      <span className="rounded-xs bg-surface-200 px-2 py-0.5 text-caption font-medium text-ink-soft">{label}</span>
     </p>
   );
 }

@@ -114,7 +114,8 @@ describe("mappingEmail", () => {
 
   it("carries the link and answers the fear head on", () => {
     const { subject, body } = mappingEmail(opts);
-    expect(subject).toContain("5 minutes");
+    expect(subject).toContain("10 minutes");
+    expect(mappingEmail({ ...opts, minutes: 20 }).body).toContain("about 20 minutes");
     expect(body).toContain(opts.url);
     expect(body).toContain("not who can be spared");
     expect(body).toContain("never by name");
@@ -123,7 +124,8 @@ describe("mappingEmail", () => {
 
   it("writes Danish for Danish companies", () => {
     const { subject, body } = mappingEmail({ ...opts, language: "da" });
-    expect(subject).toContain("5 minutter");
+    expect(subject).toContain("10 minutter");
+    expect(mappingEmail({ ...opts, language: "da", purpose: "challenges", minutes: 5 }).subject).toContain("5 minutter");
     expect(body).toContain(opts.url);
   });
 

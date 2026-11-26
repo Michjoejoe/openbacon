@@ -50,7 +50,7 @@ export function FilterBar({
             </MenuOption>
           ))}
           <div className="mt-1 flex flex-col gap-2 border-t border-line px-3 pb-1 pt-3">
-            <span className="text-caption font-medium text-muted">{t.customPeriod}</span>
+            <span className="text-caption font-medium text-ink-muted">{t.customPeriod}</span>
             <div className="flex items-center gap-2">
               <MonthSelect
                 label={t.from}
@@ -58,7 +58,7 @@ export function FilterBar({
                 options={available}
                 onChange={(from) => go({ range: "custom", from, to: filters.range === "custom" ? filters.to : months[months.length - 1] })}
               />
-              <span aria-hidden="true" className="text-muted">–</span>
+              <span aria-hidden="true" className="text-ink-muted">–</span>
               <MonthSelect
                 label={t.to}
                 value={filters.range === "custom" ? filters.to : months[months.length - 1]}
@@ -75,7 +75,7 @@ export function FilterBar({
         >
           <label className="mb-1 flex h-10 items-center rounded-lg border border-line-strong bg-surface-100 px-3 focus-within:border-ink">
             <span className="sr-only">{t.searchDepartments}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="flex-none text-muted">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="flex-none text-ink-muted">
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-4-4" />
             </svg>
@@ -89,7 +89,7 @@ export function FilterBar({
           </label>
           {!deptSearch.trim() && <AllOption label={t.allDepartments} checked={filters.depts.length === 0} onSelect={() => go({ depts: [] })} />}
           <div className="max-h-[260px] overflow-y-auto">
-            {shownDepts.length === 0 && <p className="px-3 py-2 text-small text-muted">{t.noMatch}</p>}
+            {shownDepts.length === 0 && <p className="px-3 py-2 text-small text-ink-muted">{t.noMatch}</p>}
             {shownDepts.map((d) => (
               <MenuOption
                 key={d}
@@ -118,7 +118,7 @@ export function FilterBar({
 function MonthSelect({ label, value, options, onChange }: { label: string; value: string; options: string[]; onChange: (v: string) => void }) {
   const f = useFormat();
   return (
-    <label className="flex flex-1 flex-col gap-1 text-caption text-muted">
+    <label className="flex flex-1 flex-col gap-1 text-caption text-ink-muted">
       {label}
       <select value={value} onChange={(e) => onChange(e.target.value)} className="h-10 rounded-lg border border-line-strong bg-surface-100 px-2 text-small text-ink outline-none focus:border-ink">
         {options.map((m) => (

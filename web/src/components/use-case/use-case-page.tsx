@@ -66,8 +66,8 @@ export function UseCasePage({ useCase, draft, live }: { useCase: UseCase; draft:
             <Badge>{useCase.team}</Badge>
             {useCase.ownerName && <Badge>{t.ideas.useCase.owner(useCase.ownerName)}</Badge>}
           </div>
-          <h1 className="text-page-title font-semibold leading-tight">{useCase.title}</h1>
-          <p className="text-body text-muted">{brief.fix.summary}</p>
+          <h1 className="text-page-title text-ink-strong">{useCase.title}</h1>
+          <p className="text-body text-ink-muted">{brief.fix.summary}</p>
         </div>
         {!live && <ShareMenu
           content={{
@@ -83,7 +83,7 @@ export function UseCasePage({ useCase, draft, live }: { useCase: UseCase; draft:
       <EconomicsStrip brief={brief} />
 
       {error && (
-        <p role="alert" className="rounded-lg bg-danger-bg px-4 py-3 text-body text-danger">
+        <p role="alert" className="rounded-lg bg-signal-danger-bg px-4 py-3 text-body text-signal-danger">
           {error}
         </p>
       )}
@@ -91,16 +91,17 @@ export function UseCasePage({ useCase, draft, live }: { useCase: UseCase; draft:
       {live && <PilotPanel useCase={useCase} brief={brief} live={live} isAdmin={isAdmin} pending={pending} run={run} />}
 
       {/* How far the AI lead is with reviewing Bacon's draft. */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line bg-surface-100 px-4 py-3">
-        <div className="flex items-center gap-3">
-          <span className="flex gap-1" aria-hidden="true">
+      <div className="glass flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-surface-100 px-4 py-3 shadow-ring-1">
+        {/* Dashes and text side by side on a computer; text under the dashes on a phone. */}
+        <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+          <span className="flex flex-none gap-1" aria-hidden="true">
             {SECTION_IDS.map((s) => (
-              <span key={s} className={`h-2 w-6 rounded-pill ${confirmed.includes(s) ? "bg-primary" : "bg-line"}`} />
+              <span key={s} className={`h-2 w-6 rounded-pill ${confirmed.includes(s) ? "bg-[var(--viz-value)]" : "bg-fill-active"}`} />
             ))}
           </span>
           <span className="text-small">
             <b>{t.ideas.useCase.sectionsOf(confirmed.length, SECTION_IDS.length)}</b> {t.ideas.useCase.sectionsConfirmed}
-            {open.length > 0 && <span className="text-muted"> · {t.ideas.useCase.draftedRest}</span>}
+            {open.length > 0 && <span className="text-ink-muted"> · {t.ideas.useCase.draftedRest}</span>}
           </span>
         </div>
         {isAdmin && open.length > 0 && (
@@ -118,14 +119,19 @@ export function UseCasePage({ useCase, draft, live }: { useCase: UseCase; draft:
                 <h2 id={`sec-${id}`} className="text-card-title">
                   {sectionTitle(id, locale)}
                 </h2>
-                {confirmed.includes(id) && <Badge>{t.ideas.useCase.confirmed}</Badge>}
+                {confirmed.includes(id) && (
+                  <Badge size="sm" className="gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-pill bg-[var(--viz-value)]" aria-hidden="true" />
+                    {t.ideas.useCase.confirmed}
+                  </Badge>
+                )}
               </div>
               {isAdmin && editing !== id && (
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => setEditing(id)}
-                    className="min-h-control cursor-pointer rounded-pill px-4 text-small font-semibold hover:bg-surface"
+                    className="min-h-control cursor-pointer rounded-pill px-4 text-small font-semibold hover:bg-surface-200"
                   >
                     {t.common.edit}
                   </button>
@@ -176,14 +182,14 @@ function NoBrief({ useCase, live }: { useCase: UseCase; live?: LiveUseCase }) {
           <StatusPill status={useCase.status} />
           <Badge>{useCase.team}</Badge>
         </div>
-        <h1 className="text-page-title font-semibold leading-tight">{useCase.title}</h1>
-        {useCase.description && <p className="text-body text-muted">{useCase.description}</p>}
+        <h1 className="text-page-title text-ink-strong">{useCase.title}</h1>
+        {useCase.description && <p className="text-body text-ink-muted">{useCase.description}</p>}
       </div>
       <section className="flex flex-col gap-3 rounded-xl border border-line bg-surface-100 p-5 md:p-6">
         <h2 className="text-card-title">{t.ideas.useCase.noBriefTitle}</h2>
         <p className="max-w-[560px] text-body leading-snug">{t.ideas.useCase.noBriefBody(live?.evidence ?? 0, useCase.team)}</p>
         {error && (
-          <p role="alert" className="rounded-lg bg-danger-bg px-4 py-3 text-body text-danger">
+          <p role="alert" className="rounded-lg bg-signal-danger-bg px-4 py-3 text-body text-signal-danger">
             {error}
           </p>
         )}
@@ -307,7 +313,7 @@ function PilotPanel({
                 className="h-5 w-5 accent-ink"
               />
               {v.name}
-              {v.team && <span className="text-muted">· {v.team}</span>}
+              {v.team && <span className="text-ink-muted">· {v.team}</span>}
             </label>
           ))}
         </fieldset>
@@ -363,7 +369,7 @@ function SectionForm({
         ))}
       </div>
       <div className="flex flex-wrap justify-end gap-2">
-        <button type="button" onClick={onCancel} className="min-h-control cursor-pointer rounded-pill px-4 text-small font-semibold hover:bg-surface">
+        <button type="button" onClick={onCancel} className="min-h-control cursor-pointer rounded-pill px-4 text-small font-semibold hover:bg-surface-200">
           {t.common.cancel}
         </button>
         <Button type="submit">{t.ideas.useCase.saveAndConfirm}</Button>
@@ -401,10 +407,10 @@ function Field({ def, value, onChange }: { def: FieldDef; value: string | number
             step={def.type === "number" ? "any" : undefined}
             value={value}
             onChange={(e) => onChange(def.type === "number" ? e.target.value : e.target.value)} />
-          {def.suffix && <span className="flex-none text-meta text-muted">{def.suffix}</span>}
+          {def.suffix && <span className="flex-none text-meta text-ink-muted">{def.suffix}</span>}
         </div>
       )}
-      {def.hint && <span className="text-caption text-muted">{def.hint}</span>}
+      {def.hint && <span className="text-caption text-ink-muted">{def.hint}</span>}
     </div>
   );
 }

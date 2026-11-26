@@ -56,7 +56,7 @@ export function SnoutAvatar({ size = 56, working = false }: { size?: number; wor
 // most once per screen. Files are copied from design-system/v2/assets/ by `npm run sync:assets`.
 // Height over width for each drawing, so the page doesn't jump while it loads.
 const scenes = {
-  "mascot/hero-pig-amber-shades": 760 / 480,
+  "mascot/hero-pig": 760 / 480,
   "scenes/scene-4-laptop": 4 / 3,
   "scenes/scene-5-coffee": 4 / 3,
   "scenes/scene-6-hammock": 4 / 3,

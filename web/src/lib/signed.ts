@@ -27,3 +27,9 @@ export function verify<T>(signed: string | undefined): T | null {
     return null;
   }
 }
+
+/** A stable secret value for a label, e.g. a link key that can be shown again. Null without a secret. */
+export function derivedKey(label: string): string | null {
+  if (!secret()) return null;
+  return createHmac("sha256", secret()).update(`derived:${label}`).digest("base64url").slice(0, 32);
+}

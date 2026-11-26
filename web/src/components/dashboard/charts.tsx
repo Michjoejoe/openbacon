@@ -38,7 +38,7 @@ export function ChartCard({
             type="button"
             aria-pressed={asTable}
             onClick={() => setAsTable((t) => !t)}
-            className="min-h-control cursor-pointer rounded-sm px-2 text-meta text-muted underline-offset-2 hover:bg-fill-hover hover:text-ink lg:min-h-7"
+            className="min-h-control cursor-pointer rounded-sm px-2 text-meta text-ink-muted underline-offset-2 hover:bg-fill-hover hover:text-ink lg:min-h-7"
           >
             {asTable ? t.showChart : t.showTable}
           </button>
@@ -48,7 +48,7 @@ export function ChartCard({
       {asTable ? (
         <table className="w-full border-collapse text-small">
           <thead>
-            <tr className="border-y border-line-strong text-left text-meta text-muted">
+            <tr className="border-y border-line-strong text-left text-meta text-ink-muted">
               {table.header.map((h, i) => (
                 <th key={h} scope="col" className={`py-2 font-medium ${i > 0 ? "text-right" : ""}`}>
                   {h}
@@ -58,7 +58,7 @@ export function ChartCard({
           </thead>
           <tbody>
             {table.rows.map((r, i) => (
-              <tr key={i} className="border-b border-divider last:border-b-0">
+              <tr key={i} className="border-b border-line last:border-b-0">
                 {r.map((c, j) => (
                   <td key={j} className={`py-2 tabular-nums ${j > 0 ? "text-right" : ""}`}>
                     {c}
@@ -114,7 +114,7 @@ export function ColumnChart({ data, format, accent = "var(--viz-accent)" }: { da
   return (
     <div className="flex gap-3">
       {/* Y axis: three clean ticks */}
-      <div className="relative h-[160px] w-9 flex-none text-right text-caption tabular-nums text-muted" aria-hidden="true">
+      <div className="relative h-[160px] w-9 flex-none text-right text-caption tabular-nums text-ink-muted" aria-hidden="true">
         {ticks.map((t) => (
           <span key={t} className="absolute right-0 -translate-y-1/2" style={{ bottom: `${(t / max) * 100}%`, transform: "translateY(50%)" }}>
             {compact(t, locale)}
@@ -159,7 +159,7 @@ export function ColumnChart({ data, format, accent = "var(--viz-accent)" }: { da
             })}
           </div>
         </div>
-        <div className="flex justify-around text-caption text-muted" aria-hidden="true">
+        <div className="flex justify-around text-caption text-ink-muted" aria-hidden="true">
           {data.map((d) => (
             <span key={d.label} className="flex-1 text-center">
               {d.label}
@@ -194,7 +194,7 @@ export function BarList({ rows, max, accent = "var(--viz-accent)" }: { rows: Bar
           <>
             <span className="min-w-0 flex-1 truncate text-small">{r.label}</span>
             <span className="relative flex w-[46%] flex-none items-center gap-3">
-              <span className="block h-2.5 min-w-0 flex-1 rounded-[3px] bg-surface">
+              <span className="block h-2.5 min-w-0 flex-1 rounded-[3px] bg-surface-200">
                 <span
                   className={`block h-full rounded-[3px] transition-transform ${hover === r.key ? "scale-y-110" : ""}`}
                   style={{ width: `${Math.max(4, (r.value / top) * 100)}%`, background: r.muted ? "var(--viz-context)" : (r.fill ?? accent) }}
@@ -214,11 +214,11 @@ export function BarList({ rows, max, accent = "var(--viz-accent)" }: { rows: Bar
         return (
           <li key={r.key}>
             {r.href ? (
-              <Link href={r.href} {...handlers} className="flex min-h-control items-center gap-3 lg:min-h-[38px] border-b border-divider text-ink no-underline outline-offset-2 hover:bg-fill-hover">
+              <Link href={r.href} {...handlers} className="flex min-h-control items-center gap-3 lg:min-h-[38px] border-b border-line text-ink no-underline outline-offset-2 hover:bg-fill-hover">
                 {inner}
               </Link>
             ) : (
-              <div tabIndex={0} {...handlers} className="flex min-h-control items-center gap-3 lg:min-h-[38px] border-b border-divider outline-offset-2">
+              <div tabIndex={0} {...handlers} className="flex min-h-control items-center gap-3 lg:min-h-[38px] border-b border-line outline-offset-2">
                 {inner}
               </div>
             )}
@@ -232,7 +232,7 @@ export function BarList({ rows, max, accent = "var(--viz-accent)" }: { rows: Bar
 /** Legend for an accent + context pair. Always shown when both appear. */
 export function Legend({ items }: { items: { label: string; muted?: boolean }[] }) {
   return (
-    <div className="flex flex-wrap gap-4 text-caption text-muted">
+    <div className="flex flex-wrap gap-4 text-caption text-ink-muted">
       {items.map((i) => (
         <span key={i.label} className="flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-[3px]" style={{ background: i.muted ? "var(--viz-context)" : "var(--viz-accent)" }} aria-hidden="true" />

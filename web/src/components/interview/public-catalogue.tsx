@@ -19,7 +19,7 @@ export function PublicCatalogueView({ orgName, language, catalogue }: { orgName:
           <p className="text-body text-ink-muted">{t.catalogueLead(catalogue.responses)}</p>
         </div>
         {catalogue.ideas.length === 0 ? (
-          <p className="rounded-lg border border-line bg-sidebar px-4 py-3 text-body">{t.catalogueEmpty}</p>
+          <p className="rounded-lg border border-line bg-surface-050 px-4 py-3 text-body">{t.catalogueEmpty}</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {catalogue.ideas.map((idea) => (

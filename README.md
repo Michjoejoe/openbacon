@@ -38,3 +38,5 @@ Start fx med: *"Læs CLAUDE.md og docs/prd.md, og sæt Next.js + Supabase op med
 ## Licens
 
 Bacon er open source under [GNU AGPL-3.0](LICENSE). Du må bruge, ændre og selv hoste det. Tilbyder du en ændret version som tjeneste til andre, skal du dele dine ændringer under samme licens.
+
+Navnet, logoet og grisen er ikke en del af licensen: se [TRADEMARK.md](TRADEMARK.md). Vil du bidrage, så læs [CONTRIBUTING.md](CONTRIBUTING.md). Første pull request beder dig underskrive vores [CLA](CLA.md) én gang.

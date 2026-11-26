@@ -1,12 +1,28 @@
 import { describe, expect, it } from "vitest";
 import { messagesFor } from "./i18n/messages";
-import { breadcrumbs, navFor } from "./nav";
+import { breadcrumbs, currentItem, navFor } from "./nav";
 
 const hrefs = (role: "admin" | "viewer") => navFor(role).flatMap((s) => s.items.map((i) => i.href));
 
 describe("navFor", () => {
   it("gives admins the setup pages", () => {
-    expect(hrefs("admin")).toEqual(expect.arrayContaining(["/", "/start", "/mapping", "/connections"]));
+    expect(hrefs("admin")).toEqual(expect.arrayContaining(["/", "/mapping", "/connections"]));
+  });
+
+  it("keeps the start plan out of the menu, under Settings", () => {
+    expect(hrefs("admin")).not.toContain("/start");
+    expect(currentItem("/start")?.key).toBe("settings");
+    expect(breadcrumbs("/start", messagesFor("da").nav)).toEqual([
+      { label: "Indstillinger", href: "/settings" },
+      { label: "Startplan", href: "/start" },
+    ]);
+  });
+
+  it("has its own way in to a new programme, right after the overview", () => {
+    expect(hrefs("admin").slice(0, 2)).toEqual(["/", "/programmes/new"]);
+    expect(currentItem("/programmes/new")?.key).toBe("newProgramme");
+    expect(currentItem("/programmes/abc")?.key).toBe("programmes");
+    expect(breadcrumbs("/programmes/new", messagesFor("da").nav).map((c) => c.label)).toEqual(["Indsatser", "Ny indsats"]);
   });
 
   it("leaves viewers with what they can read", () => {

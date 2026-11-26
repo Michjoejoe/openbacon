@@ -29,7 +29,7 @@ v2 (20 Nov 2026) keeps the v1 tokens and components and adds: the snout wordmark
 
 - An ink-drawn pig in sunglasses, scratchy pen lines and fur ticks, shading on the right/lower side. Black ink on white only.
 - The **sunglasses are the only colour**: default `accent-cat` (#b5651d on light). They may take any accent (`accent-mail`, `accent-chat`, `accent-docs`) — one per illustration.
-- Files: `assets/mascot/` (hero pig on skateboard, plus variants) and `assets/scenes/` (newspaper, surf, toilet, laptop, coffee, hammock).
+- Files: `assets/mascot/` (hero pig on skateboard, plus variants) and `assets/scenes/` (newspaper, surf, toilet, laptop, coffee, hammock, stool with keys).
 - Use on white backgrounds; the ink lines vanish on black.
 - Suggested uses: hero (skater), "Just do it" autonomy (hammock), monthly report (toilet/newspaper: "Readable in one sitting"), empty states (hammock, coffee), loading (laptop).
 
@@ -50,7 +50,7 @@ Inter 300/400/500/600. Split every section headline: claim in `ink-strong`, punc
 ## Layout
 
 - Marketing: 1200px max width, 24px gutters, 96px section padding, 12px card gaps.
-- App: 68px icon rail → 300px list pane on `surface-050` → work area on `surface-000` with an "Ask Bacon… ⌘K" bar on top. Rows 36px.
+- App: 76px icon rail (labels 11px) → 300px list pane on `surface-050` → work area on `surface-000` with an "Ask Bacon… ⌘K" bar on top. Rows 36px.
 - Radii grow with size: chips 6, rows 8, rail items 10, inputs 12, tiles 14, cards 20, buttons pill.
 
 ## Motion

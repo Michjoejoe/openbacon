@@ -24,7 +24,7 @@ export function SectionNav({ sections, label }: { sections: { id: string; label:
   }, [sections]);
 
   return (
-    <nav aria-label={label} className="sticky top-[61px] z-10 -mx-4 overflow-x-auto bg-paper/95 px-4 py-2 backdrop-blur lg:top-0 lg:-mx-0 lg:px-0">
+    <nav aria-label={label} className="glass-bar sticky top-[61px] z-10 -mx-4 overflow-x-auto bg-surface-000/95 px-4 py-2 backdrop-blur lg:top-[66px] lg:-mx-0 lg:px-0">
       <ul className="flex gap-1">
         {sections.map((s) => {
           const on = s.id === active;

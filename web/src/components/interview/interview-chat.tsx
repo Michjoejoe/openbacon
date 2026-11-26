@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import type { InterviewCopy } from "@/lib/interview/copy";
-import type { InterviewLanguage, WeekTask } from "@/lib/interview/types";
+import type { InterviewLanguage, ToolUse, WeekTask } from "@/lib/interview/types";
 import { SnoutMark } from "../brand";
 import { Button } from "../ui";
 import type { Line } from "./use-interview-session";
@@ -20,6 +20,8 @@ export function InterviewChat({
   suggestions,
   choices,
   onTasksChange,
+  tools = [],
+  onToolsChange,
   onSend,
   onBack,
   onReview,
@@ -36,6 +38,8 @@ export function InterviewChat({
   suggestions: string[];
   choices: string[];
   onTasksChange: (tasks: WeekTask[]) => void;
+  tools?: ToolUse[];
+  onToolsChange?: (tools: ToolUse[]) => void;
   onSend: (text: string) => void;
   onBack: () => void;
   onReview: () => void;
@@ -95,7 +99,7 @@ export function InterviewChat({
           {busy && (
             <div className="flex flex-col gap-1 self-start">
               <DancingSnout fast />
-              <div className="rounded-lg rounded-bl-xs bg-sidebar px-4 py-3" aria-label={c.thinking}>
+              <div className="rounded-lg rounded-bl-xs bg-surface-050 px-4 py-3" aria-label={c.thinking}>
                 <span className="flex gap-1" aria-hidden="true">
                   {[0, 1, 2].map((d) => (
                     <span key={d} className="h-2 w-2 rounded-pill bg-primary" style={{ animation: `bacon-dot 1.2s ${d * 0.15}s infinite` }} />
@@ -105,7 +109,7 @@ export function InterviewChat({
             </div>
           )}
           {failedText && (
-            <div role="alert" className="flex flex-wrap items-center gap-3 self-start rounded-lg bg-danger-bg px-4 py-3 text-small text-danger">
+            <div role="alert" className="flex flex-wrap items-center gap-3 self-start rounded-lg bg-signal-danger-bg px-4 py-3 text-small text-signal-danger">
               {c.error}
               <button type="button" onClick={() => onSend(failedText)} className="cursor-pointer font-semibold underline underline-offset-2">
                 {c.retry}
@@ -139,7 +143,7 @@ export function InterviewChat({
                     onClick={() => onSend(s)}
                     className="flex min-h-control cursor-pointer items-center gap-2.5 rounded-xl border border-line-strong bg-surface-000 py-2 pl-2 pr-3.5 text-left text-body font-medium transition-colors hover:border-line-control hover:bg-fill-hover"
                   >
-                    <span aria-hidden="true" className="flex h-7 w-7 flex-none items-center justify-center rounded-xs bg-active text-card-title leading-none">
+                    <span aria-hidden="true" className="flex h-7 w-7 flex-none items-center justify-center rounded-xs bg-fill-active text-card-title leading-none">
                       +
                     </span>
                     {s}
@@ -156,7 +160,7 @@ export function InterviewChat({
           <WeekStrip c={c} tasks={tasks} onChange={onTasksChange} />
         </div>
 
-        <div className="flex-none border-t border-line bg-paper px-4 py-3 lg:contents">
+        <div className="flex-none border-t border-line bg-surface-000 px-4 py-3 lg:contents">
           {finished ? (
             <Button onClick={onReview} size="lg" className="w-full lg:col-start-1 lg:row-start-2 lg:mt-3">
               {c.summaryTitle} →
@@ -217,7 +221,7 @@ export function InterviewChat({
       </section>
 
       <aside aria-label={c.yourWeek} className="hidden min-h-0 lg:col-start-2 lg:row-start-1 lg:block">
-        <WeekPanel c={c} tasks={tasks} onChange={onTasksChange} />
+        <WeekPanel c={c} tasks={tasks} onChange={onTasksChange} tools={tools} onToolsChange={onToolsChange} />
       </aside>
       <div className="hidden pt-3 lg:col-start-2 lg:row-start-2 lg:block">
         <StepButtons c={c} canFinish={tasks.length > 0} finished={finished} onBack={onBack} onReview={onReview} />
@@ -257,7 +261,7 @@ export function Bubble({ line, you, dancing = false }: { line: Line; you: string
       {dancing ? <DancingSnout /> : <span className="px-1 text-caption font-medium text-ink-muted">{mine ? you : "Bacon"}</span>}
       <p
         className={`whitespace-pre-line rounded-lg px-4 py-3 text-body leading-relaxed ${
-          mine ? "rounded-br-xs bg-primary text-primary-ink" : "rounded-bl-xs bg-sidebar"
+          mine ? "rounded-br-xs bg-primary text-primary-ink" : "rounded-bl-xs bg-surface-050"
         }`}
       >
         {line.text}

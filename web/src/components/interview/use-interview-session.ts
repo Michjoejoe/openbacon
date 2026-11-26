@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { openingMessage } from "@/lib/interview/copy";
-import type { InterviewConfig, TurnResponse, WeekTask } from "@/lib/interview/types";
+import type { Coverage, Insight } from "@/lib/interview/notes";
+import type { InterviewConfig, ToolUse, TurnResponse, WeekTask } from "@/lib/interview/types";
 import { saveAnswerKey } from "@/lib/mapping/my-answer";
 import type { SubmitResult } from "@/lib/mapping/types";
 
@@ -18,6 +19,11 @@ export function useInterviewSession({ token, linkedTeam, config }: { token: stri
   );
   const [apiMessages, setApiMessages] = useState<unknown[]>([]);
   const [tasks, setTasks] = useState<WeekTask[]>([]);
+  // Only filled in a programme method that asks about the AI tools people use.
+  const [tools, setTools] = useState<ToolUse[]>([]);
+  // Only in a round with a plan: what Bacon noticed besides cards, and which points it covered.
+  const [insights, setInsights] = useState<Insight[]>([]);
+  const [coverage, setCoverage] = useState<Coverage>({});
   const [busy, setBusy] = useState(false);
   const [failedText, setFailedText] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
@@ -37,7 +43,7 @@ export function useInterviewSession({ token, linkedTeam, config }: { token: stri
     const res = await fetch("/api/interview/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ token, team, mode: "interview", cards: tasks.map((t) => ({ ...t, libraryId: null })) }),
+      body: JSON.stringify({ token, team, mode: "interview", cards: tasks.map((t) => ({ ...t, libraryId: null })), tools, insights, coverage }),
     }).catch(() => null);
     setSaving(false);
     if (!res?.ok) {
@@ -77,12 +83,15 @@ export function useInterviewSession({ token, linkedTeam, config }: { token: stri
       const res = await fetch("/api/interview/turn", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ token, config: { ...config, team }, messages: apiMessages, tasks, userText: text }),
+        body: JSON.stringify({ token, config: { ...config, team }, messages: apiMessages, tasks, tools, insights, coverage, userText: text }),
       });
       if (!res.ok) throw new Error(String(res.status));
       const turn = (await res.json()) as TurnResponse;
       setApiMessages(turn.messages);
       setTasks(turn.tasks);
+      setTools(turn.tools ?? []);
+      setInsights(turn.insights ?? []);
+      setCoverage(turn.coverage ?? {});
       setUsedExample(turn.usedExample);
       setChoices(turn.choices ?? []);
       if (turn.reply) setLines((l) => [...l, { from: "bacon", text: turn.reply }]);
@@ -100,6 +109,9 @@ export function useInterviewSession({ token, linkedTeam, config }: { token: stri
     setLines([]);
     setApiMessages([]);
     setTasks([]);
+    setTools([]);
+    setInsights([]);
+    setCoverage({});
     setStage("deleted");
   }
 
@@ -109,6 +121,10 @@ export function useInterviewSession({ token, linkedTeam, config }: { token: stri
     lines,
     tasks,
     setTasks,
+    tools,
+    setTools,
+    insights,
+    setInsights,
     busy,
     failedText,
     finished,

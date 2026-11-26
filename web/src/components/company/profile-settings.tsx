@@ -52,7 +52,7 @@ export function ProfileSettings({ orgName }: { orgName: string }) {
     <div className="mt-6 flex flex-col gap-4 border-t border-line pt-6">
       <div className="flex flex-col gap-1">
         <h3 className="text-card-title">{w.title}</h3>
-        <p className="text-small text-muted">{isIndustry(industry) ? w.suggestsFor(t.onboarding.industries[industry]) : w.tellBacon}</p>
+        <p className="text-small text-ink-muted">{isIndustry(industry) ? w.suggestsFor(t.onboarding.industries[industry]) : w.tellBacon}</p>
       </div>
       <WebsiteProfile
         value={value}
@@ -64,7 +64,7 @@ export function ProfileSettings({ orgName }: { orgName: string }) {
       />
       <div className="flex items-center justify-end gap-3">
         {saved && (
-          <span role="status" className="text-small text-muted">
+          <span role="status" className="text-small text-ink-muted">
             {t.common.saved}
           </span>
         )}

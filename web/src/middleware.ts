@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { supabaseEnv } from "./lib/auth/config";
+import { isProduction, supabaseEnv } from "./lib/auth/config";
 import { isPublicPath } from "./lib/auth/routes";
 import { updateSession } from "./lib/supabase/middleware";
 
@@ -8,7 +8,9 @@ import { updateSession } from "./lib/supabase/middleware";
 // the app runs on demo data as the demo user.
 export async function middleware(request: NextRequest) {
   const env = supabaseEnv();
-  if (!env) return NextResponse.next();
+  // Without keys the app is an open demo. In production that would be a missing setting,
+  // not a demo, so fail closed.
+  if (!env) return isProduction() ? new NextResponse("Bacon is not configured.", { status: 503 }) : NextResponse.next();
 
   const { pathname, search } = request.nextUrl;
   if (pathname.startsWith("/api/mcp")) return NextResponse.next();

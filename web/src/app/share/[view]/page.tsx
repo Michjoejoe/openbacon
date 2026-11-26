@@ -78,7 +78,7 @@ export default async function SharePage({ params, searchParams }: Props) {
         {figures.map((f) => (
           <div key={f.label} className="flex flex-col gap-1">
             <span className="text-kpi">{f.value}</span>
-            <span className="text-small text-muted">{f.label}</span>
+            <span className="text-small text-ink-muted">{f.label}</span>
           </div>
         ))}
       </section>

@@ -14,7 +14,7 @@ export default async function AuthLayout({ children }: Readonly<{ children: Reac
           <Wordmark className="text-[26px]" />
         </Link>
         <div className="flex flex-col items-center gap-10">
-          <Mascot scene="mascot/hero-pig-amber-shades" width={230} className="bacon-roll" />
+          <Mascot scene="mascot/hero-pig" width={230} className="bacon-roll" />
           <p className="max-w-[420px] text-center text-[34px] font-light leading-tight tracking-[-0.02em] text-ink-strong">
             {t.promise} <span className="text-ink-subtle">{t.promiseNext}</span>
           </p>

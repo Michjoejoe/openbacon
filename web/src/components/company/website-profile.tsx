@@ -59,16 +59,16 @@ export function WebsiteProfile({ value, onChange }: { value: ProfileValue; onCha
             {busy ? t.reading : value.summary ? t.readAgain : t.read}
           </Button>
         </div>
-        <span className="text-meta text-muted">{t.note}</span>
+        <span className="text-meta text-ink-muted">{t.note}</span>
         {error && (
-          <p role="alert" className="rounded-lg bg-danger-bg px-4 py-2.5 text-small text-danger">
+          <p role="alert" className="rounded-lg bg-signal-danger-bg px-4 py-2.5 text-small text-signal-danger">
             {error} {t.chooseBelow}
           </p>
         )}
       </form>
 
       {value.summary && (
-        <div className="flex flex-col gap-1 rounded-lg border border-line bg-sidebar p-4" aria-live="polite">
+        <div className="flex flex-col gap-1 rounded-lg border border-line bg-surface-050 p-4" aria-live="polite">
           <span className="text-caption font-medium">
             {t.understood}
             {example ? t.quickGuess : ""}
@@ -92,7 +92,7 @@ export function WebsiteProfile({ value, onChange }: { value: ProfileValue; onCha
             </option>
           ))}
         </select>
-        <span className="text-meta font-normal text-muted">{t.industryHelp}</span>
+        <span className="text-meta font-normal text-ink-muted">{t.industryHelp}</span>
       </label>
     </div>
   );

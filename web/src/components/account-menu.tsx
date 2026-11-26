@@ -19,6 +19,8 @@ export type Account = {
   canSignOut?: boolean;
   // A real organisation's mapping status for the menu, e.g. "2/66". Undefined in the demo.
   mappingBadge?: string;
+  // Whether the organisation runs or takes part in a programme (Indsats). Hides it from the menu otherwise.
+  programmes?: boolean;
 };
 
 const links: { href: string; label: (t: Messages) => string }[] = [

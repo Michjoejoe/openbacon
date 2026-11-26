@@ -41,7 +41,7 @@ export function MemberInvites({ requests }: { requests: JoinRequest[] }) {
               <li key={r.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-3 last:border-b-0">
                 <div className="flex min-w-0 flex-col">
                   <span className="text-small font-semibold">{r.name}</span>
-                  <span className="truncate text-meta text-muted">{r.email}</span>
+                  <span className="truncate text-meta text-ink-muted">{r.email}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Button disabled={pending} onClick={() => answer(r.id, true)}>
@@ -60,10 +60,10 @@ export function MemberInvites({ requests }: { requests: JoinRequest[] }) {
       <section className="flex flex-col gap-3">
         <div className="flex flex-col gap-1">
           <h3 className="text-body font-semibold">{t.inviteTitle}</h3>
-          <p className="text-small text-muted">{t.inviteBody}</p>
+          <p className="text-small text-ink-muted">{t.inviteBody}</p>
         </div>
         <div className="flex flex-wrap items-end gap-2">
-          <label className="flex flex-col gap-1 text-meta font-medium text-muted">
+          <label className="flex flex-col gap-1 text-meta font-medium text-ink-muted">
             {t.role}
             <select value={role} onChange={(e) => setRole(e.target.value as "viewer" | "admin")} className="h-11 rounded-md border border-line-strong bg-surface-100 px-3 text-small text-ink outline-none focus:border-ink">
               <option value="viewer">{s.roles.viewer}</option>

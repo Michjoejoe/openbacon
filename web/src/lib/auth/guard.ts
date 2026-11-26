@@ -1,6 +1,7 @@
 import "server-only";
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
+import { isProduction } from "./config";
 import { adminMember } from "./member";
 import { getSession } from "./session";
 
@@ -9,7 +10,7 @@ import { getSession } from "./session";
 // Demo mode has no accounts, so the demo user counts as admin.
 export async function isAdmin() {
   const session = await getSession();
-  if (session.mode === "demo") return true;
+  if (session.mode === "demo") return !isProduction();
   return (await adminMember()) !== null;
 }
 

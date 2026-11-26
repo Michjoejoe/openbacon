@@ -7,13 +7,15 @@ export type MappingEmail = { subject: string; body: string };
 
 const longDate = (iso: string, locale: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale, { day: "numeric", month: "long", timeZone: "UTC" });
 
-export function mappingEmail(opts: { orgName: string; url: string; deadline: string; language?: string; purpose?: Purpose; question?: string }): MappingEmail {
+export function mappingEmail(opts: { orgName: string; url: string; deadline: string; language?: string; purpose?: Purpose; question?: string; minutes?: number }): MappingEmail {
+  // The interview's length as the AI lead chose it.
+  const min = opts.minutes ?? 10;
   const { orgName, url, deadline, language } = opts;
   if (opts.purpose === "challenges") return challengesEmail({ ...opts, question: opts.question?.trim() || questionFor("challenges", language ?? "en") });
   if (language === "da") {
     const date = longDate(deadline, "da-DK");
     return {
-      subject: "5 minutter: hvad tager for lang tid i jeres uge?",
+      subject: `${min} minutter: hvad tager for lang tid i jeres uge?`,
       body: `Hej
 
 Vi vil finde ud af, hvor AI kan give ${orgName} tid tilbage. Dem, der ved det, er jer, der laver arbejdet.
@@ -24,7 +26,7 @@ Må jeg bede dig sende teksten herunder videre til din afdeling inden i dag?
 
 Hvad tager for lang tid i din uge?
 
-Det er en kort samtale på ca. 5 minutter med Bacon, en AI. Du kan skrive eller tale, og det virker på din telefon.
+Det er en kort samtale på ca. ${min} minutter med Bacon, en AI. Du kan skrive eller tale, og det virker på din telefon.
 
 ${url}
 
@@ -39,7 +41,7 @@ Tak for hjælpen.`,
   }
   const date = longDate(deadline, "en-GB");
   return {
-    subject: "5 minutes: what takes too long in your week?",
+    subject: `${min} minutes: what takes too long in your week?`,
     body: `Hi
 
 We want to find where AI can give ${orgName} time back. The people who know are the ones doing the work.
@@ -50,7 +52,7 @@ Could you forward the text below to your department today?
 
 What takes too long in your week?
 
-It is a short conversation of about 5 minutes with Bacon, an AI. Type or talk, and it works on your phone.
+It is a short conversation of about ${min} minutes with Bacon, an AI. Type or talk, and it works on your phone.
 
 ${url}
 
@@ -65,11 +67,12 @@ Thank you.`,
 }
 
 // The baseline round: about the work and how teams work together, never about a person.
-function challengesEmail({ orgName, url, deadline, language, question }: { orgName: string; url: string; deadline: string; language?: string; question: string }): MappingEmail {
+function challengesEmail({ orgName, url, deadline, language, question, minutes }: { orgName: string; url: string; deadline: string; language?: string; question: string; minutes?: number }): MappingEmail {
+  const min = minutes ?? 10;
   if (language === "da") {
     const date = longDate(deadline, "da-DK");
     return {
-      subject: "5 minutter: hvad gør jeres arbejdsdag sværere?",
+      subject: `${min} minutter: hvad gør jeres arbejdsdag sværere?`,
       body: `Hej
 
 Vi vil forstå, hvad der gør arbejdet hos ${orgName} sværere, end det behøver at være: opgaver, processer og samarbejdet mellem afdelinger. Dem, der ved det, er jer, der laver arbejdet.
@@ -80,7 +83,7 @@ Må jeg bede dig sende teksten herunder videre til din afdeling inden i dag?
 
 ${question}
 
-Det er en kort samtale på ca. 5 minutter med Bacon, en AI. Du kan skrive eller tale, og det virker på din telefon.
+Det er en kort samtale på ca. ${min} minutter med Bacon, en AI. Du kan skrive eller tale, og det virker på din telefon.
 
 ${url}
 
@@ -95,7 +98,7 @@ Tak for hjælpen.`,
   }
   const date = longDate(deadline, "en-GB");
   return {
-    subject: "5 minutes: what makes your working day harder?",
+    subject: `${min} minutes: what makes your working day harder?`,
     body: `Hi
 
 We want to understand what makes the work at ${orgName} harder than it needs to be: tasks, processes and how departments work together. The people who know are the ones doing the work.
@@ -106,7 +109,7 @@ Could you forward the text below to your department today?
 
 ${question}
 
-It is a short conversation of about 5 minutes with Bacon, an AI. Type or talk, and it works on your phone.
+It is a short conversation of about ${min} minutes with Bacon, an AI. Type or talk, and it works on your phone.
 
 ${url}
 

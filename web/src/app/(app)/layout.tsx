@@ -1,10 +1,12 @@
 import { redirect } from "next/navigation";
 import { MobileBar, Sidebar } from "@/components/sidebar";
+import { CrumbsProvider } from "@/components/crumbs";
 import { TopBar } from "@/components/top-bar";
 import { getAccount } from "@/lib/account";
 import { getSession } from "@/lib/auth/session";
 import { getT } from "@/lib/i18n/server";
 import { getRound } from "@/lib/mapping/round";
+import { listProgrammes } from "@/lib/programmes/store";
 import { RoleProvider } from "@/lib/role-context";
 
 // The signed-in app, dark (design v2): icon rail on desktop, top bar with menu on phones.
@@ -29,8 +31,12 @@ export default async function AppLayout({ children }: Readonly<{ children: React
           ? ""
           : t.shell.mappingPublish;
 
+  // Indsats is for those who measure across several companies: it shows once there is one.
+  const programmes = (await listProgrammes().catch(() => [])).length > 0;
+
   const account = {
     mappingBadge,
+    programmes,
     name: current.name,
     email: current.email,
     role: current.role,
@@ -48,13 +54,15 @@ export default async function AppLayout({ children }: Readonly<{ children: React
         {t.nav.skipToContent}
       </a>
       <Sidebar account={account} />
-      <div className="min-w-0 flex-1">
-        <MobileBar account={account} />
-        <TopBar />
-        <div id="content" tabIndex={-1} className="mx-auto max-w-content px-4 pb-[72px] pt-6 outline-none md:px-8 lg:pt-7">
-          <RoleProvider role={account.role}>{children}</RoleProvider>
+      <CrumbsProvider>
+        <div className="min-w-0 flex-1">
+          <MobileBar account={account} />
+          <TopBar />
+          <div id="content" tabIndex={-1} className="mx-auto max-w-content px-4 pb-[72px] pt-6 outline-none md:px-8 lg:pt-7">
+            <RoleProvider role={account.role}>{children}</RoleProvider>
+          </div>
         </div>
-      </div>
+      </CrumbsProvider>
     </div>
   );
 }

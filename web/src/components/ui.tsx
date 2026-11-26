@@ -67,7 +67,7 @@ export function ChoiceCard({ on, className = "", ...props }: ComponentProps<"but
 /* Fields -------------------------------------------------------------------------------- */
 
 // 16 px text, so iOS doesn't zoom in on focus.
-const field = "w-full rounded-lg border border-line-control bg-surface-200 text-body text-ink-strong outline-none placeholder:text-placeholder focus:border-ink-strong disabled:cursor-default disabled:bg-surface-100 disabled:text-ink-muted";
+const field = "w-full rounded-lg border border-line-control bg-surface-200 text-body text-ink-strong outline-none placeholder:text-ink-subtle focus:border-ink-strong disabled:cursor-default disabled:bg-surface-100 disabled:text-ink-muted";
 
 export const Input = ({ className = "", ...props }: ComponentProps<"input">) => <input className={`${field} h-11 px-3.5 ${className}`} {...props} />;
 
@@ -78,7 +78,7 @@ export const Textarea = ({ className = "", ...props }: ComponentProps<"textarea"
 // Shows a field can be changed. Sits inside the field, on the right; give the field room for it.
 export function EditIcon({ className = "" }: { className?: string }) {
   return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`pointer-events-none absolute right-3 top-[13px] text-muted ${className}`}>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={`pointer-events-none absolute right-3 top-[13px] text-ink-muted ${className}`}>
       <path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17v3Z" />
       <path d="M14 8l3 3" />
     </svg>
@@ -111,8 +111,8 @@ export function ChevronDown({ open = false, className = "" }: { open?: boolean; 
 export type BadgeTone = "neutral" | "warn" | "danger";
 const badgeTones: Record<BadgeTone, string> = {
   neutral: "bg-fill-active text-ink-soft",
-  warn: "bg-warn-bg text-warn",
-  danger: "bg-danger-bg text-danger",
+  warn: "bg-signal-warn-bg text-signal-warn",
+  danger: "bg-signal-danger-bg text-signal-danger",
 };
 
 export function Badge({ tone = "neutral", size = "md", children, className = "" }: { tone?: BadgeTone; size?: "sm" | "md"; children: ReactNode; className?: string }) {
@@ -184,7 +184,7 @@ export function ListRow({ title, meta, end, href }: { title: ReactNode; meta?: R
     <>
       <span className="flex min-w-0 flex-1 flex-col">
         <span className="truncate text-body font-medium">{title}</span>
-        {meta && <span className="truncate text-meta text-muted">{meta}</span>}
+        {meta && <span className="truncate text-meta text-ink-muted">{meta}</span>}
       </span>
       {end && <span className="flex flex-none items-center gap-2 text-right tabular-nums">{end}</span>}
     </>
@@ -261,9 +261,9 @@ export function KpiRow({ items, label }: { items: Kpi[]; label: string }) {
 export function PageIntro({ eyebrow, title, children }: { eyebrow?: string; title: ReactNode; children?: ReactNode }) {
   return (
     <div className="flex max-w-2xl flex-col gap-1">
-      {eyebrow && <span className="text-meta font-medium text-muted">{eyebrow}</span>}
+      {eyebrow && <span className="text-meta font-medium text-ink-muted">{eyebrow}</span>}
       <h1 className="text-page-title">{title}</h1>
-      {children && <p className="text-body text-muted">{children}</p>}
+      {children && <p className="text-body text-ink-muted">{children}</p>}
     </div>
   );
 }

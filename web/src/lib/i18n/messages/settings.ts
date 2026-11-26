@@ -5,6 +5,7 @@ export const en = {
   title: "Settings",
   sectionsLabel: "Settings sections",
   sections: {
+    startPlan: "Start plan",
     profile: "Profile",
     organisation: "Organisation",
     members: "Members",
@@ -15,6 +16,13 @@ export const en = {
   comingSoon: "Coming soon",
   didNotWork: "That didn't work.",
   failed: "That didn't work. Try again.",
+  startPlan: {
+    title: "Start plan",
+    progress: (done: number, total: number) => `${done} of ${total} steps done. Carry on where you left off.`,
+    complete: "All steps are done. You can still change your answers.",
+    open: "Open start plan",
+    edit: "Change answers",
+  },
   profile: {
     name: "Name",
     email: "Email",
@@ -117,6 +125,7 @@ export const da: typeof en = {
   title: "Indstillinger",
   sectionsLabel: "Afsnit i indstillinger",
   sections: {
+    startPlan: "Startplan",
     profile: "Profil",
     organisation: "Organisation",
     members: "Medlemmer",
@@ -127,6 +136,13 @@ export const da: typeof en = {
   comingSoon: "Kommer snart",
   didNotWork: "Det virkede ikke.",
   failed: "Det virkede ikke. Prøv igen.",
+  startPlan: {
+    title: "Startplan",
+    progress: (done: number, total: number) => `${done} af ${total} trin klaret. Fortsæt, hvor I slap.`,
+    complete: "Alle trin er klaret. Du kan stadig rette dine svar.",
+    open: "Åbn startplan",
+    edit: "Ret svar",
+  },
   profile: {
     name: "Navn",
     email: "Mail",

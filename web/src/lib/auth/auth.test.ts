@@ -4,13 +4,13 @@ import { isPublicPath, safeNext } from "./routes";
 
 describe("isPublicPath", () => {
   it("leaves interview links, shared views, MCP and the sign-in flow open", () => {
-    for (const path of ["/i/abc123", "/share/overview", "/share/use-case/u1", "/api/mcp", "/login", "/auth/callback", "/auth/logout"]) {
+    for (const path of ["/i/abc123", "/p/k3y", "/share/programme/k3y", "/share/overview", "/share/use-case/u1", "/api/mcp", "/login", "/auth/callback", "/auth/logout"]) {
       expect(isPublicPath(path), path).toBe(true);
     }
   });
 
   it("protects the app, onboarding and the OAuth consent page", () => {
-    for (const path of ["/", "/ideas", "/settings", "/onboarding", "/oauth/consent", "/api/company", "/interviews", "/shared", "/loginx"]) {
+    for (const path of ["/", "/ideas", "/settings", "/onboarding", "/programmes", "/programmes/new", "/oauth/consent", "/api/company", "/interviews", "/shared", "/loginx"]) {
       expect(isPublicPath(path), path).toBe(false);
     }
   });
@@ -23,7 +23,7 @@ describe("safeNext", () => {
   });
 
   it("refuses other sites and loops", () => {
-    for (const next of ["https://evil.example", "//evil.example", "/\\evil.example", "/login", "/auth/callback", "", null, undefined]) {
+    for (const next of ["https://evil.example", "//evil.example", "/\\evil.example", "/\t/evil.example", "/\n/evil.example", "/\r//evil.example", "/%2F/evil.example".replace("%2F", "/"), "/login", "/auth/callback", "", null, undefined]) {
       expect(safeNext(next)).toBe("/");
     }
   });

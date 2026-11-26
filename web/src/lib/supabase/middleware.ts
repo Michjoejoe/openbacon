@@ -15,9 +15,9 @@ export async function updateSession(request: NextRequest, env: { url: string; an
       },
     },
   });
-  // getUser checks the token with Supabase; never trust the cookie alone here.
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims verifies the token's signature (locally with Supabase's signing keys, otherwise
+  // with the Auth server) and refreshes it when needed; never trust the cookie alone here.
+  const { data } = await supabase.auth.getClaims();
+  const user = data?.claims?.sub ? { id: data.claims.sub } : null;
   return { response, user };
 }

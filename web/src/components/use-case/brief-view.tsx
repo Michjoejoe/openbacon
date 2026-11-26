@@ -21,7 +21,7 @@ export function useDateOrNotSet() {
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-0.5">
-      <span className="text-caption text-muted">{label}</span>
+      <span className="text-caption text-ink-muted">{label}</span>
       <span className="text-body leading-snug">{children}</span>
     </div>
   );
@@ -47,7 +47,7 @@ export function EconomicsStrip({ brief }: { brief: Brief }) {
       {items.map((i) => (
         <div key={i.label} className="flex flex-col gap-1">
           <span className="text-kpi">{i.value}</span>
-          <span className="text-small text-muted">{i.label}</span>
+          <span className="text-small text-ink-muted">{i.label}</span>
         </div>
       ))}
     </section>
@@ -109,7 +109,7 @@ export function SectionBody({ id, brief, useCase }: { id: SectionId; brief: Brie
           <Fact label={f.systems.label}>{b.systems}</Fact>
           <Fact label={f.model.label}>
             <b>{model.name}</b>
-            <span className="block text-meta text-muted">{model.goodFor}</span>
+            <span className="block text-meta text-ink-muted">{model.goodFor}</span>
           </Fact>
           <Fact label={f.dataLocation.label}>{dataLocationLabel(b.dataLocation, locale)}</Fact>
           <Fact label={f.buildDays.label}>{t.days(b.buildDays, fmt.number(b.buildDays))}</Fact>
@@ -131,7 +131,7 @@ export function SectionBody({ id, brief, useCase }: { id: SectionId; brief: Brie
             </tbody>
           </table>
           {brief.build.model === "licence" ? (
-            <p className="text-meta text-muted">{t.licence}</p>
+            <p className="text-meta text-ink-muted">{t.licence}</p>
           ) : null}
         </div>
       );
@@ -158,11 +158,11 @@ export function SectionBody({ id, brief, useCase }: { id: SectionId; brief: Brie
             <Fact label={f.start.label}>{formatDate(p.start)}</Fact>
             <Fact label={f.evaluate.label}>
               {formatDate(p.evaluate)}
-              {due && <span className="ml-2 rounded-xs bg-warn-bg px-2 py-0.5 text-caption font-medium text-warn">{t.due}</span>}
+              {due && <span className="ml-2 rounded-xs bg-signal-warn-bg px-2 py-0.5 text-caption font-medium text-signal-warn">{t.due}</span>}
             </Fact>
             <Fact label={f.successMetric.label}>{p.successMetric}</Fact>
           </div>
-          <div className={`rounded-lg p-4 border border-line bg-sidebar`}>
+          <div className={`rounded-2xl bg-surface-200 p-4 shadow-ring-1`}>
             <span className="text-caption font-medium">{f.result.label}</span>
             <p className="text-body leading-snug">{p.result || (useCase.status === "new" ? t.noPilotYet : t.notMeasuredYet)}</p>
           </div>
@@ -175,9 +175,9 @@ export function SectionBody({ id, brief, useCase }: { id: SectionId; brief: Brie
 function Row({ label, value, note, strong = false }: { label: string; value: string; note: string; strong?: boolean }) {
   return (
     <tr className="border-b border-line last:border-b-0">
-      <td className="py-2 pr-3 text-muted">{label}</td>
+      <td className="py-2 pr-3 text-ink-muted">{label}</td>
       <td className={`py-2 pr-3 text-right ${strong ? "font-semibold" : ""}`}>{value}</td>
-      <td className="w-[45%] py-2 text-meta text-muted">{note}</td>
+      <td className="w-[45%] py-2 text-meta text-ink-muted">{note}</td>
     </tr>
   );
 }

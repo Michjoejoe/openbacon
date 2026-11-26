@@ -23,6 +23,10 @@ const day = (iso: string) => new Date(iso.length === 10 ? `${iso}T12:00:00Z` : i
 export const formatDate = (iso: string, locale: UiLocale) =>
   get(`d:${locale}`, () => new Intl.DateTimeFormat(intl[locale], { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })).format(day(iso));
 
+/** 2 Nov / 2. nov. Short enough for a chart axis. */
+export const shortDate = (iso: string, locale: UiLocale) =>
+  get(`s:${locale}`, () => new Intl.DateTimeFormat(intl[locale], { day: "numeric", month: "short", timeZone: "UTC" })).format(day(iso));
+
 /** 2 November / 2. november */
 export const longDate = (iso: string, locale: UiLocale) =>
   get(`l:${locale}`, () => new Intl.DateTimeFormat(intl[locale], { day: "numeric", month: "long", timeZone: "UTC" })).format(day(iso));

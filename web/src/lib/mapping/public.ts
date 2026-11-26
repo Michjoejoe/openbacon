@@ -3,8 +3,10 @@ import { getOrganization, getTeams } from "../data";
 import { MIN_GROUP_SIZE } from "../privacy";
 import { createClient } from "../supabase/server";
 import { isFix, isKind, purposeOr } from "../interview/purposes";
-import { countDemoMentions, memory } from "./demo";
+import { countDemoMentions, demoBaseline, memory } from "./demo";
 import { demoProgress } from "./progress";
+import type { Coverage, Insight } from "../interview/notes";
+import type { ToolUse } from "../interview/tool-use";
 import type { CaptureCard, MyAnswer, PublicCatalogue, PublicRound, SubmitResult } from "./types";
 
 // The employee side. Employees have no account, so with Supabase every call goes through a
@@ -25,9 +27,15 @@ export async function getPublicRound(token: string): Promise<PublicRound | null>
       deadline: round?.deadline ?? new Date().toISOString().slice(0, 10),
       industry: round?.industry ?? null,
       language: "da",
-      open: !round?.published,
-      published: round?.published ?? false,
+      // The preview always shows an open round, whatever state the demo round is in.
+      open: token === PREVIEW_TOKEN || !round?.published,
+      published: token !== PREVIEW_TOKEN && (round?.published ?? false),
       teams: round?.departments.map((d) => d.name) ?? teams,
+      minutes: round?.minutes,
+      points: round?.points ?? [],
+      goal: round?.goal ?? null,
+      context: round?.context ?? null,
+      followUp: round?.followUp && round.previous ? demoBaseline(round.previous) : null,
     };
   }
   const { data } = await supabase.rpc("mapping_public", { p_token: token });
@@ -37,23 +45,55 @@ export async function getPublicRound(token: string): Promise<PublicRound | null>
 }
 
 const toPayload = (cards: CaptureCard[]) =>
-  cards.map((c) => ({ title: c.title, minutesPerWeek: Math.round(c.minutesPerWeek), idea: c.aiIdea?.text ?? null, libraryId: c.libraryId, kind: c.kind ?? "task", otherTeams: c.otherTeams ?? [], fix: c.fix ?? null }));
+  cards.map((c) => ({ title: c.title, minutesPerWeek: Math.round(c.minutesPerWeek), idea: c.aiIdea?.text ?? null, hoursSavedPerWeek: c.aiIdea?.hoursSavedPerWeek ?? null, isFocus: c.isFocus ?? false, libraryId: c.libraryId, kind: c.kind ?? "task", otherTeams: c.otherTeams ?? [], fix: c.fix ?? null }));
 
-export async function submitCards(token: string, team: string, cards: CaptureCard[], mode: "quick" | "interview" = "quick"): Promise<SubmitResult | null> {
+/** The database refused an answer because the link took too many (20261124000400_answer_limits.sql). */
+export const isTooMany = (error: { message?: string } | null) => !!error?.message?.includes("too many answers");
+
+/** Null when the round is closed or unknown, "limited" when the link has taken too many answers. */
+export async function submitCards(
+  token: string,
+  team: string,
+  cards: CaptureCard[],
+  mode: "quick" | "interview" = "quick",
+  tools: ToolUse[] = [],
+  notes: { insights: Insight[]; coverage: Coverage } = { insights: [], coverage: {} },
+): Promise<SubmitResult | "limited" | null> {
   if (token === PREVIEW_TOKEN) return { teamResponses: 0, minGroupSize: MIN_GROUP_SIZE, same: {}, editKey: null };
   const payload = toPayload(cards);
 
   const supabase = await createClient();
   if (supabase) {
     const { data, error } = await supabase.rpc("mapping_submit", { p_token: token, p_team: team, p_cards: payload, p_mode: mode });
-    if (error) return null;
-    return data as SubmitResult;
+    if (error) return isTooMany(error) ? "limited" : null;
+    const result = data as SubmitResult;
+    // The AI tools go next to the cards, on the same answer (20261125000000_interview_tools.sql).
+    if (tools.length && result.editKey) {
+      await supabase.rpc("mapping_add_tools", {
+        p_token: token,
+        p_key: result.editKey,
+        p_tools: tools.map((t) => ({ name: t.name, usedFor: t.usedFor, users: t.users, value: t.value, minutesSavedPerWeek: t.minutesSavedPerWeek })),
+      });
+    }
+    // What Bacon noticed, which points it covered and whether AI is used for each task
+    // (20261128000000_round_interview.sql). Older databases don't have it: the answer stands anyway.
+    const aiInUse = cards.filter((c) => typeof c.aiInUse === "boolean").map((c) => ({ title: c.title, aiInUse: c.aiInUse }));
+    if (result.editKey && (notes.insights.length || Object.keys(notes.coverage).length || aiInUse.length)) {
+      await supabase.rpc("mapping_add_notes", {
+        p_token: token,
+        p_key: result.editKey,
+        p_insights: notes.insights.map((i) => ({ kind: i.kind, text: i.text, point: i.point })),
+        p_coverage: notes.coverage,
+        p_ai_in_use: aiInUse,
+      });
+    }
+    return result;
   }
 
   const round = memory.baconRound;
   if (round?.token !== token || !round.departments.some((d) => d.name === team)) return null;
   const key = crypto.randomUUID().replaceAll("-", "");
-  round.answers.push({ key, team, cards });
+  round.answers.push({ key, team, cards, ...(tools.length ? { tools } : {}), ...(notes.insights.length ? { insights: notes.insights } : {}), ...(Object.keys(notes.coverage).length ? { coverage: notes.coverage } : {}) });
   const inTeam = round.answers.filter((a) => a.team === team);
   const same: Record<string, number> = {};
   if (inTeam.length >= MIN_GROUP_SIZE) {

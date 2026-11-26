@@ -8,6 +8,8 @@ import { messagesFor } from "./i18n/messages";
 export type OverviewState = {
   today: string; // YYYY-MM-DD
   round: {
+    // The round's own page; without it, the Interviews list.
+    token?: string;
     open: boolean;
     published: boolean;
     deadline: string;
@@ -63,12 +65,12 @@ export function nextStep(s: OverviewState, locale: UiLocale): NextStep {
       title: t.daysLeft(answered, left),
       detail: behind.length ? t.behind(list(behind, locale), behind.length, r.minGroupSize) : t.allEnough,
       action: t.shareAgain,
-      href: "/mapping",
+      href: r.token ? `/mapping/rounds/${r.token}` : "/mapping",
     };
   }
 
   if (!r.published) {
-    return { title: t.closedTitle, detail: t.closedDetail, action: t.closedAction, href: "/mapping" };
+    return { title: t.closedTitle, detail: t.closedDetail, action: t.closedAction, href: r.token ? `/mapping/rounds/${r.token}` : "/mapping" };
   }
 
   const first = s.top.find((u) => u.status === "new");

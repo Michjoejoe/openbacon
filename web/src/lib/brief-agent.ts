@@ -101,7 +101,7 @@ const BRIEF_SCHEMA = {
   additionalProperties: false,
 } as const;
 
-export const briefSystem = (language: InterviewLanguage) => `You write the brief for an AI use case at a Nordic company with 50 to 500 employees. An AI lead reads it to decide whether to run a four-week pilot, then edits and confirms each section. Write in ${languageName[language]}, plainly, like a colleague: short sentences, no jargon, no hype. Keep every value that the schema lists as a fixed choice (builder, model, dataLocation, riskClass and similar) exactly as listed, in English; only the free text is in ${languageName[language]}.
+export const briefSystem = (language: InterviewLanguage) => `You write the brief for an AI use case at a Nordic company. An AI lead reads it to decide whether to run a four-week pilot, then edits and confirms each section. Write in ${languageName[language]}, plainly, like a colleague: short sentences, no jargon, no hype. Keep every value that the schema lists as a fixed choice (builder, model, dataLocation, riskClass and similar) exactly as listed, in English; only the free text is in ${languageName[language]}.
 
 Use only the evidence you are given. When something isn't in the answers, make a careful, conservative assumption and keep it modest. Never invent quotes, names, customers or numbers that contradict the evidence.
 

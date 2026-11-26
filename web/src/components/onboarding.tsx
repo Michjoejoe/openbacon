@@ -222,7 +222,7 @@ export function Onboarding({
               title={t.welcome.title}
               lead={t.welcome.lead}
               large
-              aside={<Mascot scene="mascot/hero-pig-amber-shades" width={130} className="bacon-roll hidden sm:block" />}
+              aside={<Mascot scene="mascot/hero-pig" width={130} className="bacon-roll hidden sm:block" />}
             >
               <ul className="grid gap-3 sm:grid-cols-3">
                 {welcomeCards.map(({ icon, tint }, i) => ({ icon, tint, ...t.welcome.cards[i] })).map(({ icon, tint, title, text }) => (
@@ -329,7 +329,7 @@ export function Onboarding({
                       <GlyphTile glyph={g.icon} tint={g.tint} size="lg" />
                       <span className="flex flex-col gap-1 pr-6">
                         <b className="text-card-title">{t.goals.options[g.id].title}</b>
-                        <span className="text-small leading-snug text-muted">{t.goals.options[g.id].text}</span>
+                        <span className="text-small leading-snug text-ink-muted">{t.goals.options[g.id].text}</span>
                       </span>
                       <Tick on={on} />
                     </button>
@@ -346,7 +346,7 @@ export function Onboarding({
             <StepShell headingRef={headingRef} title={t.sources.title} lead={t.sources.lead}>
               {(["Accounting", "Logins"] as const).map((kind) => (
                 <fieldset key={kind} className="flex flex-col gap-2">
-                  <legend className="mb-2 text-meta font-medium text-muted">
+                  <legend className="mb-2 text-meta font-medium text-ink-muted">
                     {kind === "Accounting" ? t.sources.accounting : t.sources.logins}
                   </legend>
                   {sources
@@ -357,9 +357,9 @@ export function Onboarding({
                         <ChoiceCard key={s.id} on={on} onClick={() => setChosenSources((list) => toggle(list, s.id))} className="justify-between gap-4">
                           <span className="flex flex-col">
                             <b className="text-body">{s.name}</b>
-                            <span className="text-meta text-muted">{s.scopes}</span>
+                            <span className="text-meta text-ink-muted">{s.scopes}</span>
                           </span>
-                          <span className={`flex-none rounded-pill px-3 py-1.5 text-meta font-semibold ${on ? "bg-primary text-primary-ink" : "bg-surface"}`}>
+                          <span className={`flex-none rounded-pill px-3 py-1.5 text-meta font-semibold ${on ? "bg-primary text-primary-ink" : "bg-surface-200"}`}>
                             {on ? t.sources.selected : t.sources.connect}
                           </span>
                         </ChoiceCard>
@@ -367,7 +367,7 @@ export function Onboarding({
                     })}
                 </fieldset>
               ))}
-              <p className="text-meta text-muted">{t.sources.note}</p>
+              <p className="text-meta text-ink-muted">{t.sources.note}</p>
               <Actions onBack={back} onSkip={chosenSources.length === 0 ? next : undefined}>
                 <Button onClick={next} disabled={chosenSources.length === 0}>
                   {chosenSources.length ? t.sources.connectN(chosenSources.length) : t.continue}
@@ -391,7 +391,7 @@ export function Onboarding({
                       );
                     })}
                   </div>
-                  <p className="text-small text-muted">
+                  <p className="text-small text-ink-muted">
                     {pickedTeams.length ? t.interviews.picked(pickedTeams.length, MIN_GROUP_SIZE) : t.interviews.pickOne}
                   </p>
                 </div>
@@ -520,14 +520,14 @@ function PhonePreview({ language }: { language: string }) {
     <figure className="m-0 flex flex-col items-center gap-2">
       <div role="img" aria-label={messages.flow.interviews.preview(shown)} className="w-[200px] rounded-3xl border-[6px] border-ink bg-surface-100 p-3">
         <div className="mx-auto mb-3 h-1.5 w-12 rounded-pill bg-line" />
-        <div className="rounded-lg border border-line bg-sidebar p-3">
+        <div className="rounded-lg border border-line bg-surface-050 p-3">
           <GlyphTile glyph="listen" tint="chat" />
           <p className="mt-2 text-caption leading-snug">{c.disclosure}</p>
-          <p className="mt-1 text-caption leading-snug text-muted">{c.consentLead(5)}</p>
+          <p className="mt-1 text-caption leading-snug text-ink-muted">{c.consentLead(5)}</p>
         </div>
         <div className="mt-3 flex h-9 items-center justify-center rounded-pill bg-primary text-caption font-semibold text-primary-ink">{c.start}</div>
       </div>
-      <figcaption className="text-caption text-muted">{messages.flow.interviews.whatTheySee(shown)}</figcaption>
+      <figcaption className="text-caption text-ink-muted">{messages.flow.interviews.whatTheySee(shown)}</figcaption>
     </figure>
   );
 }
@@ -562,7 +562,7 @@ function Ready({ headingRef, onDone }: { headingRef: React.RefObject<HTMLHeading
         ))}
       </ul>
       <Actions>
-        <Link href="/start" className="min-h-control rounded-pill px-4 py-3 text-small font-medium text-muted no-underline hover:bg-surface hover:text-ink">
+        <Link href="/start" className="min-h-control rounded-pill px-4 py-3 text-small font-medium text-ink-muted no-underline hover:bg-surface-200 hover:text-ink">
           {t.seePlan}
         </Link>
         <Button onClick={onDone} size="lg" className="px-7">

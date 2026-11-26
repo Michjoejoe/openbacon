@@ -60,6 +60,7 @@ Overensstemmelsesvurdering og CE-mærkning, vandmærkningsteknologi, konsekvensa
 1. **Stemmeagenten må aldrig aflæse følelser.** Følelsesgenkendelse på arbejdspladsen er forbudt. Kun indholdet af det, der siges, må analyseres.
 2. **Stemmeagenten skal oplyse, at den er AI** (art. 50, stk. 1).
 3. **Kun teamniveau.** Måling af enkeltpersoners brug eller præstation kan gøre Bacon til et højrisikosystem for medarbejderovervågning fra december 2027.
+   I et ambassadør-forløb svarer én person for hele virksomheden. Det, der måles, er virksomhedens AI-rutine (bruges den, og hvor meget tid sparer den), ikke personens brug eller præstation. Spørgsmålene og visningerne skal blive ved med at handle om rutinen, så forløbet ikke glider over i at vurdere ambassadøren.
 
 Få en advokat til at gennemgå klassificeringslogikken, før den sælges som compliance.
 

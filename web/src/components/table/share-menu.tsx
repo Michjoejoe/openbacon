@@ -112,7 +112,7 @@ export function ShareMenu({ content }: { content: ShareContent }) {
     setOpen(false);
   }
 
-  const item = "flex min-h-control w-full cursor-pointer items-start gap-3 rounded-md px-3 py-2.5 text-left hover:bg-surface";
+  const item = "flex min-h-control w-full cursor-pointer items-start gap-3 rounded-md px-3 py-2.5 text-left hover:bg-surface-200";
 
   return (
     <div ref={ref} className="relative">
@@ -138,21 +138,21 @@ export function ShareMenu({ content }: { content: ShareContent }) {
             <Icon d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
             <span className="flex flex-col">
               <b className="text-small">{t.copyLink}</b>
-              <span className="text-caption text-muted">{t.copyLinkHint}</span>
+              <span className="text-caption text-ink-muted">{t.copyLinkHint}</span>
             </span>
           </button>
           <a href={content.livePath} target="_blank" rel="noopener" className={`${item} no-underline`} onClick={() => setOpen(false)}>
             <Icon d="M7 17L17 7M9 7h8v8" />
             <span className="flex flex-col text-ink">
               <b className="text-small">{t.openLive}</b>
-              <span className="text-caption text-muted">{t.openLiveHint}</span>
+              <span className="text-caption text-ink-muted">{t.openLiveHint}</span>
             </span>
           </a>
           <button type="button" onClick={copyForEmail} className={item}>
             <Icon d="M4 6h16v12H4zM4 7l8 6 8-6" />
             <span className="flex flex-col">
               <b className="text-small">{t.copyEmail}</b>
-              <span className="text-caption text-muted">{content.rows ? t.copyEmailTable : t.copyEmailSummary}</span>
+              <span className="text-caption text-ink-muted">{content.rows ? t.copyEmailTable : t.copyEmailSummary}</span>
             </span>
           </button>
           {content.rows && (
@@ -160,11 +160,11 @@ export function ShareMenu({ content }: { content: ShareContent }) {
             <Icon d="M12 4v11M7 10l5 5 5-5M5 20h14" />
             <span className="flex flex-col">
               <b className="text-small">{t.downloadCsv}</b>
-              <span className="text-caption text-muted">{t.downloadCsvHint}</span>
+              <span className="text-caption text-ink-muted">{t.downloadCsvHint}</span>
             </span>
           </button>
           )}
-          <p className="border-t border-line px-3 pb-1 pt-2.5 text-caption leading-snug text-muted">
+          <p className="border-t border-line px-3 pb-1 pt-2.5 text-caption leading-snug text-ink-muted">
             {t.anyone}
           </p>
         </div>

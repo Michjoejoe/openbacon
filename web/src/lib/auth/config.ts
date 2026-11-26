@@ -7,6 +7,11 @@ export function supabaseEnv() {
   return url && anonKey ? { url, anonKey } : null;
 }
 
+/** A production deployment on Vercel. Demo mode (every page open) is never allowed there. */
+export function isProduction() {
+  return process.env.VERCEL_ENV === "production";
+}
+
 export function authEnabled() {
   return supabaseEnv() !== null;
 }

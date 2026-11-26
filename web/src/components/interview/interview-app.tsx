@@ -79,6 +79,8 @@ export function InterviewApp({
     lines,
     tasks,
     setTasks,
+    tools,
+    setTools,
     busy,
     failedText,
     finished,
@@ -117,7 +119,7 @@ export function InterviewApp({
         </div>
         <div className="flex items-center gap-2">
           {(preview || usedExample) && (
-            <span title={usedExample ? c.example : undefined} className="truncate rounded-pill bg-surface px-3 py-1 text-caption font-medium">
+            <span title={usedExample ? c.example : undefined} className="truncate rounded-pill bg-surface-200 px-3 py-1 text-caption font-medium">
               {usedExample ? c.exampleShort : "Preview"}
             </span>
           )}
@@ -125,6 +127,12 @@ export function InterviewApp({
       </header>
 
       {stage === "consent" && <Consent c={c} config={config} onStart={start} />}
+      {/* A scripted conversation must never pass for Bacon listening. */}
+      {stage === "chat" && usedExample && (
+        <p role="note" className="flex-none border-b border-line bg-surface-100 px-4 py-2 text-center text-meta text-ink-muted md:px-8">
+          {c.exampleNote}
+        </p>
+      )}
       {stage === "chat" && (
         <InterviewChat
           c={c}
@@ -139,6 +147,8 @@ export function InterviewApp({
           suggestions={suggestions}
           choices={choices}
           onTasksChange={setTasks}
+          tools={tools}
+          onToolsChange={setTools}
           onSend={send}
           onBack={() => setStage("consent")}
           onReview={() => setStage("summary")}
@@ -160,6 +170,8 @@ export function InterviewApp({
           onTeam={setTeam}
           saving={saving}
           saveFailed={saveFailed}
+          tools={tools}
+          onToolsChange={setTools}
         />
       )}
       {stage === "done" && (

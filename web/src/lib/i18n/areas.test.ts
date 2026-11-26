@@ -21,7 +21,8 @@ describe("mapping, settings, onboarding, connections and sign-in text", () => {
   it("speaks Danish", () => {
     const da = messagesFor("da");
     expect(da.settings.title).toBe("Indstillinger");
-    expect(da.mapping.start.startMapping).toBe("Start kortlægning");
+    expect(da.mapping.start.startMapping).toBe("Start interviews");
+    expect(da.nav.mapping).toBe("Interviews");
     expect(da.connections.overview.connect("Microsoft Entra")).toBe("Forbind Microsoft Entra");
     expect(da.auth.login.signIn).toBe("Log ind");
     expect(da.auth.login.sendLink).toBe("Send mig et link");

@@ -15,7 +15,7 @@ import { AgentNote, Button, ButtonLink, ChoiceCard, Input } from "./ui";
 type Source = { id: string; name: string; kind: "Accounting" | "Logins"; scopes: string };
 type OwnerlessTool = { id: string; name: string; team: string; suggested: string };
 
-function Progress({ done, total, className = "" }: { done: number; total: number; className?: string }) {
+export function Progress({ done, total, className = "", track = "bg-surface-100" }: { done: number; total: number; className?: string; track?: string }) {
   const t = useT().onboarding.plan;
   return (
     <div
@@ -24,9 +24,9 @@ function Progress({ done, total, className = "" }: { done: number; total: number
       aria-valuenow={done}
       aria-valuemin={0}
       aria-valuemax={total}
-      className={`h-2 overflow-hidden rounded-pill bg-surface-100 ${className}`}
+      className={`h-2 overflow-hidden rounded-pill ${track} ${className}`}
     >
-      <div className="h-full rounded-pill bg-primary transition-[width] duration-500" style={{ width: `${(done / total) * 100}%` }} />
+      <div className="h-full rounded-pill bg-[var(--viz-value)] transition-[width] duration-500" style={{ width: `${(done / total) * 100}%` }} />
     </div>
   );
 }
@@ -83,7 +83,8 @@ export function StartPlanPage({
   connections: Source[];
   decision: Decision;
 }) {
-  const messages = useT().onboarding;
+  const all = useT();
+  const messages = all.onboarding;
   const t = messages.plan;
   const plan = useStartPlan();
   const next = nextStep(plan);
@@ -141,7 +142,7 @@ export function StartPlanPage({
     logins: <ConnectStep kind="Logins" sources={connections} chosen={plan.sources ?? []} onDone={() => complete("logins")} />,
     interviews: (
       <div className="flex flex-col items-start gap-3">
-        <p className="text-body text-muted">{t.interviewsBody}</p>
+        <p className="text-body text-ink-muted">{t.interviewsBody}</p>
         <ButtonLink href="/mapping">{t.steps.interviews.action}</ButtonLink>
       </div>
     ),
@@ -153,12 +154,14 @@ export function StartPlanPage({
   return (
     <main className="mx-auto flex w-full max-w-[760px] flex-col gap-8">
       <div className="flex flex-col gap-4">
-        <h1 className="text-page-title font-semibold leading-tight">
-          {next ? t.title : t.allSet}
-        </h1>
+        {/* The page is called what the menu calls it; the line under it says what it is for. */}
+        <div className="flex flex-col gap-1">
+          <h1 className="text-page-title text-ink-strong">{all.nav.start}</h1>
+          <p className="text-body text-ink-muted">{next ? t.title : t.allSet}</p>
+        </div>
         <div className="flex flex-col gap-2.5">
           <div className="flex items-baseline justify-between gap-4 text-small">
-            <span className="text-muted">
+            <span className="text-ink-muted">
               {next ? t.progress(doneCount, planSteps.length, minutesLeft) : t.groundwork}
             </span>
             <span className="font-semibold">{Math.round((doneCount / planSteps.length) * 100)}%</span>
@@ -197,7 +200,7 @@ export function StartPlanPage({
               >
                 <span
                   className={`flex h-10 w-10 flex-none items-center justify-center rounded-pill text-small font-semibold ${
-                    isDone ? "bg-active" : isOpen ? "bg-primary text-primary-ink" : "border border-line-strong bg-surface-100"
+                    isDone ? "bg-tint-docs text-accent-docs" : isOpen ? "bg-primary text-primary-ink" : "bg-surface-100 text-ink-subtle shadow-ring-2"
                   }`}
                 >
                   {isDone ? <CheckIcon /> : i + 1}
@@ -205,16 +208,16 @@ export function StartPlanPage({
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="text-card-title font-semibold">{text.title}</span>
                   {!isOpen && (
-                    <span className="truncate text-small text-muted">{isDone ? summary(step.id, plan, connections, messages) : text.why}</span>
+                    <span className="truncate text-small text-ink-muted">{isDone ? summary(step.id, plan, connections, messages) : text.why}</span>
                   )}
                 </span>
-                <span className="flex-none text-meta font-medium text-muted">
+                <span className="flex-none text-meta font-medium text-ink-muted">
                   {isDone ? (isOpen ? "" : t.edit) : isOpen ? "" : t.minutes(step.minutes)}
                 </span>
               </button>
               {isOpen && (
                 <div id={bodyId} className="px-4 pb-5 md:px-5 md:pl-[76px]">
-                  <p className="mb-5 text-body leading-normal text-muted">{text.why}</p>
+                  <p className="mb-5 text-body leading-normal text-ink-muted">{text.why}</p>
                   {bodies[step.id]}
                 </div>
               )}
@@ -224,7 +227,7 @@ export function StartPlanPage({
       </ol>
 
       {doneCount > 0 && (
-        <p className="text-meta text-muted">
+        <p className="text-meta text-ink-muted">
           {/* Only the ticks go: company, departments and interview setup stay. */}
           <button
             type="button"
@@ -245,7 +248,7 @@ export function StartPlanPage({
 function StepActions({ children, note }: { children: ReactNode; note?: ReactNode }) {
   return (
     <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-      <span className="text-meta text-muted">{note}</span>
+      <span className="text-meta text-ink-muted">{note}</span>
       {children}
     </div>
   );
@@ -373,12 +376,12 @@ function OwnerStep({
   return (
     <div>
       <p className="mb-3 text-small font-medium">{t.ownersIntro}</p>
-      <ul className="flex flex-col divide-y divide-divider rounded-lg border border-line bg-surface-100 px-4">
+      <ul className="flex flex-col divide-y divide-line rounded-lg border border-line bg-surface-100 px-4">
         {tools.map((tool) => (
           <li key={tool.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
             <span className="flex min-w-0 flex-col">
               <span className="text-body font-semibold">{tool.name}</span>
-              <span className="text-meta text-muted">{tool.team}</span>
+              <span className="text-meta text-ink-muted">{tool.team}</span>
             </span>
             <label className="sr-only" htmlFor={`owner-${tool.id}`}>
               {t.ownerOf(tool.name)}
@@ -419,9 +422,9 @@ function DecisionStep({ decision, onDone }: { decision: Decision; onDone: () => 
       <div className="flex gap-4 rounded-xl bg-surface-100 p-4 shadow-ring-1">
         <ModuleTile module={decision.module} />
         <div className="flex flex-col gap-1.5">
-          <span className="text-caption font-medium text-muted">{decision.tag}</span>
+          <span className="text-caption font-medium text-ink-muted">{decision.tag}</span>
           <span className="text-card-title">{decision.title}</span>
-          <span className="text-small leading-snug text-muted">{decision.evidence}</span>
+          <span className="text-small leading-snug text-ink-muted">{decision.evidence}</span>
           <span className="mt-1 self-start rounded-pill bg-fill-active px-2.5 py-1 text-meta font-medium text-ink-strong">{decision.valueLabel}</span>
         </div>
       </div>

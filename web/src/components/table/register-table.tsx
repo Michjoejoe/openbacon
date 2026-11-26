@@ -75,13 +75,13 @@ function OwnerCell({ tool, members, onAssign }: { tool: Tool; members: string[];
         aria-expanded={open}
         aria-label={tool.ownerName ? t.current(tool.ownerName, tool.name) : t.assignTo(tool.name)}
         onClick={() => setOpen((o) => !o)}
-        className="flex min-h-[36px] w-full cursor-pointer items-center rounded-sm px-1.5 text-left hover:bg-surface"
+        className="flex min-h-[36px] w-full cursor-pointer items-center rounded-sm px-1.5 text-left hover:bg-surface-200"
       >
         {tool.ownerName ? (
           <OwnerName name={tool.ownerName} />
         ) : (
           <span className="flex items-center gap-1.5 text-ink-muted">
-            <span className="h-2 w-2 rounded-pill bg-danger" aria-hidden="true" />
+            <span className="h-2 w-2 rounded-pill bg-signal-danger" aria-hidden="true" />
             {t.assign}
           </span>
         )}
@@ -99,7 +99,7 @@ function OwnerCell({ tool, members, onAssign }: { tool: Tool; members: string[];
                 onAssign(m);
                 setOpen(false);
               }}
-              className="flex min-h-[40px] w-full cursor-pointer items-center justify-between rounded-md px-2.5 text-left text-small hover:bg-surface"
+              className="flex min-h-[40px] w-full cursor-pointer items-center justify-between rounded-md px-2.5 text-left text-small hover:bg-surface-200"
             >
               <OwnerName name={m} />
               {tool.ownerName === m && <span aria-hidden="true">✓</span>}
@@ -113,7 +113,7 @@ function OwnerCell({ tool, members, onAssign }: { tool: Tool; members: string[];
                 onAssign(null);
                 setOpen(false);
               }}
-              className="mt-1 flex min-h-[40px] w-full cursor-pointer items-center rounded-md border-t border-line px-2.5 text-left text-small text-ink-muted hover:bg-surface"
+              className="mt-1 flex min-h-[40px] w-full cursor-pointer items-center rounded-md border-t border-line px-2.5 text-left text-small text-ink-muted hover:bg-surface-200"
             >
               {t.remove}
             </button>

@@ -30,11 +30,11 @@ export function OrgChooser({ choice }: { choice: OrgChoice }) {
   return (
     <main id="content" className="mx-auto flex min-h-screen w-full max-w-[560px] flex-col justify-center gap-6 px-4 py-10">
       <div className="flex flex-col gap-3">
-        <Mascot scene={waiting ? "scenes/scene-4-laptop" : "mascot/hero-pig-amber-shades"} width={waiting ? 120 : 84} />
+        <Mascot scene={waiting ? "scenes/scene-4-laptop" : "mascot/hero-pig"} width={waiting ? 120 : 84} />
         <h1 className="text-page-title text-ink-strong">
           {waiting ? t.waiting : t.welcome(choice.name.split(" ")[0])}
         </h1>
-        <p className="text-body leading-normal text-muted">
+        <p className="text-body leading-normal text-ink-muted">
           {waiting ? t.askedAdmins(choice.suggested!.name) : t.signedInAs(choice.email)}
         </p>
       </div>
@@ -90,7 +90,7 @@ export function OrgChooser({ choice }: { choice: OrgChoice }) {
       </section>
 
       <form action="/auth/logout" method="post" className="self-center">
-        <button type="submit" className="min-h-control rounded-pill px-4 text-small font-medium text-muted hover:text-ink">
+        <button type="submit" className="min-h-control rounded-pill px-4 text-small font-medium text-ink-muted hover:text-ink">
           {t.wrongAccount}
         </button>
       </form>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { InterviewCopy } from "@/lib/interview/copy";
 import type { ChallengeKind } from "@/lib/interview/purposes";
-import type { WeekTask } from "@/lib/interview/types";
+import type { ToolUse, WeekTask } from "@/lib/interview/types";
 import { formatHours, savedHours, totalHours } from "@/lib/interview/week-map";
 import { ChevronDown } from "../ui";
 import { HoursStepper } from "./hours-stepper";
@@ -13,6 +13,43 @@ import { removeTask, replaceTask, weekUnit, withHours } from "./task-edits";
 const KIND_DOT: Record<ChallengeKind, string> = { task: "var(--viz-info)", process: "var(--viz-spend)", coordination: "var(--viz-decide)" };
 
 type WeekProps = { c: InterviewCopy; tasks: WeekTask[]; onChange: (tasks: WeekTask[]) => void };
+
+/** The AI tools someone uses, as Bacon recorded them. Only in programme methods that ask about tools. */
+export function ToolList({ c, tools, onChange }: { c: InterviewCopy; tools: ToolUse[]; onChange?: (tools: ToolUse[]) => void }) {
+  if (!tools.length) return null;
+  return (
+    <section aria-label={c.toolsTitle} className="flex flex-col gap-2 rounded-xl bg-surface-000 p-3.5 shadow-ring-1">
+      <h3 className="text-small font-semibold text-ink-strong">{c.toolsTitle}</h3>
+      <ul className="flex flex-col">
+        {tools.map((t) => (
+          <li key={t.id} className="flex items-start gap-2 border-b border-line py-2 last:border-b-0">
+            <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="text-small font-medium text-ink-strong">{t.name}</span>
+              {t.usedFor && <span className="text-meta text-ink-soft">{t.usedFor}</span>}
+              {(t.users !== null || t.minutesSavedPerWeek !== null || t.value) && (
+                <span className="text-caption text-ink-muted">
+                  {[t.users !== null ? c.toolUsers(t.users) : null, t.minutesSavedPerWeek ? c.toolSaves(t.minutesSavedPerWeek) : null, t.value].filter(Boolean).join(" · ")}
+                </span>
+              )}
+            </div>
+            {onChange && (
+              <button
+                type="button"
+                onClick={() => onChange(tools.filter((x) => x.id !== t.id))}
+                aria-label={c.removeTool(t.name)}
+                className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-md text-ink-muted hover:bg-fill-hover hover:text-ink md:h-8 md:w-8"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export function TaskCard({ c, task, compact = false, onChange, onRemove }: { c: InterviewCopy; task: WeekTask; compact?: boolean; onChange?: (task: WeekTask) => void; onRemove?: () => void }) {
   const [editing, setEditing] = useState(false);
@@ -105,7 +142,7 @@ function TaskCards({ c, tasks, onChange, compact }: WeekProps & { compact?: bool
   ));
 }
 
-export function WeekPanel({ c, tasks, onChange }: WeekProps) {
+export function WeekPanel({ c, tasks, onChange, tools = [], onToolsChange }: WeekProps & { tools?: ToolUse[]; onToolsChange?: (tools: ToolUse[]) => void }) {
   return (
     // Green: the use cases taking shape are the good news. Cards inside stay white.
     <div className="flex h-full min-h-0 flex-col gap-3 rounded-2xl bg-tint-docs p-4 shadow-ring-1">
@@ -120,6 +157,7 @@ export function WeekPanel({ c, tasks, onChange }: WeekProps) {
         </h2>
         {tasks.length > 0 && <span className="text-meta font-medium">≈ {formatHours(totalHours(tasks))} {c.perWeek}</span>}
       </div>
+      <ToolList c={c} tools={tools} onChange={onToolsChange} />
       {tasks.length === 0 ? (
         <div className="flex flex-col gap-3 px-2 pb-2">
           <div className="flex flex-col gap-1">

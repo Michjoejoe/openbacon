@@ -28,11 +28,11 @@ export function PasswordForm({ email }: { email: string }) {
         aria-describedby="new-password-help"
         className="h-12 w-full rounded-md border border-line-strong bg-surface-100 px-4 text-body text-ink outline-none focus:border-ink"
       />
-      <p id="new-password-help" className="text-meta text-muted">
+      <p id="new-password-help" className="text-meta text-ink-muted">
         {t.help}
       </p>
       {state.status !== "idle" && (
-        <p role={state.status === "error" ? "alert" : "status"} className={`rounded-lg px-4 py-3 text-small ${state.status === "saved" ? "bg-surface text-ink-soft" : "bg-danger-bg text-danger"}`}>
+        <p role={state.status === "error" ? "alert" : "status"} className={`rounded-lg px-4 py-3 text-small ${state.status === "saved" ? "bg-surface-200 text-ink-soft" : "bg-signal-danger-bg text-signal-danger"}`}>
           {state.status === "saved" ? t.saved : state.message}
         </p>
       )}

@@ -26,7 +26,7 @@ export function Suggestions({ existing }: { existing: string[] }) {
 
   if (!industry) {
     return (
-      <section aria-label={t.ideas.suggestions.label} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-sidebar px-4 py-3">
+      <section aria-label={t.ideas.suggestions.label} className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-surface-050 px-4 py-3">
         <div className="flex flex-col gap-0.5">
           <b className="text-small">{t.ideas.suggestions.noSiteTitle}</b>
           <span className="text-meta">{t.ideas.suggestions.noSiteBody}</span>
@@ -50,7 +50,7 @@ export function Suggestions({ existing }: { existing: string[] }) {
           <h2 id="suggested-title" className="text-card-title">
             {t.ideas.suggestions.title(industryLabel(industry).toLowerCase())}
           </h2>
-          <span className="text-meta text-muted">{t.ideas.suggestions.intro}</span>
+          <span className="text-meta text-ink-muted">{t.ideas.suggestions.intro}</span>
         </div>
         <Link href="/settings#organisation" className="text-meta font-semibold text-ink underline underline-offset-2">
           {t.ideas.suggestions.changeIndustry}
@@ -62,19 +62,19 @@ export function Suggestions({ existing }: { existing: string[] }) {
             <div className="flex flex-col gap-1.5">
               <Badge className="self-start">{s.department}</Badge>
               <span className="text-card-title font-semibold leading-tight">{s.entry.title}</span>
-              <span className="text-meta leading-snug text-muted">{s.why}.</span>
+              <span className="text-meta leading-snug text-ink-muted">{s.why}.</span>
             </div>
             <p className="text-meta leading-snug">
               {s.hoursPerYear
                 ? t.ideas.suggestions.typicalYear(fmt.number(s.hoursPerYear[0]), fmt.number(s.hoursPerYear[1]), s.people, s.department)
                 : t.ideas.suggestions.typicalWeek(s.entry.hoursPerPerson[0], s.entry.hoursPerPerson[1])}
             </p>
-            {s.entry.riskNote && <p className="rounded-lg bg-warn-bg px-3 py-2 text-caption leading-snug text-warn">{s.entry.riskNote}</p>}
+            {s.entry.riskNote && <p className="rounded-lg bg-signal-warn-bg px-3 py-2 text-caption leading-snug text-signal-warn">{s.entry.riskNote}</p>}
             <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => updatePlan((p) => ({ ...p, dismissedIdeas: [...new Set([...(p.dismissedIdeas ?? []), s.entry.id])] }))}
-                className="min-h-control cursor-pointer rounded-pill px-3 text-meta font-medium text-muted hover:bg-surface hover:text-ink"
+                className="min-h-control cursor-pointer rounded-pill px-3 text-meta font-medium text-ink-muted hover:bg-surface-200 hover:text-ink"
               >
                 {t.ideas.suggestions.notRelevant}
               </button>

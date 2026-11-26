@@ -29,7 +29,7 @@ export function DepartmentsSettings({ companySize }: { companySize: number }) {
     <div className="mt-6 flex flex-col gap-4 border-t border-line pt-6">
       <div className="flex flex-col gap-1">
         <h3 className="text-card-title">{s.title}</h3>
-        <p className="text-small text-muted">{s.body}</p>
+        <p className="text-small text-ink-muted">{s.body}</p>
       </div>
       <DepartmentsEditor
         value={list}
@@ -42,7 +42,7 @@ export function DepartmentsSettings({ companySize }: { companySize: number }) {
       />
       <div className="flex items-center justify-end gap-3">
         {saved && (
-          <span role="status" className="text-small text-muted">
+          <span role="status" className="text-small text-ink-muted">
             {t.common.saved}
           </span>
         )}

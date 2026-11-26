@@ -173,7 +173,14 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
   const hrs = document.getElementById('v-hrs');
   const cost = document.getElementById('v-cost');
   if (!emp || !hrs || !cost) return;
+  // The form has no submit; Enter in a field must not reload the page.
+  emp.form?.addEventListener('submit', e => e.preventDefault());
+  // Paint the slider track up to the thumb
+  const fill = el => el.style.setProperty('--fill', ((el.value - el.min) / (el.max - el.min)) * 100 + '%');
+  // Small companies get a decimal, so 0.4× never reads as 0×
+  const times = n => n.toLocaleString(NUM, { maximumFractionDigits: n < 10 ? 1 : 0 }) + '×';
   const update = () => {
+    [emp, hrs, cost].forEach(fill);
     const e = +emp.value, h = +hrs.value, c = +cost.value;
     const hours = e * 0.3 * h * 46;
     const worth = hours * c;
@@ -184,7 +191,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
     document.getElementById('o-cost').textContent = money(c);
     document.getElementById('r-hours').textContent = Math.round(hours).toLocaleString(NUM) + TEXT.hours;
     document.getElementById('r-money').textContent = money(worth);
-    document.getElementById('r-roi').textContent = Math.round(worth / (plan.monthly * 12)) + '×';
+    document.getElementById('r-roi').textContent = times(worth / (plan.monthly * 12));
     document.getElementById('r-plan').textContent = plan.name;
   };
   [emp, hrs, cost].forEach(el => el.addEventListener('input', update));

@@ -7,13 +7,15 @@ import type { WeekTask } from "./types";
 export const MAX_TASKS = 12;
 
 // kind, other_teams and fix only come in a challenges round.
-type ChallengeFields = { kind?: ChallengeKind | null; other_teams?: string[] | null; fix?: Fix | null };
+type ChallengeFields = { kind?: ChallengeKind | null; other_teams?: string[] | null; fix?: Fix | null; ai_in_use?: boolean | null };
 
 export type ToolCall =
   | { name: "add_task"; input: { title: string; minutes_per_week: number; why_manual?: string | null } & ChallengeFields }
   | { name: "update_task"; input: { id: string; title?: string | null; minutes_per_week?: number | null; why_manual?: string | null } & ChallengeFields }
   | { name: "suggest_ai"; input: { id: string; idea: string; hours_saved_per_week: number } }
   | { name: "remove_task"; input: { id: string } }
+  // Only in a programme baseline: the card for the AI routine they chose to work on.
+  | { name: "set_focus"; input: { id: string } }
   | { name: "finish_interview"; input: Record<string, unknown> };
 
 export type ToolOutcome = { tasks: WeekTask[]; result: string; isError: boolean; finished: boolean };
@@ -50,6 +52,8 @@ const challengeFields = (raw: Record<string, unknown>): ChallengeFields => ({
   kind: isKind(raw.kind) ? raw.kind : null,
   other_teams: teamList(raw.other_teams),
   fix: isFix(raw.fix) ? raw.fix : null,
+  // Whether they use AI for the task today. Asked in a follow-up, and when it comes up.
+  ai_in_use: typeof raw.ai_in_use === "boolean" ? raw.ai_in_use : null,
 });
 
 /** Validates a raw tool call from the model. Returns null when the shape is wrong. */
@@ -78,6 +82,10 @@ export function parseToolCall(name: string, raw: unknown): ToolCall | null {
       const id = str(raw.id);
       return id ? { name, input: { id } } : null;
     }
+    case "set_focus": {
+      const id = str(raw.id);
+      return id ? { name, input: { id } } : null;
+    }
     case "finish_interview":
       return { name, input: {} };
     default:
@@ -102,6 +110,7 @@ export function applyToolCall(tasks: WeekTask[], call: ToolCall, newId: () => st
         ...(call.input.kind ? { kind: call.input.kind } : {}),
         ...(call.input.other_teams?.length ? { otherTeams: call.input.other_teams } : {}),
         ...(call.input.fix ? { fix: call.input.fix } : {}),
+        ...(typeof call.input.ai_in_use === "boolean" ? { aiInUse: call.input.ai_in_use } : {}),
       };
       return ok([...tasks, task], `Added card ${task.id}: "${task.title}".`);
     }
@@ -116,6 +125,7 @@ export function applyToolCall(tasks: WeekTask[], call: ToolCall, newId: () => st
         ...(call.input.kind ? { kind: call.input.kind } : {}),
         ...(call.input.other_teams ? { otherTeams: call.input.other_teams } : {}),
         ...(call.input.fix ? { fix: call.input.fix } : {}),
+        ...(typeof call.input.ai_in_use === "boolean" ? { aiInUse: call.input.ai_in_use } : {}),
       };
       return ok(tasks.map((t) => (t.id === current.id ? updated : t)), `Updated card ${current.id}.`);
     }
@@ -129,6 +139,11 @@ export function applyToolCall(tasks: WeekTask[], call: ToolCall, newId: () => st
     case "remove_task": {
       if (!find(call.input.id)) return fail(`No card with id ${call.input.id}.`);
       return ok(tasks.filter((t) => t.id !== call.input.id), `Removed card ${call.input.id}.`);
+    }
+    case "set_focus": {
+      if (!find(call.input.id)) return fail(`No card with id ${call.input.id}.`);
+      // One focus at a time: the routine the programme measures every week.
+      return ok(tasks.map((t) => ({ ...t, isFocus: t.id === call.input.id })), `Card ${call.input.id} is now the focus.`);
     }
     case "finish_interview":
       return { tasks, result: "The employee now sees the summary.", isError: false, finished: true };
@@ -148,6 +163,8 @@ export const formatHours = (h: number) => {
 // Tapping an answer takes seconds, so about two exchanges a minute, with room before the hard stop.
 export const targetTurns = (minutes: number) => Math.max(6, Math.round(minutes * 2));
 export const hardStopTurns = (minutes: number) => targetTurns(minutes) + 6;
+/** How many solid cards are enough for an interview of this length. Longer ones go wider. */
+export const cardsGoal = (minutes: number) => (minutes <= 5 ? 3 : minutes <= 10 ? 4 : 6);
 
 /** What a card still needs before an AI lead could act on it. */
 export function cardGaps(task: WeekTask) {
@@ -155,6 +172,51 @@ export function cardGaps(task: WeekTask) {
   if (!task.whyManual) gaps.push("where the information comes from and why it is still done by hand");
   if (!task.aiIdea) gaps.push("a concrete AI idea with a conservative estimate (suggest_ai)");
   return gaps;
+}
+
+/** A round plan's points and how far the interviewer has come with each. */
+export type PlanProgress = { points: { depth: "short" | "some" | "deep" }[]; coverage: Record<string, "partial" | "complete"> };
+
+const DEPTH_ORDER = { deep: 0, some: 1, short: 2 } as const;
+
+/**
+ * The compass for a round with a plan: time against the budget, which points are covered and
+ * what the cards still lack. It suggests, it doesn't order: the interviewer may follow something
+ * unexpected that serves the goal. Only the time limit is hard, and code keeps it.
+ */
+export function planState(tasks: WeekTask[], turn: number, minutes: number, plan: PlanProgress) {
+  const target = targetTurns(minutes);
+  const hard = hardStopTurns(minutes);
+  const open = tasks.find((t) => cardGaps(t).length > 0);
+  const status = (i: number) => plan.coverage[String(i + 1)] ?? "not yet";
+  const missing = plan.points
+    .map((p, i) => ({ n: i + 1, depth: p.depth, status: status(i) }))
+    .filter((p) => p.status !== "complete" && !(p.depth === "short" && p.status === "partial"))
+    .sort((a, b) => DEPTH_ORDER[a.depth] - DEPTH_ORDER[b.depth] || a.n - b.n);
+  const deepLeft = missing.filter((p) => p.depth === "deep");
+  // A short answerer can cover every point with one card. Before closing, ask once for more.
+  const fewCards = tasks.length < (minutes > 10 ? 4 : 2);
+  const askMore = `They have only ${tasks.length === 1 ? "one card" : `${tasks.length} cards`}: ask once what else takes time in their week, with two or three typical examples for their department.`;
+
+  let next: string;
+  if (turn >= hard) next = "Time is up. Summarise in two or three sentences and call finish_interview in this turn.";
+  else if (turn >= target)
+    next = deepLeft.length
+      ? `Nearly out of time. One short question on point ${deepLeft[0].n} if it would complete it; otherwise summarise and call finish_interview.`
+      : fewCards
+        ? `Nearly out of time. ${askMore} If nothing comes, summarise and call finish_interview.`
+        : "Nearly out of time. Ask once if there is one more thing worth adding; if not, summarise and call finish_interview.";
+  else if (open) next = `Perhaps deepen "${open.title}" (missing: ${cardGaps(open).join("; ")}), unless they just raised something that matters more for the goal.`;
+  else if (missing.length) next = `Perhaps move to point ${missing[0].n} (${missing[0].depth}), unless they just raised something that matters more for the goal.${fewCards ? ` Before you summarise: ${askMore}` : ""}`;
+  else if (fewCards) next = `Every point is covered. ${askMore}`;
+  else next = "Every point is covered. Follow anything that serves the goal; when nothing new comes, summarise and call finish_interview.";
+
+  const points = plan.points.map((p, i) => `${i + 1} ${p.depth}: ${status(i)}`).join(", ");
+  const cards = tasks.length
+    ? tasks.map((t) => `- ${t.id} "${t.title}", ${t.minutesPerWeek} min/week${cardGaps(t).length ? `, missing: ${cardGaps(t).join("; ")}` : ", complete"}`).join("\n")
+    : "- none yet";
+  const text = `Employee message ${turn} of about ${target} (hard stop at ${hard}).\nPoints: ${points}.\nCards:\n${cards}\nCompass, not an order: ${next}`;
+  return { text, mustFinish: turn >= hard + 2, solid: tasks.length - (open ? 1 : 0) };
 }
 
 /**
@@ -173,7 +235,7 @@ export function interviewState(tasks: WeekTask[], turn: number, minutes: number)
     next = open
       ? `Nearly out of time. If one short question would finish "${open.title}", ask it; otherwise summarise and call finish_interview.`
       : "Time is nearly up and the cards are solid. Ask once if there is one more task worth adding; if not, summarise and call finish_interview.";
-  else if (solid.length >= 3) next = "You have enough strong cards. Summarise and call finish_interview, unless they clearly want to add something.";
+  else if (solid.length >= cardsGoal(minutes)) next = "You have enough strong cards. Summarise and call finish_interview, unless they clearly want to add something.";
   else if (tasks.length === 0 && turn >= 2)
     next = "No concrete task yet. Ask for one example from last week, and offer two or three typical tasks for their department to choose from.";
   else if (open) next = `Deepen "${open.title}" before moving on. Still missing: ${cardGaps(open).join("; ")}.`;

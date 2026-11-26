@@ -29,7 +29,7 @@ export function SizePicker({ value, onChange, id }: { value: SizeRangeId | null;
           );
         })}
       </div>
-      <span className="text-meta text-muted">
+      <span className="text-meta text-ink-muted">
         {value ? t.sizePicker.fits(planForRange(value)) : t.sizePicker.roughly}
       </span>
     </div>

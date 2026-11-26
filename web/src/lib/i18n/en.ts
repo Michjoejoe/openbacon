@@ -8,6 +8,7 @@ import * as onboarding from "./messages/onboarding";
 import * as connections from "./messages/connections";
 import * as auth from "./messages/auth";
 import * as share from "./messages/share";
+import * as programmes from "./messages/programmes";
 
 // The admin app's text, in English. Each area lives in messages/<area>.ts with its English
 // and Danish side by side; the Danish must have the same shape (typeof en), so the compiler
@@ -24,6 +25,7 @@ export const en = {
   connections: connections.en,
   auth: auth.en,
   share: share.en,
+  programmes: programmes.en,
 };
 
 export type Messages = typeof en;

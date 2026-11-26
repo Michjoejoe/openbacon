@@ -27,12 +27,11 @@ export async function POST(req: NextRequest) {
   const wav = await req.arrayBuffer();
   if (!wav.byteLength || wav.byteLength > MAX_BYTES) return NextResponse.json({ error: "too long" }, { status: 413 });
 
+  // The preview link is public, so it never runs a paid transcription: it gets example words,
+  // as the turn and extract routes do. A real employee's answer is never made up.
+  if (token === PREVIEW_TOKEN) return NextResponse.json({ text: EXAMPLE[language] ?? EXAMPLE.en, usedExample: true });
   const config = speechConfig();
-  // Only a preview gets example words. A real employee's answer is never made up.
-  if (!config) {
-    if (token !== PREVIEW_TOKEN) return NextResponse.json({ error: "not set up" }, { status: 503 });
-    return NextResponse.json({ text: EXAMPLE[language] ?? EXAMPLE.en, usedExample: true });
-  }
+  if (!config) return NextResponse.json({ error: "not set up" }, { status: 503 });
 
   try {
     return NextResponse.json({ text: await transcribe(wav, language as InterviewLanguage, config), usedExample: false });

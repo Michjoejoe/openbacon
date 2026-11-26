@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { breadcrumbs, currentItem } from "@/lib/nav";
 import { useT } from "@/lib/i18n/client";
+import { usePageCrumbs } from "./crumbs";
 
 /**
  * The bar above the work area: where you are. Phones already name the page in MobileBar,
@@ -12,8 +13,11 @@ import { useT } from "@/lib/i18n/client";
 export function TopBar() {
   const t = useT();
   const pathname = usePathname();
-  const crumbs = breadcrumbs(pathname, t.nav);
   const here = currentItem(pathname);
+  // A detail page may name itself and its parents; only trust names meant for this URL.
+  const named = usePageCrumbs();
+  const pageCrumbs = here && named && named[named.length - 1]?.href === pathname ? [{ label: t.nav[here.key], href: here.href }, ...named] : null;
+  const crumbs = pageCrumbs ?? breadcrumbs(pathname, t.nav);
   if (crumbs.length === 0 && !here) return null;
 
   return (
@@ -27,11 +31,11 @@ export function TopBar() {
           )}
           {crumbs.map((crumb, i) =>
             i === crumbs.length - 1 ? (
-              <li key={crumb.href} aria-current="page" className="truncate font-medium text-ink-strong">
+              <li key={`${i}-${crumb.href}`} aria-current="page" className="truncate font-medium text-ink-strong">
                 {crumb.label}
               </li>
             ) : (
-              <li key={crumb.href} className="flex items-center gap-1.5">
+              <li key={`${i}-${crumb.href}`} className="flex items-center gap-1.5">
                 <Link
                   href={crumb.href}
                   className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-ink-subtle no-underline hover:bg-fill-hover hover:text-ink lg:min-h-9"

@@ -145,7 +145,7 @@ export function DashboardView({ data, readOnly = false }: { data: Dashboard; rea
           table={{ header: [t.stage, t.useCases, t.hoursAYear], rows: data.pipeline.map((p) => [stageLabel(p.status), p.count, formatNumber(p.hours)]) }}
         >
           {data.pipeline[0].count === 0 ? (
-            <p className="rounded-lg border border-dashed border-line-strong px-4 py-8 text-center text-small text-muted">{t.noUseCases}</p>
+            <p className="rounded-lg border border-dashed border-line-strong px-4 py-8 text-center text-small text-ink-muted">{t.noUseCases}</p>
           ) : (
             <BarList
               rows={data.pipeline.map((p) => ({
@@ -191,7 +191,7 @@ export function DashboardView({ data, readOnly = false }: { data: Dashboard; rea
             // One month is a number, not a chart.
             <div className="flex flex-col gap-1 py-6">
               <span className="text-kpi">{formatDkk(Math.round(data.spend.latestDkk))}</span>
-              <span className="text-small text-muted">{t.thisMonth}</span>
+              <span className="text-small text-ink-muted">{t.thisMonth}</span>
             </div>
           ) : (
             <ColumnChart
@@ -215,7 +215,7 @@ export function DashboardView({ data, readOnly = false }: { data: Dashboard; rea
           table={{ header: [t.tool, t.inPeriod, t.aMonth, t.users], rows: data.spend.topTools.map((tool) => [tool.name, formatDkk(tool.periodCost), formatDkk(tool.monthlyCost), tool.userCount]) }}
         >
           {data.spend.topTools.length === 0 ? (
-            <p className="rounded-lg border border-dashed border-line-strong px-4 py-8 text-center text-small text-muted">{t.noTools}</p>
+            <p className="rounded-lg border border-dashed border-line-strong px-4 py-8 text-center text-small text-ink-muted">{t.noTools}</p>
           ) : (
             <BarList
               rows={data.spend.topTools.map((tool) => ({

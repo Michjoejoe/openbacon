@@ -25,11 +25,11 @@ export function ViewTabs({ tabs, active }: { tabs: { id: string; label: string; 
                 replace
                 aria-current={on ? "page" : undefined}
                 className={`relative -mb-px flex min-h-control items-center gap-2 border-b-2 px-3 text-small no-underline ${
-                  on ? "border-ink font-semibold text-ink" : "border-transparent font-medium text-muted hover:text-ink"
+                  on ? "border-ink font-semibold text-ink" : "border-transparent font-medium text-ink-muted hover:text-ink"
                 }`}
               >
                 {t.label}
-                <span className={`rounded-pill px-1.5 text-caption font-semibold ${on ? "bg-primary text-primary-ink" : "bg-surface text-ink"}`}>{t.count}</span>
+                <span className={`rounded-pill px-1.5 text-caption font-semibold ${on ? "bg-primary text-primary-ink" : "bg-surface-200 text-ink"}`}>{t.count}</span>
               </Link>
             </li>
           );
@@ -133,7 +133,7 @@ export function DbHeader<S extends string>({
     <th
       scope="col"
       aria-sort={active ? (dir === "asc" ? "ascending" : "descending") : sortKey ? "none" : undefined}
-      className={`h-10 whitespace-nowrap px-2 text-meta font-medium text-muted`}
+      className={`h-10 whitespace-nowrap px-2 text-meta font-medium text-ink-muted`}
     >
       {sortKey && onSort ? (
         <button
@@ -154,7 +154,7 @@ export function DbHeader<S extends string>({
 export function OwnerName({ name }: { name: string }) {
   return (
     <span className="flex items-center gap-2">
-      <span className="flex h-6 w-6 flex-none items-center justify-center rounded-pill bg-active text-caption font-semibold" aria-hidden="true">
+      <span className="flex h-6 w-6 flex-none items-center justify-center rounded-pill bg-fill-active text-caption font-semibold" aria-hidden="true">
         {initials(name)}
       </span>
       <span className="truncate">{name}</span>

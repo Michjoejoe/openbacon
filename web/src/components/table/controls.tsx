@@ -21,7 +21,7 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
   return (
     <label className="relative flex h-11 min-w-[200px] flex-1 items-center sm:max-w-[260px]">
       <span className="sr-only">{t.ideas.table.search}</span>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="absolute left-3.5 text-muted">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="absolute left-3.5 text-ink-muted">
         <circle cx="11" cy="11" r="7" />
         <path d="M20 20l-4-4" />
       </svg>
@@ -30,7 +30,7 @@ export function SearchBox({ value, onChange, placeholder }: { value: string; onC
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={placeholder}
-        className="h-full w-full rounded-lg border border-line-strong bg-surface-100 pl-10 pr-4 text-small outline-none placeholder:text-placeholder hover:border-ink focus:border-ink focus:bg-surface-100"
+        className="h-full w-full rounded-lg border border-line-strong bg-surface-100 pl-10 pr-4 text-small outline-none placeholder:text-ink-subtle hover:border-ink focus:border-ink focus:bg-surface-100"
       />
     </label>
   );
@@ -62,11 +62,11 @@ export function CountTabs<T extends string>({
               aria-selected={on}
               onClick={() => onChange(o.value)}
               className={`-mb-px flex min-h-control flex-none cursor-pointer items-center gap-2 border-b-2 px-3 text-small ${
-                on ? "border-ink font-semibold text-ink" : "border-transparent font-medium text-muted hover:text-ink"
+                on ? "border-ink font-semibold text-ink" : "border-transparent font-medium text-ink-muted hover:text-ink"
               }`}
             >
               {o.label}
-              <span className={`rounded-pill px-1.5 text-caption font-semibold ${on ? "bg-primary text-primary-ink" : "bg-surface text-ink"}`}>{o.count}</span>
+              <span className={`rounded-pill px-1.5 text-caption font-semibold ${on ? "bg-primary text-primary-ink" : "bg-surface-200 text-ink"}`}>{o.count}</span>
             </button>
           );
         })}
@@ -126,7 +126,7 @@ export function MenuOption({ checked, onChange, children, type = "checkbox" }: {
       role={type === "checkbox" ? "menuitemcheckbox" : "menuitemradio"}
       aria-checked={checked}
       onClick={onChange}
-      className="flex min-h-control w-full cursor-pointer items-center gap-3 rounded-md px-3 text-left text-small hover:bg-surface"
+      className="flex min-h-control w-full cursor-pointer items-center gap-3 rounded-md px-3 text-left text-small hover:bg-surface-200"
     >
       <span
         className={`flex h-5 w-5 flex-none items-center justify-center ${type === "radio" ? "rounded-pill" : "rounded-xs"} ${
@@ -150,7 +150,7 @@ export function MenuOption({ checked, onChange, children, type = "checkbox" }: {
 export function ResultLine({ children, onClear }: { children: ReactNode; onClear: (() => void) | null }) {
   const t = useT();
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-muted" role="status">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-small text-ink-muted" role="status">
       <span>{children}</span>
       {onClear && (
         <button type="button" onClick={onClear} className="cursor-pointer font-semibold text-ink underline underline-offset-2">

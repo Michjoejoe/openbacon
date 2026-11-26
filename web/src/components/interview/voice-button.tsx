@@ -135,7 +135,7 @@ export function MicButton({ label, text, onClick, disabled }: { label: string; t
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-md bg-surface text-ink hover:bg-line disabled:cursor-default disabled:opacity-40"
+      className="flex h-11 w-11 flex-none cursor-pointer items-center justify-center rounded-md bg-surface-200 text-ink hover:bg-line disabled:cursor-default disabled:opacity-40"
     >
       {icon}
     </button>
@@ -146,7 +146,7 @@ export function MicButton({ label, text, onClick, disabled }: { label: string; t
 export function RecordingBar({ copy, status, seconds, onStop, onCancel }: { copy: VoiceCopy; status: Status; seconds: number; onStop: () => void; onCancel: () => void }) {
   if (status === "working") {
     return (
-      <p role="status" className="flex min-h-11 flex-1 items-center px-3 text-body text-muted">
+      <p role="status" className="flex min-h-11 flex-1 items-center px-3 text-body text-ink-muted">
         {copy.transcribing}
       </p>
     );

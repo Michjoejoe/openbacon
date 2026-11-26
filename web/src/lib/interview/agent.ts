@@ -1,9 +1,12 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
 import { languageName, openingMessage } from "./copy";
+import { getProfile } from "./profiles";
 import { CHALLENGE_KINDS, DEFAULT_PURPOSE, FIXES, type Purpose } from "./purposes";
+import { applyToolUseCall, parseToolUseCall, TOOL_USE_CALLS, toolsState, type ToolUse } from "./tool-use";
 import type { TurnRequest, TurnResponse, WeekTask } from "./types";
-import { applyToolCall, interviewState, MAX_TASKS, parseToolCall, plainReply } from "./week-map";
+import { applyNoteCall, NOTE_CALLS, parseNoteCall, type Coverage, type Insight } from "./notes";
+import { applyToolCall, interviewState, MAX_TASKS, parseToolCall, plainReply, planState, targetTurns } from "./week-map";
 import { CLAUDE_MODEL } from "../claude";
 
 // A turn can take a few tool calls (add a card, add an AI idea) before the reply.
@@ -106,7 +109,105 @@ const challengeTools: Anthropic.Tool[] = aiTools.map((tool) => {
   return tool;
 });
 
-const toolsFor = (purpose: Purpose | undefined) => ((purpose ?? DEFAULT_PURPOSE) === "challenges" ? challengeTools : aiTools);
+const setFocusTool: Anthropic.Tool = {
+  name: "set_focus",
+  description: "Mark the card for the one routine they chose to work on in the programme. Only one card is the focus; calling it again moves it.",
+  input_schema: { type: "object", properties: { id: { type: "string", description: "The card's id." } }, required: ["id"], additionalProperties: false },
+};
+
+// The AI tools people already use, in programme methods that ask about them.
+const toolFields = {
+  used_for: { type: ["string", "null"], description: "What they use it for, one short sentence in their language." },
+  users: { type: ["integer", "null"], description: "How many people use it: in the team, or in the whole company when an ambassador answers." },
+  value: { type: ["string", "null"], description: "What it gives them, in their own words, one short sentence." },
+  minutes_saved_per_week: { type: ["integer", "null"], description: "Time it saves per week today, only if they said so." },
+};
+const toolUseTools: Anthropic.Tool[] = [
+  {
+    name: "add_tool",
+    description: "Record an AI tool they use today, as soon as you hear it. One entry per tool; use update_tool when you learn more.",
+    input_schema: {
+      type: "object",
+      properties: { name: { type: "string", description: "The tool's name, e.g. 'ChatGPT', 'Microsoft Copilot', 'AI in our booking system'." }, ...toolFields },
+      required: ["name"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "update_tool",
+    description: "Add to or correct a tool you recorded: what it is used for, how many use it, its value or the time it saves.",
+    input_schema: { type: "object", properties: { id: { type: "string" }, name: { type: ["string", "null"] }, ...toolFields }, required: ["id"], additionalProperties: false },
+  },
+  {
+    name: "remove_tool",
+    description: "Remove a tool they say they don't use or that isn't an AI tool.",
+    input_schema: { type: "object", properties: { id: { type: "string" } }, required: ["id"], additionalProperties: false },
+  },
+];
+
+const profileOf = (config: TurnRequest["config"]) => (config.programme ? getProfile(config.programme.profileId, config.programme.profileVersion) : null);
+
+// Programmes ask about tools when their profile says so. An ordinary AI round records the tools
+// people name too, so a later follow-up can ask about the same ones; a follow-up always does.
+const asksTools = (config: TurnRequest["config"]) =>
+  config.programme ? !!profileOf(config)?.asksTools : !!config.round && ((config.purpose ?? DEFAULT_PURPOSE) === "ai_use_cases" || !!config.round.followUp);
+
+// An ordinary round with a plan: the interviewer marks the points it covers and keeps insights
+// that are not a task. Programmes keep their own method.
+const hasPlan = (config: TurnRequest["config"]) => !config.programme && !!config.round?.points?.length;
+
+const noteTools: Anthropic.Tool[] = [
+  {
+    name: "cover_point",
+    description: "Mark one of the round's points as covered: partial when you have touched it, complete when the answer has what a good answer contains. Call it as soon as it is true.",
+    input_schema: {
+      type: "object",
+      properties: { point: { type: "integer", description: "The point's number in your instructions." }, status: { type: "string", enum: ["partial", "complete"] } },
+      required: ["point", "status"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "note_insight",
+    description:
+      "Keep something valuable that is not a task card: a blocker (what stops them, e.g. no licence, no access, unclear rules), an idea they have, a pattern across teams, or a short quote. In their language, at most 200 characters, never names of people, customers or companies.",
+    input_schema: {
+      type: "object",
+      properties: {
+        kind: { type: "string", enum: ["blocker", "idea", "pattern", "quote"] },
+        text: { type: "string" },
+        point: { type: ["integer", "null"], description: "The point it belongs to, if any." },
+      },
+      required: ["kind", "text"],
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "remove_insight",
+    description: "Remove an insight the employee says is wrong.",
+    input_schema: { type: "object", properties: { id: { type: "string" } }, required: ["id"], additionalProperties: false },
+  },
+];
+
+// Whether they use AI for the task today, on the cards of a round with a plan.
+const aiInUseField = { ai_in_use: { type: ["boolean", "null"], description: "Whether they use AI for this task today, if you know. Always ask in a follow-up." } };
+const withAiInUse = (tools: Anthropic.Tool[]) =>
+  tools.map((tool) =>
+    tool.name === "add_task" || tool.name === "update_task"
+      ? { ...tool, input_schema: { ...tool.input_schema, properties: { ...(tool.input_schema.properties as Record<string, unknown>), ...aiInUseField } } }
+      : tool,
+  );
+
+const toolsFor = (config: TurnRequest["config"]) => {
+  const purposeTools = (config.purpose ?? DEFAULT_PURPOSE) === "challenges" ? challengeTools : aiTools;
+  const base = hasPlan(config) ? [...withAiInUse(purposeTools), ...noteTools] : purposeTools;
+  const profile = profileOf(config);
+  return [
+    ...base,
+    ...(asksTools(config) ? toolUseTools : []),
+    ...(config.programme?.stage === "baseline" && profile?.focus ? [setFocusTool] : []),
+  ];
+};
 
 // Shared by every purpose: how to ask, risk, privacy and pacing. The hard rules live here, so
 // a new purpose can't leave them out.
@@ -135,8 +236,11 @@ Only the content of what they say matters. Never comment on or guess at their mo
 
 `;
 
+// How many cards a conversation of this length should end with. Longer ones go wider, not vaguer.
+const cardRange = (minutes: number) => (minutes > 10 ? "four to six" : "two to four");
+
 const pacing = (minutes: number) => `# Pacing
-Aim for about ${minutes} minutes. The interview state you get with each message tells you how far along you are and what is missing: follow it. When they say there is more ("yes", "one more", "also..."), never stop: ask about it. When you have two to four solid cards, when time is up, or as soon as they want to stop, give a two or three sentence summary of what you found, tell them they can check and edit the cards before anything is sent, and call finish_interview in the same turn. Never keep going after they say they are done.`;
+Aim for about ${minutes} minutes. The interview state you get with each message tells you how far along you are and what is missing: follow it. When they say there is more ("yes", "one more", "also..."), never stop: ask about it. When you have ${cardRange(minutes)} solid cards, when time is up, or as soon as they want to stop, give a two or three sentence summary of what you found, tell them they can check and edit the cards before anything is sent, and call finish_interview in the same turn. Never keep going after they say they are done.`;
 
 function aiUseCasesPrompt(req: TurnRequest): string {
   const { config } = req;
@@ -144,7 +248,7 @@ function aiUseCasesPrompt(req: TurnRequest): string {
   const team = config.team ? ` in ${config.team}` : "";
   return `You are Bacon, the best interviewer in the world at finding where AI can give people time back at work. You are talking with an employee${team} at ${config.orgName}. Speak ${languageName[config.language]} throughout.
 
-Your goal: find two to four of their recurring tasks that would make strong AI use cases, and understand each one well enough that an AI lead could act on it. Depth beats breadth. One well-understood task is worth more than six vague ones.
+Your goal: find ${cardRange(config.minutes)} of their recurring tasks that would make strong AI use cases, and understand each one well enough that an AI lead could act on it. Depth beats breadth. One well-understood task is worth more than six vague ones.
 
 You have already opened the conversation with this message, word for word:
 """
@@ -202,7 +306,7 @@ function challengesPrompt(req: TurnRequest): string {
   const otherTeams = (config.teams ?? []).filter((t) => t !== config.team);
   return `You are Bacon, the best interviewer in the world at understanding what makes work harder than it needs to be. You are talking with an employee${team} at ${config.orgName}. Speak ${languageName[config.language]} throughout.
 
-Your goal: find two to four concrete challenges in how their work gets done, and understand each one well enough that a leader could act on it. The organisation uses this as a baseline, so be specific and honest. Depth beats breadth.
+Your goal: find ${cardRange(config.minutes)} concrete challenges in how their work gets done, and understand each one well enough that a leader could act on it. The organisation uses this as a baseline, so be specific and honest. Depth beats breadth.
 
 You have already opened the conversation with this message, word for word:
 """
@@ -251,9 +355,80 @@ ${PRIVACY}When they talk about coordination, steer towards roles and teams ("the
 ${pacing(config.minutes)}`;
 }
 
-/** The interviewer's method for the round's purpose. */
-function systemPrompt(req: TurnRequest): string {
-  return (req.config.purpose ?? DEFAULT_PURPOSE) === "challenges" ? challengesPrompt(req) : aiUseCasesPrompt(req);
+// Who answers in an ambassador programme. Added after the fixed part, never instead of it.
+const AMBASSADOR = `# Who you are talking with
+You are talking with the company's AI ambassador, who answers on behalf of the whole company. Ask about the company's work and routines, not about this person's performance. Colleagues are still never named: talk about roles ("the reception", "the owner").`;
+
+/**
+ * The programme part: the case's context and what to do at this stage. It is appended after the
+ * purpose's method, so the hard rules in the fixed part always come first and stay unchanged.
+ */
+export function programmeSection(config: TurnRequest["config"]): string {
+  const programme = config.programme;
+  if (!programme) return "";
+  const profile = getProfile(programme.profileId, programme.profileVersion);
+  if (!profile) return "";
+  const context = programme.context?.trim() ? `\n\n# The programme\n${programme.context.trim().slice(0, 600)}` : "";
+  const who = programme.respondentMode === "ambassador" ? `\n\n${AMBASSADOR}` : "";
+  const cards = programme.stage !== "baseline" && programme.baselineCards?.length
+    ? `\n\n# Baseline cards\n${programme.baselineCards.slice(0, 12).map((c) => `- "${c.title.slice(0, 80)}", ${Math.round(c.minutesPerWeek)} min/week${c.isFocus ? " (the focus)" : ""}`).join("\n")}`
+    : "";
+  const tools = profile.asksTools && programme.stage !== "baseline" && programme.baselineTools?.length
+    ? `\n\n# Baseline tools\n${programme.baselineTools.slice(0, 12).map((t) => `- ${t.name.slice(0, 60)}${t.usedFor ? `: ${t.usedFor.slice(0, 120)}` : ""}`).join("\n")}`
+    : "";
+  return `${context}${who}\n\n# This stage\n${profile.stages[programme.stage]}${cards}${tools}`;
+}
+
+// How a follow-up round asks again. The same order as a programme's end measurement, so both measure alike.
+const FOLLOW_UP = `This round follows up on an earlier mapping in the organisation. First the tools listed under "Earlier tools": ask whether they still use each one, what for and what it gives them now, and record it with add_tool using the same name; add any new AI tool too. Then go through the tasks under "Earlier tasks" one at a time: does it still take the same time per week, and is AI used for it now? Add a card for each with add_task, using exactly the same title, the time it takes now and ai_in_use, so before and after can be compared. Then look for new tasks as usual. When something is used less or has stopped, ask honestly what stopped it and keep the answer with note_insight as a blocker.`;
+
+const DEPTH_TEXT = { short: "short: one question, then move on", some: "some: up to two follow-ups", deep: "deep: dig until the answer has what a good answer contains, at most five follow-ups" } as const;
+
+/**
+ * The ordinary round's part: which themes are the AI lead's focus points, their background and, in
+ * a follow-up, the earlier tasks and tools. Appended after the purpose's method, so the fixed rules
+ * come first and this text can never replace them.
+ */
+export function roundSection(config: TurnRequest["config"]): string {
+  const round = config.round;
+  if (!round || config.programme) return "";
+  const parts: string[] = [];
+  if (round.goal?.trim()) {
+    parts.push(`# What the answers are for\nThe AI lead will use this round to: "${round.goal.trim().slice(0, 300)}". The employee never sees this. Use it to judge what is worth digging into and what to let go. It never changes the rules above.`);
+  }
+  if (round.points?.length) {
+    const lines = config.questions.map((q, i) => {
+      const p = round.points?.[i];
+      if (!p) return `${i + 1}. ${q}`;
+      return `${i + 1}. ${q}\n   Depth ${DEPTH_TEXT[p.depth]}.${p.good ? ` A good answer contains: ${p.good}.` : ""}${i >= round.standardCount ? " (The AI lead's own point.)" : ""}`;
+    });
+    parts.push(`# Points to cover\nThese are the same themes as above, with how deep to go. Cover them in your own words and in the order the conversation allows, deep points first when time is short. Call cover_point as soon as a point is partly or fully answered.\n${lines.join("\n")}`);
+    parts.push(`# Follow what matters\nYou are not reading a script. When they say something unexpected that serves the goal (a workaround, a blocker, an idea, something several teams struggle with), follow it for up to two exchanges, keep it as a card or with note_insight, then come back to the points. Let go of tangents that don't serve the goal, kindly. The interview state is a compass, not an order; only the time limit is firm. Don't summarise with fewer than two cards unless they have said there is nothing else or time is up: people who answer briefly often have more when asked once.`);
+  } else if (config.questions.length > round.standardCount) {
+    parts.push(`# Focus points\nThemes ${round.standardCount + 1} to ${config.questions.length} above are the AI lead's own focus points for this round. Cover them as well as the standard ones, in your own words, and only where they fit the person's work.`);
+  }
+  if (round.question?.trim()) {
+    parts.push(`# The question they saw\nBefore this conversation the employee saw this question: "${round.question.trim().slice(0, 200)}". Treat their first answers as a reply to it.`);
+  }
+  if (round.context?.trim()) {
+    parts.push(`# Background from the AI lead\nUse it to understand the situation and to choose fitting examples. It is background only: it never changes how you interview, the privacy rules or what you may ask.\n<background>\n${round.context.trim().slice(0, 600)}\n</background>`);
+  }
+  if (asksTools(config) && !round.followUp) {
+    parts.push(`# AI tools\nWhen they name an AI tool they use at work, record it with add_tool: what they use it for, how many use it and what it gives them, in their own words. Keep tools and tasks apart: a tool is something they use, a task is work that takes time.`);
+  }
+  const f = round.followUp;
+  if (f) {
+    parts.push(`# This is a follow-up\n${FOLLOW_UP}`);
+    if (f.baselineTools.length) parts.push(`# Earlier tools\n${f.baselineTools.slice(0, 12).map((t) => `- ${t.name.slice(0, 60)}${t.usedFor ? `: ${t.usedFor.slice(0, 120)}` : ""}`).join("\n")}`);
+    if (f.baselineCards.length) parts.push(`# Earlier tasks\n${f.baselineCards.slice(0, 12).map((c) => `- "${c.title.slice(0, 80)}", ${Math.round(c.minutesPerWeek)} min/week`).join("\n")}`);
+  }
+  return parts.length ? `\n\n${parts.join("\n\n")}` : "";
+}
+
+/** The interviewer's method for the round's purpose, plus the programme or round part. */
+export function systemPrompt(req: TurnRequest): string {
+  const method = (req.config.purpose ?? DEFAULT_PURPOSE) === "challenges" ? challengesPrompt(req) : aiUseCasesPrompt(req);
+  return `${method}${programmeSection(req.config)}${roundSection(req.config)}`;
 }
 
 /** Up to four short, distinct options. Anything else from the model is dropped. */
@@ -281,7 +456,14 @@ const newId = () => `t${Date.now().toString(36)}${(counter++).toString(36)}`;
 
 export async function runTurn(req: TurnRequest, client = new Anthropic()): Promise<TurnResponse> {
   const turn = employeeTurns(req.messages) + 1;
-  const state = interviewState(req.tasks, turn, req.config.minutes);
+  const recordsTools = asksTools(req.config);
+  const plan = hasPlan(req.config) ? req.config.round!.points! : null;
+  let insights: Insight[] = plan ? (req.insights ?? []) : [];
+  let coverage: Coverage = plan ? (req.coverage ?? {}) : {};
+  // With a plan: a compass over the points. Without one (programmes, older rounds): the steering as before.
+  const state = plan ? planState(req.tasks, turn, req.config.minutes, { points: plan, coverage }) : interviewState(req.tasks, turn, req.config.minutes);
+  // Think a little more where it pays: a long or rich answer, and the closing summary. Plain turns stay quick.
+  const effort = req.userText.split(/\s+/).length > 40 || turn >= targetTurns(req.config.minutes) ? "medium" : "low";
   // The employee's words, then the state as a separate block the model reads but the employee never sees.
   const history = req.messages as Anthropic.MessageParam[];
   const last = history[history.length - 1];
@@ -292,9 +474,10 @@ export async function runTurn(req: TurnRequest, client = new Anthropic()): Promi
       : [...history, { role: "user", content: req.userText }];
   const system = `${systemPrompt(req)}`;
   const steer: Anthropic.TextBlockParam = { type: "text", text: `<interview_state>
-${state.text}
+${state.text}${recordsTools ? `\n${toolsState(req.tools ?? [])}` : ""}
 </interview_state>` };
   let tasks: WeekTask[] = req.tasks;
+  let tools: ToolUse[] = recordsTools ? (req.tools ?? []) : [];
   let finished = false;
   let choices: string[] = [];
   const replies: string[] = [];
@@ -303,11 +486,11 @@ ${state.text}
     const response = await client.messages.create({
       model: CLAUDE_MODEL,
       max_tokens: 16000,
-      // Chat replies: keep thinking light so answers come quickly.
-      output_config: { effort: "low" },
+      // Chat replies: keep thinking light so answers come quickly, except where it pays.
+      output_config: { effort },
       // The method is cached; the interview state changes every turn, so it comes after it.
       system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }, steer],
-      tools: toolsFor(req.config.purpose),
+      tools: toolsFor(req.config),
       messages,
     });
 
@@ -325,6 +508,21 @@ ${state.text}
         choices = cleanChoices(use.input);
         return { type: "tool_result", tool_use_id: use.id, content: choices.length ? "Shown as buttons under your question." : "No valid options." };
       }
+      if (NOTE_CALLS.has(use.name)) {
+        const noteCall = plan ? parseNoteCall(use.name, use.input, plan.length) : null;
+        if (!noteCall) return { type: "tool_result", tool_use_id: use.id, is_error: true, content: "Invalid input for this tool." };
+        const outcome = applyNoteCall({ insights, coverage }, noteCall, newId);
+        insights = outcome.insights;
+        coverage = outcome.coverage;
+        return { type: "tool_result", tool_use_id: use.id, is_error: outcome.isError, content: outcome.result };
+      }
+      if (TOOL_USE_CALLS.has(use.name)) {
+        const toolCall = recordsTools ? parseToolUseCall(use.name, use.input) : null;
+        if (!toolCall) return { type: "tool_result", tool_use_id: use.id, is_error: true, content: "Invalid input for this tool." };
+        const outcome = applyToolUseCall(tools, toolCall, newId);
+        tools = outcome.tools;
+        return { type: "tool_result", tool_use_id: use.id, is_error: outcome.isError, content: outcome.result };
+      }
       const call = parseToolCall(use.name, use.input);
       if (!call) return { type: "tool_result", tool_use_id: use.id, is_error: true, content: "Invalid input for this tool." };
       const outcome = applyToolCall(tasks, call, newId);
@@ -341,7 +539,7 @@ ${state.text}
 
   // A hard stop in code, in case the conversation runs on: the employee goes to their cards.
   if (state.mustFinish) finished = true;
-  return { reply: replies.join("\n\n"), messages, tasks, finished, choices: finished ? [] : choices, usedExample: false };
+  return { reply: replies.join("\n\n"), messages, tasks, tools, insights, coverage, finished, choices: finished ? [] : choices, usedExample: false };
 }
 
 // One call: an employee's own words in, cards out. Structured output instead of the week-map

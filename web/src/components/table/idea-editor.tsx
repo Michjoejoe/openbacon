@@ -40,16 +40,16 @@ export function IdeaEditor({ idea, others, teams, onDone }: { idea: UseCase; oth
   return (
     <section className="flex flex-col gap-3 rounded-lg border border-line bg-surface-100 p-4">
       <h3 className="text-body font-semibold">{t.ideas.editor.title}</h3>
-      <label className="flex flex-col gap-1 text-meta font-medium text-muted">
+      <label className="flex flex-col gap-1 text-meta font-medium text-ink-muted">
         {t.ideas.editor.name}
         <input value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} className={`${fieldClass} h-11`} />
       </label>
-      <label className="flex flex-col gap-1 text-meta font-medium text-muted">
+      <label className="flex flex-col gap-1 text-meta font-medium text-ink-muted">
         {t.ideas.editor.description}
         <textarea value={description} maxLength={500} rows={3} onChange={(e) => setDescription(e.target.value)} className={`${fieldClass} resize-none py-2`} />
       </label>
       <div className="grid grid-cols-2 gap-2">
-        <label className="flex flex-col gap-1 text-meta font-medium text-muted">
+        <label className="flex flex-col gap-1 text-meta font-medium text-ink-muted">
           {t.ideas.table.department}
           <select value={team} onChange={(e) => setTeam(e.target.value)} className={`${fieldClass} h-11`}>
             <option value="">{teams.includes(idea.team) ? t.ideas.editor.choose : idea.team}</option>
@@ -58,7 +58,7 @@ export function IdeaEditor({ idea, others, teams, onDone }: { idea: UseCase; oth
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-meta font-medium text-muted">
+        <label className="flex flex-col gap-1 text-meta font-medium text-ink-muted">
           {t.ideas.table.status}
           <select value={status} disabled={lockedStatus} onChange={(e) => setStatus(e.target.value as UseCaseStatus)} className={`${fieldClass} h-11`}>
             {STATUSES.map((s) => (
@@ -69,7 +69,7 @@ export function IdeaEditor({ idea, others, teams, onDone }: { idea: UseCase; oth
           </select>
         </label>
       </div>
-      <p className="text-meta text-muted">{t.ideas.editor.pilotNote}</p>
+      <p className="text-meta text-ink-muted">{t.ideas.editor.pilotNote}</p>
       <div className="flex items-center gap-3">
         <Button disabled={pending || !title.trim()} onClick={() => run(() => saveIdea(idea.id, { title, description, team: team || null, status: lockedStatus ? null : status }), t.common.saved)}>
           {t.common.save}
@@ -82,7 +82,7 @@ export function IdeaEditor({ idea, others, teams, onDone }: { idea: UseCase; oth
       </div>
 
       <div className="flex flex-col gap-2 border-t border-line pt-3">
-        <label className="flex flex-col gap-1 text-meta font-medium text-muted">
+        <label className="flex flex-col gap-1 text-meta font-medium text-ink-muted">
           {t.ideas.editor.sameAs}
           <select value={mergeInto} onChange={(e) => setMergeInto(e.target.value)} className={`${fieldClass} h-11`}>
             <option value="">{t.ideas.editor.chooseMerge}</option>

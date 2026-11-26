@@ -15,11 +15,11 @@ const ORG_LOCALES = ["da", "sv", "no", "fi", "en"] as const;
 function Field({ label, htmlFor, help, children }: { label: string; htmlFor: string; help?: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={htmlFor} className="text-meta font-medium text-muted">
+      <label htmlFor={htmlFor} className="text-meta font-medium text-ink-muted">
         {label}
       </label>
       {children}
-      {help && <p className="text-meta text-muted">{help}</p>}
+      {help && <p className="text-meta text-ink-muted">{help}</p>}
     </div>
   );
 }
@@ -114,7 +114,7 @@ export function OrganisationForm({ org, canEdit }: { org: AccountOrg; canEdit: b
       <Field label={o.region} htmlFor="org-region" help={o.regionHelp}>
         <Input id="org-region" value={o.regionValue} disabled readOnly />
       </Field>
-      {canEdit ? <SaveRow state={state} pending={pending} /> : <p className="text-small text-muted">{t.common.onlyAdmin}</p>}
+      {canEdit ? <SaveRow state={state} pending={pending} /> : <p className="text-small text-ink-muted">{t.common.onlyAdmin}</p>}
     </form>
   );
 }
@@ -141,9 +141,9 @@ export function MemberList({ members, canEdit }: { members: AccountMember[]; can
             <div className="flex min-w-0 flex-col">
               <span className="text-small font-semibold">
                 {m.name}
-                {m.isYou ? <span className="font-normal text-muted">{s.members.you}</span> : null}
+                {m.isYou ? <span className="font-normal text-ink-muted">{s.members.you}</span> : null}
               </span>
-              {m.email && <span className="truncate text-meta text-muted">{m.email}</span>}
+              {m.email && <span className="truncate text-meta text-ink-muted">{m.email}</span>}
             </div>
             {canEdit && !m.isYou ? (
               <div className="flex flex-wrap items-center gap-2">

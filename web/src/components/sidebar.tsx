@@ -4,31 +4,27 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { currentItem, isActive, navFor, SETTINGS_ITEM, type NavIcon, type NavItem } from "@/lib/nav";
-import { planSteps, useStartPlan } from "@/lib/start-plan";
+import { useStartPlan } from "@/lib/start-plan";
 import { useT } from "@/lib/i18n/client";
 import { AccountMenu, type Account } from "./account-menu";
 import { LogoMark } from "./brand";
 
-// Design v2: a 68 px icon rail on the dark shell. Icons are thin lines in the text colour;
+// Design v2: a 76 px icon rail on the dark shell. Icons are thin lines in the text colour;
 // colour stays out of the menu.
 const ICON_PATHS: Record<NavIcon, ReactNode> = {
-  overview: (
-    <>
-      <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
-      <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
-      <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
-      <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
-    </>
-  ),
+  // A house: where you start.
+  overview: <path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19zM9.5 20.5V14h5v6.5" />,
+  newProgramme: <path d="M12 5v14M5 12h14" />,
   mapping: (
     <>
       <rect x="9" y="3" width="6" height="11" rx="3" />
       <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" />
     </>
   ),
+  // A line rising over weeks: a programme measured over time.
+  programmes: <path d="M4 19h16M5 16l4-5 3.5 3L19 6M15 6h4v4" />,
   ideas: <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" />,
   register: <path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5" />,
-  start: <path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2" />,
   connections: <path d="M9 7V3M15 7V3M7 7h10v4a5 5 0 0 1-10 0zM12 16v5" />,
   // A cog, so it doesn't read as a sun (shape after Lucide's "settings", ISC licence).
   settings: (
@@ -47,22 +43,27 @@ function ItemIcon({ icon }: { icon: NavIcon }) {
   );
 }
 
-/** Small status next to a menu item: start plan progress, number of connected sources. */
+/** Small status next to a menu item: the interviews' status, number of connected sources. */
 function useBadges(mappingBadge?: string): Partial<Record<string, string>> {
   const plan = useStartPlan();
   const t = useT();
-  const done = planSteps.filter((s) => plan.done.includes(s.id)).length;
   const connected = plan.sources?.length ?? 0;
   return {
-    "/start": done === planSteps.length ? "✓" : `${done}/${planSteps.length}`,
     "/connections": connected ? String(connected) : "",
     "/mapping": mappingBadge ?? (plan.done.includes("interviews") ? "" : t.shell.mappingStart),
   };
 }
 
-/** A start plan or mapping that still needs the AI lead shows as a dot on the icon. */
-const needsAttention = (href: string, badge?: string) =>
-  !!badge && badge !== "✓" && (href === "/start" || href === "/mapping");
+/** The menu for a role. */
+function sectionsFor(role: Account["role"], programmes = true) {
+  // Indsats only shows for those who run or take part in one; Interviews links to it otherwise.
+  return navFor(role)
+    .map((section) => ({ ...section, items: section.items.filter((item) => !(!programmes && item.href === "/programmes")) }))
+    .filter((section) => section.items.length > 0);
+}
+
+/** Interviews that still need the AI lead show as a dot on the icon. */
+const needsAttention = (href: string, badge?: string) => !!badge && href === "/mapping";
 
 function RailLink({ item, badge, iconOnly = false }: { item: NavItem; badge?: string; iconOnly?: boolean }) {
   const active = isActive(item.href, usePathname());
@@ -74,12 +75,12 @@ function RailLink({ item, badge, iconOnly = false }: { item: NavItem; badge?: st
       aria-current={active ? "page" : undefined}
       aria-label={iconOnly || badge ? `${label}${badge ? `, ${badge}` : ""}` : undefined}
       title={label}
-      className={`relative flex flex-col items-center justify-center gap-[3px] rounded-md text-[10px] font-medium leading-tight tracking-[-0.02em] no-underline ${
-        iconOnly ? "h-10 w-10" : "min-h-[46px] w-[62px] py-[7px]"
+      className={`relative flex flex-col items-center justify-center gap-[3px] rounded-md text-[11px] font-medium leading-tight tracking-[-0.01em] no-underline ${
+        iconOnly ? "h-10 w-10" : "min-h-[48px] w-[70px] py-[7px]"
       } ${active ? "bg-fill-active text-ink-strong" : "text-ink-subtle hover:bg-fill-hover hover:text-ink"}`}
     >
       <ItemIcon icon={item.icon} />
-      {!iconOnly && <span className="max-w-full truncate">{label}</span>}
+      {!iconOnly && <span className="line-clamp-2 max-w-full text-center">{label}</span>}
       {needsAttention(item.href, badge) && (
         <span className="absolute right-3 top-1.5 h-2 w-2 rounded-pill bg-accent-cat" aria-hidden="true" />
       )}
@@ -91,9 +92,9 @@ function RailLink({ item, badge, iconOnly = false }: { item: NavItem; badge?: st
 export function Sidebar({ account }: { account: Account }) {
   const t = useT();
   const badges = useBadges(account.mappingBadge);
-  const sections = navFor(account.role);
+  const sections = sectionsFor(account.role, account.programmes);
   return (
-    <aside className="sticky top-0 hidden h-screen w-rail flex-none flex-col items-center gap-0.5 border-r border-line bg-surface-050 px-[3px] py-3.5 lg:flex">
+    <aside className="sticky top-0 z-30 hidden h-screen w-rail flex-none flex-col items-center gap-0.5 border-r border-line bg-surface-050 px-[3px] py-3.5 lg:flex">
       <Link href="/" aria-label={t.shell.home} title="Bacon" className="mb-3.5 rounded-lg no-underline">
         <LogoMark />
       </Link>
@@ -120,7 +121,7 @@ function MenuList({ account, onNavigate }: { account: Account; onNavigate: () =>
   const badges = useBadges(account.mappingBadge);
   const pathname = usePathname();
   const t = useT();
-  const items = [...navFor(account.role).flatMap((s) => s.items), SETTINGS_ITEM];
+  const items = [...sectionsFor(account.role, account.programmes).flatMap((s) => s.items), SETTINGS_ITEM];
   return (
     <ul className="flex flex-col gap-0.5">
       {items.map((item) => {

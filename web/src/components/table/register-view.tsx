@@ -95,7 +95,7 @@ export function RegisterViewPage({ tools: serverTools, members }: { tools: Tool[
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-2">
           <h1 className="text-page-title font-semibold leading-tight">{t.register.title}</h1>
-          <p className="text-body text-muted">{t.register.intro(tools.length, missing)}</p>
+          <p className="text-body text-ink-muted">{t.register.intro(tools.length, missing)}</p>
         </div>
         <ShareMenu
           content={{
@@ -140,7 +140,7 @@ export function RegisterViewPage({ tools: serverTools, members }: { tools: Tool[
             ))}
           </FilterMenu>
           {filtered && (
-            <button type="button" onClick={clear} className="min-h-control cursor-pointer rounded-pill px-3 text-small font-medium text-muted hover:bg-surface hover:text-ink">
+            <button type="button" onClick={clear} className="min-h-control cursor-pointer rounded-pill px-3 text-small font-medium text-ink-muted hover:bg-surface-200 hover:text-ink">
               {t.ideas.table.reset}
             </button>
           )}
@@ -193,26 +193,26 @@ function ToolDetail({ tool: t }: { tool: Tool }) {
           <Badge>{t.team}</Badge>
         </div>
         <h2 className="text-card-title">{t.name}</h2>
-        <p className="text-body text-muted">{t.vendor}</p>
+        <p className="text-body text-ink-muted">{t.vendor}</p>
       </div>
       <dl className="grid grid-cols-2 gap-4 border-t border-line-strong pt-5">
         <div>
-          <dt className="text-meta text-muted">{d.cost}</dt>
+          <dt className="text-meta text-ink-muted">{d.cost}</dt>
           <dd className="m-0 text-page-title font-semibold leading-tight tracking-[-0.04em]">{t.monthlyCost ? fmt.dkk(t.monthlyCost) : m.register.free}</dd>
-          <dd className="m-0 text-meta text-muted">{t.monthlyCost ? d.aMonthAYear(fmt.dkk(t.monthlyCost * 12)) : d.noPayments}</dd>
+          <dd className="m-0 text-meta text-ink-muted">{t.monthlyCost ? d.aMonthAYear(fmt.dkk(t.monthlyCost * 12)) : d.noPayments}</dd>
         </div>
         <div>
-          <dt className="text-meta text-muted">{m.register.columns.users}</dt>
+          <dt className="text-meta text-ink-muted">{m.register.columns.users}</dt>
           <dd className="m-0 text-page-title font-semibold leading-tight tracking-[-0.04em]">{fmt.number(t.userCount)}</dd>
-          <dd className="m-0 text-meta text-muted">{d.foundIn(fmt.list(t.sources.map((s) => m.source[s].toLowerCase())))}</dd>
+          <dd className="m-0 text-meta text-ink-muted">{d.foundIn(fmt.list(t.sources.map((s) => m.source[s].toLowerCase())))}</dd>
         </div>
       </dl>
       <div className="flex flex-col gap-1 rounded-lg border border-line bg-surface-100 p-4">
-        <span className="text-meta text-muted">{d.whyRisk}</span>
+        <span className="text-meta text-ink-muted">{d.whyRisk}</span>
         <span className="text-body">{t.riskReason}</span>
       </div>
       <div className="flex flex-col gap-1 rounded-lg border border-line bg-surface-100 p-4">
-        <span className="text-meta text-muted">{m.ideas.table.owner}</span>
+        <span className="text-meta text-ink-muted">{m.ideas.table.owner}</span>
         <span className="font-semibold">{t.ownerName ?? m.ideas.table.noOwnerYet}</span>
       </div>
       {(t.paymentCount > 1 || t.personalData || t.hrFlag || t.hasDataAccess) && (
@@ -223,7 +223,7 @@ function ToolDetail({ tool: t }: { tool: Tool }) {
           {t.hrFlag && <li>· {d.hr}</li>}
         </ul>
       )}
-      <div className="flex flex-col gap-1 rounded-lg border border-line bg-sidebar p-4">
+      <div className="flex flex-col gap-1 rounded-lg border border-line bg-surface-050 p-4">
         <span className="text-meta font-medium">{m.ideas.table.nextStep}</span>
         <span className="text-body">{next}</span>
       </div>

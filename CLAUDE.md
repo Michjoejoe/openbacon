@@ -38,6 +38,8 @@ Bacon er et system til AI-transformation for virksomheder med 50–500 ansatte i
 - **Mindst mulige scopes.** Læse-integrationer er read-only. Skrivning sker kun til én modtager, kunden selv har valgt, kun efter en menneskelig godkendelse i Bacon, og kun som nye forslag eller opgaver, aldrig sletning.
 - **Intet sættes i drift uden ejer.** Byg-modulet skriver kun briefs i fase 1.
 - **Ingen resultater under minimumsgruppen** (`MIN_GROUP_SIZE`, eller `organizations.min_group_size` hvis højere). Intet vises før så mange svar i alt, og en afdelings navn først, når den selv har så mange; mindre afdelinger samles som "Andre afdelinger".
+- **Én undtagelse: ambassadør-indsats.** I en indsats (`programmes`, "Programme" på engelsk) med `respondent_mode = 'ambassador'` svarer én AI-ambassadør på hele virksomhedens vegne, og svarene vises på virksomhedsniveau uden minimumsgruppe. Det gælder kun der. Agenten spørger stadig aldrig til kolleger, og der gemmes intet person-id på svarene. I `employees`-tilstand gælder minimumsgruppen som altid (`lib/programmes/progress.ts`).
+- **Indsatsens indstillinger er data, ikke instruktioner.** Interviewer-profiler defineres i kode (`lib/interview/profiles.ts`), og en indsats vælger en profil og låser dens version. Kontekst og spørgsmål tilføjes efter den faste del i `agent.ts` og kan aldrig erstatte den.
 - **Teams og roller, aldrig navne.** Også når et interview handler om koordinering: `other_teams` er kun afdelingsnavne fra organisationen.
 
 ## Design

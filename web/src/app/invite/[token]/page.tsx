@@ -19,16 +19,30 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
 
   const supabase = await createClient();
   const { data } = (await supabase?.rpc("invite_info", { p_token: token })) ?? { data: null };
-  const invite = data as { orgName: string; role: "admin" | "viewer" } | null;
+  const invite = data as { orgName: string; role: "admin" | "viewer"; refused?: "email" | "owner" | null; for?: string | null } | null;
   const t = (await getT()).auth.invite;
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-[520px] flex-col gap-5 px-4 py-10">
       <Wordmark className="text-2xl" />
-      {invite ? (
+      {invite?.refused === "email" ? (
+        <>
+          <h1 className="text-page-title font-semibold leading-tight">{t.otherTitle}</h1>
+          <p className="text-body text-ink-muted">{t.otherBody(invite.for ?? "")}</p>
+          <form action="/auth/logout" method="post">
+            <input type="hidden" name="next" value={`/invite/${token}`} />
+            <Button type="submit">{t.switchAccount}</Button>
+          </form>
+        </>
+      ) : invite?.refused === "owner" ? (
+        <>
+          <h1 className="text-page-title font-semibold leading-tight">{t.ownerTitle}</h1>
+          <p className="text-body text-ink-muted">{t.ownerBody}</p>
+        </>
+      ) : invite ? (
         <>
           <h1 className="text-page-title font-semibold leading-tight">{t.join(invite.orgName)}</h1>
-          <p className="text-body text-muted">{invite.role === "admin" ? t.asAdmin : t.asViewer}</p>
+          <p className="text-body text-ink-muted">{invite.role === "admin" ? t.asAdmin : t.asViewer}</p>
           <form action={acceptInvite}>
             <input type="hidden" name="token" value={token} />
             <Button type="submit">{t.join(invite.orgName)}</Button>
@@ -37,7 +51,7 @@ export default async function InvitePage({ params }: { params: Promise<{ token: 
       ) : (
         <>
           <h1 className="text-page-title font-semibold leading-tight">{t.brokenTitle}</h1>
-          <p className="text-body text-muted">{t.brokenBody}</p>
+          <p className="text-body text-ink-muted">{t.brokenBody}</p>
         </>
       )}
     </main>

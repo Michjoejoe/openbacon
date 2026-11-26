@@ -20,7 +20,7 @@ export default async function NotFound() {
       <main className="mx-auto flex max-w-[480px] flex-1 flex-col items-center justify-center gap-4 px-4 py-16 text-center">
         <Mascot scene="scenes/scene-5-coffee" width={150} />
         <h1 className="text-page-title text-ink-strong">{t.shell.notFoundHeading}</h1>
-        <p className="text-body text-muted">{t.shell.notFoundText}</p>
+        <p className="text-body text-ink-muted">{t.shell.notFoundText}</p>
         <div className="mt-2 flex flex-wrap justify-center gap-2">
           <Link href="/" className="inline-flex min-h-control items-center rounded-pill bg-primary px-4 text-small font-medium text-primary-ink no-underline hover:bg-primary-hover">
             {t.shell.goToOverview}
